@@ -243,12 +243,19 @@ const Login = () => {
             </button>
           </form>
 
-          <div className="rf-register-prompt">
-            New to ResolveFlow?
-            <Link to="/register">Create a customer account</Link>
-            <span>Managing support for a company?</span>
-            <Link to="/register-organization">Register your organisation</Link>
-          </div>
+          {selectedRole === "customer" && (
+            <div className="rf-register-prompt">
+              New to ResolveFlow?
+              <Link to="/register">Create a customer account</Link>
+            </div>
+          )}
+
+          {selectedRole === "admin" && (
+            <div className="rf-register-prompt">
+              Managing support for a company?
+              <Link to="/register-organization">Register your organisation</Link>
+            </div>
+          )}
 
           <p className="rf-access-note">
             Your account permissions determine which workspace you can access.

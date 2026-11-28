@@ -561,3 +561,136 @@
     margin-top: 20px;
   }
 }
+
+
+/* Customer registration page */
+.rf-customer-register-page {
+  overflow-y: auto;
+}
+
+.rf-customer-welcome {
+  background:
+    linear-gradient(145deg, rgba(10, 25, 52, .91), rgba(18, 49, 91, .83)),
+    url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85")
+    center / cover no-repeat;
+}
+
+.rf-customer-photo-card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 25px;
+  padding: 14px 19px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 15px;
+  background: rgba(255,255,255,.12);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 15px 35px rgba(0,0,0,.2);
+}
+
+.rf-customer-photo-card > span {
+  font-size: 27px;
+}
+
+.rf-customer-photo-card strong,
+.rf-customer-photo-card small {
+  display: block;
+}
+
+.rf-customer-photo-card strong {
+  font-size: 12px;
+}
+
+.rf-customer-photo-card small {
+  margin-top: 4px;
+  color: #c5d6ef;
+  font-size: 10px;
+}
+
+.rf-customer-form-panel {
+  align-items: flex-start;
+}
+
+.rf-customer-form-panel .rf-form-wrap {
+  max-width: 440px;
+  margin: auto 0;
+}
+
+.rf-customer-register-form {
+  gap: 7px;
+  margin-top: 17px;
+}
+
+.rf-customer-register-form label span {
+  color: #929db0;
+  font-weight: 500;
+}
+
+.rf-register-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.rf-register-input-wrap > svg {
+  position: absolute;
+  left: 13px;
+  flex-shrink: 0;
+  color: #91a0b5;
+  pointer-events: none;
+}
+
+.rf-register-input-wrap input {
+  padding-left: 41px;
+}
+
+.rf-register-password input {
+  padding-right: 46px;
+}
+
+.rf-register-password > button {
+  position: absolute;
+  right: 11px;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  border: 0;
+  color: #8996aa;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rf-register-hint {
+  margin-top: -3px;
+  color: #8995a8;
+  font-size: 10px;
+}
+
+.rf-customer-register-form .rf-signin-button {
+  margin-top: 12px;
+}
+
+.rf-customer-form-panel .rf-access-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+@media (max-width: 700px) {
+  .rf-customer-form-panel {
+    align-items: flex-start;
+  }
+
+  .rf-customer-form-panel .rf-form-wrap {
+    margin: 0 auto;
+  }
+
+  .rf-customer-form-panel .rf-mobile-brand {
+    margin-bottom: 28px;
+  }
+}
