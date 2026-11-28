@@ -1349,3 +1349,105 @@ textarea::placeholder {
 .form-message.error {
   margin-bottom: 16px;
 }
+
+
+
+/* RESOLVEFLOW PROFESSIONAL THEME */
+:root {
+  --bg-color: #F5F0E8;
+  --card-color: #FFFFFF;
+  --text-color: #29332F;
+  --muted-color: #748078;
+  --border-color: #E5E3DC;
+  --primary-color: #263B35;
+  --primary-hover: #1C302A;
+  --navbar-color: #FFFFFF;
+  --input-color: #FFFFFF;
+}
+
+[data-theme="dark"] {
+  --bg-color: #202B26;
+  --card-color: #2B3932;
+  --text-color: #F4F3ED;
+  --muted-color: #B5C0B8;
+  --border-color: #435148;
+  --primary-color: #D18B62;
+  --primary-hover: #BD7650;
+  --navbar-color: #26352E;
+  --input-color: #202B26;
+}
+
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.navbar {
+  background: var(--navbar-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.nav-links button,
+.primary-button {
+  background: #263B35;
+  color: #FFFFFF;
+}
+
+.nav-links button:hover,
+.primary-button:hover:not(:disabled) {
+  background: #1C302A;
+}
+
+.section-header a,
+.view-link,
+.auth-footer a {
+  color: #A96643;
+}
+
+.ticket-card:hover {
+  border-color: #D18B62;
+}
+
+.stat-card,
+.ticket-card,
+.empty-card,
+.form-card,
+.admin-info-card,
+.admin-form-card,
+.chart-card,
+.search-card,
+.conversation-card,
+.review-card,
+.notification-dropdown {
+  background: var(--card-color);
+  border-color: var(--border-color);
+  color: var(--text-color);
+}
+
+.role-label {
+  background: #DCE5DE;
+  color: #263B35;
+}
+
+.customer-message {
+  background: #EAF0EA;
+}
+
+[data-theme="dark"] .customer-message {
+  background: #394A40;
+}
+
+[data-theme="dark"] .nav-links button,
+[data-theme="dark"] .primary-button {
+  background: #D18B62;
+  color: #202B26;
+}
+
+[data-theme="dark"] .notification-item.unread {
+  background: #394A40;
+}
+
+[data-theme="dark"] .notification-button:hover,
+[data-theme="dark"] .notification-view-all:hover {
+  background: #394A40;
+}

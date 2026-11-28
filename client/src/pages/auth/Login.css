@@ -694,3 +694,962 @@
     margin-bottom: 28px;
   }
 }
+
+
+
+
+
+/* RESOLVEFLOW PROFESSIONAL AUTH DESIGN */
+.rf-login-page {
+  display: block;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(220,229,222,.7), transparent 38%),
+    #F5F0E8;
+  color: #29332F;
+}
+
+.rf-welcome-panel {
+  display: none;
+}
+
+.rf-form-panel {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 42px 22px;
+  background: transparent;
+}
+
+.rf-form-wrap {
+  width: 100%;
+  max-width: 470px;
+  padding: 38px 42px;
+  margin: auto;
+  border: 1px solid #E5E3DC;
+  border-radius: 18px;
+  background: #FFFFFF;
+  box-shadow: 0 18px 55px rgba(38,59,53,.09);
+}
+
+.rf-mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 28px;
+  color: #263B35;
+  font-size: 21px;
+  font-weight: 750;
+}
+
+.rf-brand-icon,
+.rf-mobile-brand .rf-brand-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #FFFFFF;
+  background: #263B35;
+  box-shadow: none;
+}
+
+.rf-form-heading {
+  margin-bottom: 22px;
+}
+
+.rf-blue-eyebrow {
+  color: #A96643;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.rf-form-heading h2 {
+  margin-top: 9px;
+  color: #263B35;
+  font-size: 29px;
+  letter-spacing: -.8px;
+}
+
+.rf-form-heading p {
+  margin-top: 7px;
+  color: #748078;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.rf-role-heading {
+  margin-top: 8px;
+  margin-bottom: 11px;
+  color: #29332F;
+  font-size: 12px;
+}
+
+.rf-role-options {
+  gap: 10px;
+}
+
+.rf-role-option {
+  min-height: 76px;
+  border: 1px solid #E5E3DC;
+  border-radius: 11px;
+  color: #748078;
+  background: #FFFFFF;
+}
+
+.rf-role-option:hover {
+  border-color: #D18B62;
+  transform: translateY(-1px);
+}
+
+.rf-role-option.active {
+  border: 1.5px solid #263B35;
+  color: #263B35;
+  background: #EAF0EA;
+  box-shadow: none;
+}
+
+.rf-role-description {
+  color: #748078;
+}
+
+.rf-login-form {
+  gap: 9px;
+  margin-top: 19px;
+}
+
+.rf-login-form label {
+  color: #37443D;
+}
+
+.rf-login-form input {
+  border: 1px solid #DDDCD5;
+  border-radius: 9px;
+  color: #29332F;
+  background: #FFFFFF;
+}
+
+.rf-login-form input:focus {
+  border-color: #263B35;
+  box-shadow: 0 0 0 3px rgba(38,59,53,.09);
+}
+
+.rf-login-form input::placeholder {
+  color: #A0A9A2;
+}
+
+.rf-password-toggle,
+.rf-register-password > button {
+  color: #748078;
+}
+
+.rf-signin-button {
+  min-height: 48px;
+  border-radius: 9px;
+  color: #FFFFFF;
+  background: #263B35;
+  box-shadow: 0 5px 14px rgba(38,59,53,.13);
+}
+
+.rf-signin-button:hover:not(:disabled) {
+  background: #1C302A;
+  box-shadow: 0 7px 18px rgba(38,59,53,.18);
+  transform: translateY(-1px);
+}
+
+.rf-register-prompt {
+  margin-top: 22px;
+  color: #748078;
+  line-height: 1.7;
+}
+
+.rf-register-prompt a {
+  color: #A96643;
+}
+
+.rf-register-prompt a:hover {
+  color: #874F31;
+}
+
+.rf-access-note {
+  color: #89938C;
+  line-height: 1.6;
+}
+
+.rf-login-error {
+  border-color: #F2C6C2;
+  color: #963B34;
+  background: #FFF4F2;
+}
+
+.rf-customer-form-panel {
+  align-items: center;
+}
+
+.rf-customer-form-panel .rf-form-wrap {
+  max-width: 490px;
+  margin: auto;
+}
+
+.rf-customer-form-panel .rf-mobile-brand {
+  margin-bottom: 23px;
+}
+
+.rf-customer-register-form {
+  gap: 6px;
+  margin-top: 13px;
+}
+
+.rf-register-input-wrap > svg {
+  color: #87938A;
+}
+
+.rf-register-hint {
+  color: #87938A;
+}
+
+@media (max-width: 700px) {
+  .rf-login-page {
+    display: block;
+    min-height: 100vh;
+  }
+
+  .rf-form-panel {
+    min-height: 100vh;
+    padding: 24px 16px;
+  }
+
+  .rf-form-wrap {
+    max-width: 470px;
+    padding: 29px 23px;
+    border-radius: 15px;
+  }
+
+  .rf-mobile-brand {
+    margin-bottom: 25px;
+  }
+
+  .rf-form-heading h2 {
+    font-size: 26px;
+  }
+
+  .rf-role-option {
+    min-height: 70px;
+  }
+
+  .rf-customer-form-panel .rf-form-wrap {
+    margin: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .rf-form-wrap {
+    padding: 25px 17px;
+  }
+
+  .rf-role-options {
+    gap: 6px;
+  }
+
+  .rf-role-option span {
+    font-size: 10px;
+  }
+}
+
+/* RESOLVEFLOW — SINGLE-COLUMN PRODUCT LOGIN */
+.rf-login-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 28px 24px 38px;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(209,139,98,.19), transparent 34%),
+    radial-gradient(ellipse at 85% 65%, rgba(90,124,105,.28), transparent 38%),
+    #263B35;
+}
+
+.rf-welcome-panel {
+  display: contents;
+}
+
+.rf-brand {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 1080px);
+  margin: 0 auto 30px;
+  color: #fff;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -.5px;
+}
+
+.rf-brand .rf-brand-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  color: #263B35;
+  background: #E8B18C;
+}
+
+.rf-welcome-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto 24px;
+  text-align: center;
+}
+
+.rf-welcome-content .rf-eyebrow {
+  color: #E8B18C;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 2px;
+}
+
+.rf-welcome-content h1 {
+  margin: 12px 0 17px;
+  color: #fff;
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+}
+
+.rf-welcome-content h1 span {
+  color: #E8B18C;
+}
+
+.rf-feature-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 24px;
+}
+
+.rf-feature-list > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #E1E8E2;
+  font-size: 12px;
+}
+
+.rf-feature-icon {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid rgba(232,177,140,.35);
+  border-radius: 9px;
+  color: #E8B18C;
+  background: rgba(255,255,255,.06);
+}
+
+.rf-visual-area {
+  position: absolute;
+  z-index: 0;
+  top: 245px;
+  right: max(3%, calc((100% - 1120px) / 2));
+  width: 310px;
+  height: 260px;
+  opacity: .28;
+  pointer-events: none;
+}
+
+.rf-orbit {
+  border-color: rgba(232,177,140,.3);
+}
+
+.rf-visual-card,
+.rf-floating-card {
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.1);
+  color: #fff;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 45px rgba(0,0,0,.12);
+}
+
+.rf-visual-main {
+  animation: rf-float 6s ease-in-out infinite;
+}
+
+.rf-floating-one {
+  animation: rf-float 5s ease-in-out infinite reverse;
+}
+
+.rf-floating-two {
+  animation: rf-float 7s ease-in-out infinite;
+}
+
+.rf-visual-label,
+.rf-visual-bottom {
+  color: #E1E8E2;
+}
+
+.rf-visual-card strong,
+.rf-floating-card strong {
+  color: #fff;
+}
+
+.rf-visual-card .rf-progress-track {
+  background: rgba(255,255,255,.2);
+}
+
+.rf-visual-card .rf-progress-track span {
+  background: #E8B18C;
+}
+
+.rf-welcome-footer {
+  display: none;
+}
+
+.rf-form-panel {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  min-height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  background: transparent;
+}
+
+.rf-form-wrap {
+  width: min(100%, 460px);
+  padding: 30px 34px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 19px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(0,0,0,.24);
+}
+
+.rf-mobile-brand {
+  display: none;
+}
+
+.rf-form-heading {
+  margin-bottom: 19px;
+}
+
+.rf-form-heading h2 {
+  color: #263B35;
+  font-size: 27px;
+}
+
+.rf-role-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.rf-role-option {
+  min-width: 0;
+  min-height: 73px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+}
+
+.rf-role-option span {
+  font-size: 12px;
+}
+
+.rf-login-form {
+  margin-top: 17px;
+}
+
+.rf-register-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+@keyframes rf-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 700px) {
+  .rf-login-page {
+    padding: 22px 16px 30px;
+    overflow-y: auto;
+  }
+
+  .rf-brand {
+    margin-bottom: 27px;
+    font-size: 21px;
+  }
+
+  .rf-welcome-content {
+    margin-bottom: 23px;
+  }
+
+  .rf-welcome-content h1 {
+    font-size: 32px;
+  }
+
+  .rf-feature-list {
+    gap: 9px 14px;
+  }
+
+  .rf-feature-list > div {
+    font-size: 11px;
+  }
+
+  .rf-visual-area {
+    top: 220px;
+    right: -120px;
+    opacity: .14;
+  }
+
+  .rf-form-wrap {
+    padding: 27px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-visual-main,
+  .rf-floating-one,
+  .rf-floating-two {
+    animation: none;
+  }
+}
+
+
+/* RESOLVEFLOW MOCKUP-MATCHED LOGIN */
+.rf-login-page {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  padding: 0;
+  background-color: #263B35;
+  background-image: url("/images/resolveflow-login.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+
+.rf-welcome-panel {
+  display: none !important;
+}
+
+.rf-form-panel {
+  position: absolute;
+  top: 11%;
+  left: 54.9%;
+  width: 35.9%;
+  height: 81.5%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+}
+
+.rf-form-wrap {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 25px 32px 22px;
+  border: 0;
+  border-radius: 30px;
+  background: rgba(255,255,255,.98);
+  box-shadow: none;
+  scrollbar-width: thin;
+  scrollbar-color: #DCE5DE transparent;
+}
+
+.rf-mobile-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  color: #263B35;
+  font-size: 25px;
+}
+
+.rf-mobile-brand .rf-brand-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: #F5B58E;
+  color: #263B35;
+}
+
+.rf-form-heading {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.rf-form-heading h2 {
+  margin: 0;
+  color: #263B35;
+  font-size: clamp(23px, 2vw, 31px);
+  letter-spacing: -.7px;
+}
+
+.rf-form-heading p {
+  margin-top: 7px;
+  color: #68766F;
+  font-size: 14px;
+}
+
+.rf-role-heading {
+  margin-bottom: 10px;
+}
+
+.rf-role-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid #E8E6EE;
+  border-radius: 40px;
+  background: #F8F7FA;
+}
+
+.rf-role-option {
+  min-height: 74px;
+  border: 0;
+  border-radius: 40px;
+  background: transparent;
+  color: #263B35;
+  transition: background .2s ease, box-shadow .2s ease;
+}
+
+.rf-role-option.active {
+  border: 0;
+  background: #FCE0CC;
+  color: #263B35;
+  box-shadow: 0 5px 18px rgba(209,139,98,.2);
+}
+
+.rf-role-description {
+  margin: 11px 0 15px;
+  text-align: center;
+  color: #64716A;
+  font-size: 13px;
+}
+
+.rf-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.rf-login-form label {
+  color: #29332F;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.rf-login-form input {
+  width: 100%;
+  min-height: 49px;
+  padding: 0 15px;
+  border: 1px solid #E1E2EC;
+  border-radius: 14px;
+  background: #F7F7FB;
+  color: #29332F;
+  font-size: 14px;
+}
+
+.rf-password-wrap {
+  position: relative;
+}
+
+.rf-password-wrap input {
+  padding-right: 46px;
+}
+
+.rf-password-toggle {
+  right: 13px;
+}
+
+.rf-signin-button {
+  min-height: 51px;
+  margin-top: 10px;
+  border-radius: 13px;
+  background: #263B35;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.rf-signin-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #1C302A;
+}
+
+.rf-registration-area {
+  margin-top: 16px;
+  text-align: center;
+  color: #64716A;
+  font-size: 13px;
+}
+
+.rf-registration-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.rf-registration-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #167A58;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rf-registration-links a:hover {
+  color: #105B42;
+}
+
+.rf-registration-divider {
+  width: 1px;
+  height: 20px;
+  background: #D8DDD8;
+}
+
+.rf-access-note {
+  margin-top: 17px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: #EAF5F0;
+  color: #405B4E;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.rf-login-error {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border: 1px solid #F0C8C4;
+  border-radius: 10px;
+  background: #FFF3F1;
+  color: #963B34;
+  font-size: 13px;
+}
+
+@media (max-width: 1050px) and (min-width: 701px) {
+  .rf-form-panel {
+    left: 53%;
+    width: 43%;
+    top: 7%;
+    height: 86%;
+  }
+
+  .rf-form-wrap {
+    padding: 22px 24px;
+  }
+
+  .rf-mobile-brand {
+    margin-bottom: 12px;
+    font-size: 21px;
+  }
+
+  .rf-form-heading {
+    margin-bottom: 13px;
+  }
+
+  .rf-role-option {
+    min-height: 65px;
+  }
+}
+
+@media (max-width: 700px) {
+  .rf-login-page {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+    padding: 24px 14px;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(209,139,98,.25), transparent 35%),
+      linear-gradient(145deg, #263B35, #536B5D);
+  }
+
+  .rf-form-panel {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-height: calc(100vh - 48px);
+    height: auto;
+    padding: 0;
+  }
+
+  .rf-form-wrap {
+    width: 100%;
+    max-width: 470px;
+    height: auto;
+    max-height: none;
+    margin: auto;
+    padding: 27px 21px;
+    border-radius: 22px;
+  }
+
+  .rf-mobile-brand {
+    font-size: 22px;
+  }
+
+  .rf-form-heading h2 {
+    font-size: 27px;
+  }
+
+  .rf-registration-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .rf-registration-divider {
+    display: none;
+  }
+}
+
+
+/* LOGIN CARD — COMPACT FINAL SPACING */
+.rf-form-wrap {
+  padding: 17px 29px 15px;
+  overflow-y: auto;
+}
+
+.rf-mobile-brand {
+  margin-bottom: 9px;
+  gap: 9px;
+  font-size: 21px;
+}
+
+.rf-mobile-brand .rf-brand-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 11px;
+}
+
+.rf-form-heading {
+  margin-bottom: 12px;
+}
+
+.rf-form-heading h2 {
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.rf-form-heading p {
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.rf-role-heading {
+  margin-bottom: 7px;
+  font-size: 12px;
+}
+
+.rf-role-option {
+  min-height: 61px;
+  gap: 5px;
+}
+
+.rf-role-option svg {
+  width: 18px;
+  height: 18px;
+}
+
+.rf-role-option span {
+  font-size: 11px;
+}
+
+.rf-role-description {
+  margin: 7px 0 9px;
+  font-size: 12px;
+}
+
+.rf-login-form {
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.rf-login-form label {
+  font-size: 12px;
+}
+
+.rf-login-form input {
+  min-height: 42px;
+  border-radius: 11px;
+  font-size: 13px;
+}
+
+.rf-signin-button {
+  min-height: 44px;
+  margin-top: 7px;
+  font-size: 14px;
+}
+
+.rf-registration-area {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.rf-registration-links {
+  gap: 9px;
+  margin-top: 7px;
+}
+
+.rf-registration-links a {
+  font-size: 11px;
+}
+
+.rf-access-note {
+  margin-top: 10px;
+  padding: 8px 10px;
+  font-size: 10px;
+}
+
+@media (max-width: 1050px) and (min-width: 701px) {
+  .rf-form-wrap {
+    padding: 15px 21px 13px;
+  }
+}
+
+@media (max-width: 700px) {
+  .rf-form-wrap {
+    padding: 25px 21px;
+  }
+
+  .rf-mobile-brand {
+    margin-bottom: 12px;
+  }
+
+  .rf-role-option {
+    min-height: 65px;
+  }
+}

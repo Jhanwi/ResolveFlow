@@ -61,7 +61,7 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const result = await login(form);
+      const result = await login({ ...form, role: selectedRole });
 
       if (result.user.role === "customer") {
         navigate("/dashboard");
@@ -87,7 +87,6 @@ const Login = () => {
           <div className="rf-brand-icon">
             <TicketCheck size={23} />
           </div>
-          <span>ResolveFlow</span>
         </div>
 
         <div className="rf-welcome-content">
@@ -165,7 +164,7 @@ const Login = () => {
           </div>
 
           <div className="rf-form-heading">
-            <span className="rf-eyebrow rf-blue-eyebrow">WELCOME BACK 👋</span>
+            <h2> </h2>
           </div>
 
           <div className="rf-role-heading">Continue as</div>
@@ -243,19 +242,14 @@ const Login = () => {
             </button>
           </form>
 
-          {selectedRole === "customer" && (
-            <div className="rf-register-prompt">
-              New to ResolveFlow?
-              <Link to="/register">Create a customer account</Link>
+          <div className="rf-registration-area">
+            <span>New here?</span>
+            <div className="rf-registration-links">
+              <Link to="/register">Create a customer account <ArrowRight size={14} /></Link>
+              <span className="rf-registration-divider"></span>
+              <Link to="/register-organization">Register your organisation <ArrowRight size={14} /></Link>
             </div>
-          )}
-
-          {selectedRole === "admin" && (
-            <div className="rf-register-prompt">
-              Managing support for a company?
-              <Link to="/register-organization">Register your organisation</Link>
-            </div>
-          )}
+          </div>
 
           <p className="rf-access-note">
             Your account permissions determine which workspace you can access.

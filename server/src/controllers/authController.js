@@ -214,7 +214,14 @@ const registerOrganization = async (req, res) => {
 
 const login = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password, role } = req.body;
+    const requestedRole = String(role || "").toLowerCase();
+
+    if (!["customer", "agent", "admin"].includes(requestedRole)) {
+      return res.status(400).json({
+        message: "Please select a valid account type."
+      });
+    }
 
     if (!email || !password) {
       return res.status(400).json({
@@ -254,6 +261,18 @@ const login = async (req, res) => {
     if (!passwordMatch) {
       return res.status(401).json({
         message: "Invalid email or password"
+      });
+    }
+
+    if (user.role !== requestedRole) {
+      const roleLabels = {
+        customer: "Customer",
+        agent: "Agent",
+        admin: "Admin"
+      };
+
+      return res.status(403).json({
+        message: `Access denied. Please use a ${roleLabels[requestedRole]} Profile.`
       });
     }
 
