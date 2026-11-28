@@ -2,6 +2,7 @@ import { createContext, useContext, useState } from "react";
 import {
   login as loginUser,
   register as registerUser,
+  registerOrganization as registerOrganizationUser,
   logout as logoutUser,
   getUser
 } from "../services/authService";
@@ -25,6 +26,13 @@ export const AuthProvider = ({ children }) => {
     return result;
   };
 
+  const registerOrganization = async (data) => {
+    const result = await registerOrganizationUser(data);
+    setUser(result.user);
+
+    return result;
+  };
+
   const logout = () => {
     logoutUser();
     setUser(null);
@@ -36,6 +44,7 @@ export const AuthProvider = ({ children }) => {
         user,
         login,
         register,
+        registerOrganization,
         logout
       }}
     >

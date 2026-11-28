@@ -2,7 +2,8 @@ import {
   BrowserRouter,
   Routes,
   Route,
-  Navigate
+  Navigate,
+  useLocation
 } from "react-router-dom";
 
 import { AuthProvider, useAuth } from "./context/AuthContext";
@@ -11,6 +12,7 @@ import Navbar from "./components/Navbar";
 
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
+import OrganizationRegister from "./pages/auth/OrganizationRegister";
 
 import CustomerDashboard from "./pages/customer/Dashboard";
 import CreateTicket from "./pages/customer/CreateTicket";
@@ -79,9 +81,12 @@ const ProtectedRoute = ({
 };
 
 const AppRoutes = () => {
+  const location = useLocation();
+  const showNavbar = !["/login", "/register", "/register-organization"].includes(location.pathname);
+
   return (
     <>
-      <Navbar />
+      {showNavbar && <Navbar />}
 
       <Routes>
         <Route
@@ -102,6 +107,11 @@ const AppRoutes = () => {
         <Route
           path="/register"
           element={<Register />}
+        />
+
+        <Route
+          path="/register-organization"
+          element={<OrganizationRegister />}
         />
 
         {/* Customer */}

@@ -45,7 +45,7 @@ const createTicket = async (req, res) => {
     const {
       responseDueAt,
       resolutionDueAt
-    } = await calculateSla(priority);
+    } = await calculateSla(priority, req.user.organization_id);
 
     const result = await pool.query(
       `INSERT INTO tickets
@@ -56,10 +56,11 @@ const createTicket = async (req, res) => {
          category,
          priority,
          response_due_at,
-         resolution_due_at
+         resolution_due_at,
+         organization_id
        )
        VALUES
-       ($1, $2, $3, $4, $5, $6, $7)
+       ($1, $2, $3, $4, $5, $6, $7, $8)
        RETURNING *`,
       [
         req.user.id,
@@ -68,7 +69,8 @@ const createTicket = async (req, res) => {
         category || null,
         priority,
         responseDueAt,
-        resolutionDueAt
+        resolutionDueAt,
+        req.user.organization_id
       ]
     );
 
@@ -80,13 +82,14 @@ const createTicket = async (req, res) => {
 
       await pool.query(
         `INSERT INTO ticket_messages
-         (ticket_id, sender_id, message, attachment_url)
-         VALUES ($1, $2, $3, $4)`,
+         (ticket_id, sender_id, message, attachment_url, organization_id)
+         VALUES ($1, $2, $3, $4, $5)`,
         [
           ticket.id,
           req.user.id,
           "Attachment added with ticket",
-          attachmentUrl
+          attachmentUrl,
+          req.user.organization_id
         ]
       );
     }
@@ -96,14 +99,17 @@ const createTicket = async (req, res) => {
         id,
         email
        FROM users
-       WHERE role IN ('agent', 'admin')`
+       WHERE role IN ('agent', 'admin')
+         AND organization_id = $1`
+      [req.user.organization_id]
     );
 
     for (const user of agentsResult.rows) {
       await createNotification(
         user.id,
         `New ticket #${ticket.id} was created: ${ticket.subject}`,
-        ticket.id
+        ticket.id,
+        req.user.organization_id
       );
 
       await sendNewTicketEmail(
@@ -140,8 +146,9 @@ const getMyTickets = async (req, res) => {
         updated_at
        FROM tickets
        WHERE customer_id = $1
+         AND organization_id = $2
        ORDER BY created_at DESC`,
-      [req.user.id]
+      [req.user.id, req.user.organization_id]
     );
 
     res.json({
@@ -168,9 +175,11 @@ const getTicketDetails = async (req, res) => {
        FROM tickets t
        JOIN users u
          ON t.customer_id = u.id
+        AND u.organization_id = t.organization_id
        WHERE t.id = $1
-       AND t.customer_id = $2`,
-      [id, req.user.id]
+         AND t.customer_id = $2
+         AND t.organization_id = $3`,
+      [id, req.user.id, req.user.organization_id]
     );
 
     if (ticketResult.rows.length === 0) {
@@ -191,8 +200,9 @@ const getTicketDetails = async (req, res) => {
        JOIN users u
          ON tm.sender_id = u.id
        WHERE tm.ticket_id = $1
+         AND tm.organization_id = $2
        ORDER BY tm.created_at ASC`,
-      [id]
+      [id, req.user.organization_id]
     );
 
     res.json({
@@ -232,8 +242,9 @@ const addMessage = async (req, res) => {
         subject
        FROM tickets
        WHERE id = $1
-       AND customer_id = $2`,
-      [id, req.user.id]
+         AND customer_id = $2
+         AND organization_id = $3`,
+      [id, req.user.id, req.user.organization_id]
     );
 
     if (ticketResult.rows.length === 0) {
@@ -268,9 +279,10 @@ const addMessage = async (req, res) => {
          ticket_id,
          sender_id,
          message,
-         attachment_url
+         attachment_url,
+         organization_id
        )
-       VALUES ($1, $2, $3, $4)
+       VALUES ($1, $2, $3, $4, $5)
        RETURNING
          id,
          message,
@@ -280,7 +292,8 @@ const addMessage = async (req, res) => {
         id,
         req.user.id,
         messageText,
-        attachmentUrl
+        attachmentUrl,
+        req.user.organization_id
       ]
     );
 
@@ -288,14 +301,16 @@ const addMessage = async (req, res) => {
       await createNotification(
         ticket.assigned_agent_id,
         `Customer replied to ticket #${id}: ${ticket.subject}`,
-        Number(id)
+        Number(id),
+        req.user.organization_id
       );
 
       const agentResult = await pool.query(
         `SELECT email
          FROM users
-         WHERE id = $1`,
-        [ticket.assigned_agent_id]
+         WHERE id = $1
+           AND organization_id = $2`,
+        [ticket.assigned_agent_id, req.user.organization_id]
       );
 
       if (agentResult.rows.length > 0) {
@@ -310,8 +325,9 @@ const addMessage = async (req, res) => {
       `UPDATE tickets
        SET status = 'waiting_for_customer',
            updated_at = CURRENT_TIMESTAMP
-       WHERE id = $1`,
-      [id]
+       WHERE id = $1
+         AND organization_id = $2`,
+      [id, req.user.organization_id]
     );
 
     res.status(201).json({

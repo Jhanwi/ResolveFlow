@@ -16,13 +16,15 @@ const getSlaPolicies = async (req, res) => {
         response_minutes,
         resolution_minutes
        FROM sla_policies
+       WHERE organization_id = $1
        ORDER BY
          CASE priority
            WHEN 'critical' THEN 1
            WHEN 'high' THEN 2
            WHEN 'medium' THEN 3
            WHEN 'low' THEN 4
-         END`
+         END`,
+      [req.user.organization_id]
     );
 
     res.json({
@@ -73,13 +75,14 @@ const createSlaPolicy = async (req, res) => {
 
     const result = await pool.query(
       `INSERT INTO sla_policies
-       (priority, response_minutes, resolution_minutes)
-       VALUES ($1, $2, $3)
+       (priority, response_minutes, resolution_minutes, organization_id)
+       VALUES ($1, $2, $3, $4)
        RETURNING *`,
       [
         priority,
         Number(responseMinutes),
-        Number(resolutionMinutes)
+        Number(resolutionMinutes),
+        req.user.organization_id
       ]
     );
 
@@ -145,12 +148,14 @@ const updateSlaPolicy = async (req, res) => {
            response_minutes = $2,
            resolution_minutes = $3
        WHERE id = $4
+       AND organization_id = $5
        RETURNING *`,
       [
         priority,
         Number(responseMinutes),
         Number(resolutionMinutes),
-        id
+        id,
+        req.user.organization_id
       ]
     );
 

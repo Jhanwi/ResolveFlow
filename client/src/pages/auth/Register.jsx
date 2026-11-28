@@ -9,7 +9,8 @@ const Register = () => {
   const [form, setForm] = useState({
     name: "",
     email: "",
-    password: ""
+    password: "",
+    organizationSlug: ""
   });
 
   const [error, setError] = useState("");
@@ -75,6 +76,18 @@ const Register = () => {
             placeholder="Enter your email"
             required
           />
+
+          <label>Organisation code (optional)</label>
+
+          <input
+            type="text"
+            name="organizationSlug"
+            value={form.organizationSlug}
+            onChange={handleChange}
+            placeholder="e.g. acme-technologies"
+          />
+
+          <small>Leave blank to join the Legacy Workspace.</small>
 
           <label>Password</label>
 

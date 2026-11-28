@@ -7,19 +7,22 @@ const {
 const getDashboard = async (req, res) => {
   try {
     const totalResult = await pool.query(
-      "SELECT COUNT(*) FROM tickets"
+      "SELECT COUNT(*) FROM tickets WHERE organization_id = $1",
+      [req.user.organization_id]
     );
 
     const openResult = await pool.query(
       `SELECT COUNT(*)
        FROM tickets
-       WHERE status != 'resolved'`
+       WHERE status != 'resolved' AND organization_id = $1`,
+      [req.user.organization_id]
     );
 
     const resolvedResult = await pool.query(
       `SELECT COUNT(*)
        FROM tickets
-       WHERE status = 'resolved'`
+       WHERE status = 'resolved' AND organization_id = $1`,
+      [req.user.organization_id]
     );
 
     const slaResult = await pool.query(
@@ -31,7 +34,9 @@ const getDashboard = async (req, res) => {
             AND
             (resolution_due_at IS NULL OR resolution_due_at >= CURRENT_TIMESTAMP)
         ) AS within_sla
-       FROM tickets`
+       FROM tickets
+       WHERE organization_id = $1`,
+      [req.user.organization_id]
     );
 
     const categoryResult = await pool.query(
@@ -39,8 +44,10 @@ const getDashboard = async (req, res) => {
         COALESCE(category, 'Uncategorized') AS category,
         COUNT(*) AS count
        FROM tickets
+       WHERE organization_id = $1
        GROUP BY category
-       ORDER BY count DESC`
+       ORDER BY count DESC`,
+      [req.user.organization_id]
     );
 
     const priorityResult = await pool.query(
@@ -48,8 +55,10 @@ const getDashboard = async (req, res) => {
         priority,
         COUNT(*) AS count
        FROM tickets
+       WHERE organization_id = $1
        GROUP BY priority
-       ORDER BY count DESC`
+       ORDER BY count DESC`,
+      [req.user.organization_id]
     );
 
     const volumeResult = await pool.query(
@@ -58,8 +67,10 @@ const getDashboard = async (req, res) => {
         COUNT(*) AS count
        FROM tickets
        WHERE created_at >= CURRENT_DATE - INTERVAL '7 days'
+       AND organization_id = $1
        GROUP BY DATE(created_at)
-       ORDER BY date`
+       ORDER BY date`,
+      [req.user.organization_id]
     );
 
     const recentResult = await pool.query(
@@ -74,10 +85,14 @@ const getDashboard = async (req, res) => {
        FROM tickets t
        JOIN users customer
          ON t.customer_id = customer.id
+       AND customer.organization_id = t.organization_id
        LEFT JOIN users agent
          ON t.assigned_agent_id = agent.id
+       AND agent.organization_id = t.organization_id
+       WHERE t.organization_id = $1
        ORDER BY t.created_at DESC
-       LIMIT 10`
+       LIMIT 10`,
+      [req.user.organization_id]
     );
 
     const totalTickets =
@@ -133,8 +148,8 @@ const getAllTickets = async (req, res) => {
       agentId = ""
     } = req.query;
 
-    const values = [];
-    const conditions = [];
+    const values = [req.user.organization_id];
+    const conditions = ["t.organization_id = $1"];
 
     if (search.trim()) {
       values.push(`%${search.trim()}%`);
@@ -195,8 +210,10 @@ const getAllTickets = async (req, res) => {
        FROM tickets t
        JOIN users customer
          ON t.customer_id = customer.id
+        AND customer.organization_id = t.organization_id
        LEFT JOIN users agent
          ON t.assigned_agent_id = agent.id
+        AND agent.organization_id = t.organization_id
        ${whereClause}
        ORDER BY t.created_at DESC`,
       values
@@ -223,7 +240,9 @@ const getAgents = async (req, res) => {
         email
        FROM users
        WHERE role = 'agent'
-       ORDER BY name ASC`
+         AND organization_id = $1
+       ORDER BY name ASC`,
+      [req.user.organization_id]
     );
 
     res.json({
@@ -248,7 +267,9 @@ const getCustomers = async (req, res) => {
         created_at
        FROM users
        WHERE role = 'customer'
-       ORDER BY created_at DESC`
+         AND organization_id = $1
+       ORDER BY created_at DESC`,
+      [req.user.organization_id]
     );
 
     res.json({
@@ -281,8 +302,9 @@ const assignTicket = async (req, res) => {
         email
        FROM users
        WHERE id = $1
-       AND role = 'agent'`,
-      [agentId]
+       AND role = 'agent'
+       AND organization_id = $2`,
+      [agentId, req.user.organization_id]
     );
 
     if (agentResult.rows.length === 0) {
@@ -299,8 +321,9 @@ const assignTicket = async (req, res) => {
         assigned_agent_id,
         status
        FROM tickets
-       WHERE id = $1`,
-      [id]
+       WHERE id = $1
+       AND organization_id = $2`,
+      [id, req.user.organization_id]
     );
 
     if (ticketResult.rows.length === 0) {
@@ -326,17 +349,20 @@ const assignTicket = async (req, res) => {
          END,
          updated_at = CURRENT_TIMESTAMP
        WHERE id = $2
+       AND organization_id = $3
        RETURNING *`,
       [
         agentId,
-        id
+        id,
+        req.user.organization_id
       ]
     );
 
     await createNotification(
       agent.id,
       `Ticket #${id} has been assigned to you: ${ticket.subject}`,
-      Number(id)
+      Number(id),
+      req.user.organization_id
     );
 
     res.json({
@@ -372,14 +398,18 @@ const getSlaBreaches = async (req, res) => {
        FROM tickets t
        JOIN users customer
          ON t.customer_id = customer.id
+        AND customer.organization_id = t.organization_id
        LEFT JOIN users agent
          ON t.assigned_agent_id = agent.id
-       WHERE t.status != 'resolved'
+        AND agent.organization_id = t.organization_id
+       WHERE t.organization_id = $1
+       AND t.status != 'resolved'
        AND (
          t.response_due_at < CURRENT_TIMESTAMP
          OR t.resolution_due_at < CURRENT_TIMESTAMP
        )
-       ORDER BY t.created_at ASC`
+       ORDER BY t.created_at ASC`,
+      [req.user.organization_id]
     );
 
     res.json({
@@ -403,13 +433,15 @@ const getSlaPolicies = async (req, res) => {
         response_minutes,
         resolution_minutes
        FROM sla_policies
+       WHERE organization_id = $1
        ORDER BY
          CASE priority
            WHEN 'critical' THEN 1
            WHEN 'high' THEN 2
            WHEN 'medium' THEN 3
            WHEN 'low' THEN 4
-         END`
+         END`,
+      [req.user.organization_id]
     );
 
     res.json({
@@ -448,14 +480,16 @@ const createSlaPolicy = async (req, res) => {
        (
          priority,
          response_minutes,
-         resolution_minutes
+         resolution_minutes,
+         organization_id
        )
-       VALUES ($1, $2, $3)
+       VALUES ($1, $2, $3, $4)
        RETURNING *`,
       [
         priority,
         responseMinutes,
-        resolutionMinutes
+        resolutionMinutes,
+        req.user.organization_id
       ]
     );
 
@@ -500,12 +534,14 @@ const updateSlaPolicy = async (req, res) => {
          response_minutes = $2,
          resolution_minutes = $3
        WHERE id = $4
+         AND organization_id = $5
        RETURNING *`,
       [
         priority,
         responseMinutes,
         resolutionMinutes,
-        id
+        id,
+        req.user.organization_id
       ]
     );
 

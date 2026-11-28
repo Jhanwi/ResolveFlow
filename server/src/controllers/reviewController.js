@@ -26,8 +26,9 @@ const createReview = async (req, res) => {
       `SELECT id, status
        FROM tickets
        WHERE id = $1
-       AND customer_id = $2`,
-      [id, req.user.id]
+       AND customer_id = $2
+       AND organization_id = $3`,
+      [id, req.user.id, req.user.organization_id]
     );
 
     if (ticketResult.rows.length === 0) {
@@ -48,8 +49,9 @@ const createReview = async (req, res) => {
     const existingReview = await pool.query(
       `SELECT id
        FROM reviews
-       WHERE ticket_id = $1`,
-      [id]
+       WHERE ticket_id = $1
+       AND organization_id = $2`,
+      [id, req.user.organization_id]
     );
 
     if (existingReview.rows.length > 0) {
@@ -60,14 +62,15 @@ const createReview = async (req, res) => {
 
     const result = await pool.query(
       `INSERT INTO reviews
-       (ticket_id, customer_id, rating, comment)
-       VALUES ($1, $2, $3, $4)
+       (ticket_id, customer_id, rating, comment, organization_id)
+       VALUES ($1, $2, $3, $4, $5)
        RETURNING *`,
       [
         id,
         req.user.id,
         ratingNumber,
-        comment?.trim() || null
+        comment?.trim() || null,
+        req.user.organization_id
       ]
     );
 
@@ -97,8 +100,9 @@ const getTicketReview = async (req, res) => {
         created_at
        FROM reviews
        WHERE ticket_id = $1
-       AND customer_id = $2`,
-      [id, req.user.id]
+       AND customer_id = $2
+       AND organization_id = $3`,
+      [id, req.user.id, req.user.organization_id]
     );
 
     if (result.rows.length === 0) {

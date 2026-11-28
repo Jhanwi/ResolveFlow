@@ -13,6 +13,20 @@ const register = async (userData) => {
   return response.data;
 };
 
+const registerOrganization = async (userData) => {
+  const response = await axios.post(
+    `${API_URL}/register-organization`,
+    userData
+  );
+
+  if (response.data.token) {
+    localStorage.setItem("token", response.data.token);
+    localStorage.setItem("user", JSON.stringify(response.data.user));
+  }
+
+  return response.data;
+};
+
 const login = async (userData) => {
   const response = await axios.post(`${API_URL}/login`, userData);
 
@@ -41,6 +55,7 @@ const getUser = () => {
 
 export {
   register,
+  registerOrganization,
   login,
   logout,
   getToken,

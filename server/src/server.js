@@ -57,6 +57,8 @@ app.use("/api/agent", agentRoutes);
 
 app.use("/api/admin", adminRoutes);
 
+app.use("/api/sla", slaRoutes);
+
 app.use("/api/notifications", notificationRoutes);
 
 app.use("/api/customer", reviewRoutes);

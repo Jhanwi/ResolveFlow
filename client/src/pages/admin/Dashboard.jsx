@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 import {
   Ticket,
   Users,
@@ -15,6 +16,7 @@ import {
 } from "../../services/adminService";
 
 const Dashboard = () => {
+  const { user } = useAuth();
   const [stats, setStats] = useState(null);
   const [recentTickets, setRecentTickets] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -78,6 +80,27 @@ const Dashboard = () => {
           {error}
         </div>
       )}
+
+      <div className="admin-section">
+        <div className="section-header">
+          <h2>Organisation Workspace</h2>
+        </div>
+
+        <p>
+          <strong>Organisation:</strong>{" "}
+          {user?.organization || "Not available"}
+        </p>
+
+        <p>
+          <strong>Organisation code:</strong>{" "}
+          <code>{user?.organization_slug || "Not available"}</code>
+        </p>
+
+        <p>
+          Share this code with customers so they can register
+          under your organisation.
+        </p>
+      </div>
 
       <div className="stats-grid">
         <div className="stat-card">
