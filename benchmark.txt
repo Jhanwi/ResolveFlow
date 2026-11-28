@@ -1,0 +1,42 @@
+This is ApacheBench, Version 2.3 <$Revision: 1903618 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking localhost (be patient)
+
+
+Server Software:        
+Server Hostname:        localhost
+Server Port:            5000
+
+Document Path:          /api/health
+Document Length:        115 bytes
+
+Concurrency Level:      50
+Time taken for tests:   0.966 seconds
+Complete requests:      1000
+Failed requests:        0
+Total transferred:      355000 bytes
+HTML transferred:       115000 bytes
+Requests per second:    1034.67 [#/sec] (mean)
+Time per request:       48.325 [ms] (mean)
+Time per request:       0.966 [ms] (mean, across all concurrent requests)
+Transfer rate:          358.70 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.9      0       7
+Processing:     0  101  32.5    104     234
+Waiting:        0  100  31.9    103     233
+Total:          0  101  32.7    104     240
+
+Percentage of the requests served within a certain time (ms)
+  50%    104
+  66%    110
+  75%    112
+  80%    114
+  90%    127
+  95%    142
+  98%    181
+  99%    217
+ 100%    240 (longest request)
