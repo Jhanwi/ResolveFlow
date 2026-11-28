@@ -12,13 +12,18 @@ const {
   getSlaBreaches,
   getSlaPolicies,
   createSlaPolicy,
-  updateSlaPolicy
+  updateSlaPolicy,
+  getQaEvaluations,
+  createQaEvaluation
 } = require("../controllers/adminController");
 
 const router = express.Router();
 
 router.use(protect);
 router.use(allowRoles("admin"));
+
+router.get("/qa", getQaEvaluations);
+router.post("/qa", createQaEvaluation);
 
 router.get(
   "/dashboard",

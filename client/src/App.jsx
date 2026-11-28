@@ -9,6 +9,7 @@ import {
 import { AuthProvider, useAuth } from "./context/AuthContext";
 
 import Navbar from "./components/Navbar";
+import AdminLayout from "./components/AdminLayout";
 
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
@@ -77,12 +78,15 @@ const ProtectedRoute = ({
     }
   }
 
-  return children;
+  return user.role === "admin"
+    ? <AdminLayout>{children}</AdminLayout>
+    : children;
 };
 
 const AppRoutes = () => {
   const location = useLocation();
-  const showNavbar = !["/login", "/register", "/register-organization"].includes(location.pathname);
+  const isAdminArea = location.pathname.startsWith("/admin");
+  const showNavbar = !isAdminArea && !["/login", "/register", "/register-organization"].includes(location.pathname);
 
   return (
     <>

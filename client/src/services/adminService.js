@@ -10,6 +10,25 @@ const getHeaders = () => {
   };
 };
 
+const getQaEvaluations = async () => {
+  const response = await axios.get(
+    `${API_URL}/qa`,
+    { headers: getHeaders() }
+  );
+
+  return response.data;
+};
+
+const createQaEvaluation = async (evaluationData) => {
+  const response = await axios.post(
+    `${API_URL}/qa`,
+    evaluationData,
+    { headers: getHeaders() }
+  );
+
+  return response.data;
+};
+
 const getDashboard = async () => {
   const response = await axios.get(
     `${API_URL}/dashboard`,
@@ -50,6 +69,10 @@ const getAllTickets = async (filters = {}) => {
       "agentId",
       filters.agentId
     );
+  }
+
+  if (filters.queueFilter) {
+    params.append("queueFilter", filters.queueFilter);
   }
 
   const response = await axios.get(
@@ -154,6 +177,8 @@ const updateSlaPolicy = async (
 
 export {
   getDashboard,
+  getQaEvaluations,
+  createQaEvaluation,
   getAllTickets,
   getAgents,
   getCustomers,

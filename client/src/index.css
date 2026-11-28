@@ -1451,3 +1451,358 @@ body {
 [data-theme="dark"] .notification-view-all:hover {
   background: #394A40;
 }
+
+/* ResolveFlow admin ticket queue KPI cards */
+.rf-queue-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.rf-queue-metric {
+  min-width: 0;
+  min-height: 88px;
+  padding: 11px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.rf-queue-metric:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #263b3510;
+}
+
+.rf-queue-metric > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #647368;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.rf-queue-metric > div svg {
+  flex: none;
+  color: #49634f;
+}
+
+.rf-queue-metric > strong {
+  color: #293d32;
+  font: 500 25px Georgia, serif;
+  line-height: 1;
+}
+
+.rf-queue-metric > small {
+  color: #849087;
+  font-size: 9px;
+}
+
+.rf-queue-open {
+  background: #f5e7dc;
+  border-color: #f0ded0;
+}
+
+.rf-queue-pending {
+  background: #e4ece4;
+  border-color: #dce7dc;
+}
+
+.rf-queue-unassigned {
+  background: #f2efdf;
+  border-color: #ebe7d6;
+}
+
+.rf-queue-priority {
+  background: #f2e5df;
+  border-color: #eddbd3;
+}
+
+.rf-queue-priority > div svg {
+  color: #a85f43;
+}
+
+@media (max-width: 800px) {
+  .rf-queue-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .rf-queue-metrics {
+    gap: 8px;
+  }
+
+  .rf-queue-metric {
+    min-height: 82px;
+    padding: 10px;
+  }
+}
+
+/* NinaLabs-inspired colourful Ticket Queue cards */
+.rf-queue-metric {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(38, 48, 80, 0.06);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.rf-queue-metric::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  right: -28px;
+  bottom: -35px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.35);
+  pointer-events: none;
+}
+
+.rf-queue-metric:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(38, 48, 80, .13);
+}
+
+.rf-queue-metric > div span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rf-queue-open > div span::before { content: "📩"; }
+.rf-queue-pending > div span::before { content: "⏳"; }
+.rf-queue-unassigned > div span::before { content: "👤"; }
+.rf-queue-priority > div span::before { content: "🚨"; }
+
+.rf-queue-metric > div svg {
+  transition: transform .25s ease;
+}
+
+.rf-queue-metric:hover > div svg {
+  transform: rotate(-10deg) scale(1.15);
+}
+
+.rf-queue-open {
+  background: linear-gradient(135deg, #e5efff, #f1eaff);
+  border-color: #d9e5ff;
+}
+
+.rf-queue-pending {
+  background: linear-gradient(135deg, #fff0dc, #fff6e9);
+  border-color: #ffe5c5;
+}
+
+.rf-queue-unassigned {
+  background: linear-gradient(135deg, #e1f7ef, #effaf5);
+  border-color: #d2f0e4;
+}
+
+.rf-queue-priority {
+  background: linear-gradient(135deg, #ffe5e8, #fff0f0);
+  border-color: #f8d5dc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-queue-metric,
+  .rf-queue-metric > div svg {
+    transition: none;
+  }
+}
+
+/* Active Ticket Queue KPI selection */
+.rf-queue-metric {
+  cursor: pointer;
+  outline: none;
+}
+
+.rf-queue-metric:focus-visible {
+  outline: 3px solid #6875dc;
+  outline-offset: 3px;
+}
+
+.rf-queue-metric.rf-queue-active {
+  transform: translateY(-4px);
+  border: 2px solid #7775dc;
+  box-shadow: 0 9px 24px rgba(92, 91, 190, .20);
+}
+
+.rf-queue-metric.rf-queue-active::after {
+  background: rgba(255, 255, 255, .48);
+}
+
+.rf-queue-metric.rf-queue-active > strong {
+  color: #5147a8;
+}
+
+
+/* Compact ticket queue pagination */
+.rf-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid #e8eeea;
+  background: #fff;
+  font-size: 12px;
+}
+
+.rf-pagination-info {
+  color: #718078;
+}
+
+.rf-pagination-info strong {
+  color: #263b35;
+}
+
+.rf-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rf-pagination-controls label,
+.rf-pagination-page {
+  color: #66766e;
+  font-size: 12px;
+}
+
+.rf-pagination-controls select,
+.rf-pagination-controls button {
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid #dce5df;
+  border-radius: 6px;
+  background: #fff;
+  color: #263b35;
+  font-size: 12px;
+}
+
+.rf-pagination-controls button {
+  cursor: pointer;
+  font-weight: 600;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.rf-pagination-controls button:not(:disabled):hover {
+  background: #edf3ef;
+  border-color: #9aafa2;
+}
+
+.rf-pagination-controls button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .rf-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* ===== Ticket table pagination refinement ===== */
+.table-card > .rf-pagination {
+  width: 100%;
+  min-height: 58px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 18px;
+  margin: 0;
+  background: #f8faf8;
+  border-top: 1px solid #e2e9e4;
+  border-radius: 0 0 10px 10px;
+}
+
+.rf-pagination-info {
+  white-space: nowrap;
+  font-size: 12px;
+  color: #68776e;
+}
+
+.rf-pagination-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.rf-pagination-controls label {
+  white-space: nowrap;
+  font-size: 12px;
+  color: #68776e;
+}
+
+.rf-pagination-controls select {
+  height: 32px;
+  min-width: 58px;
+  padding: 0 8px;
+  border: 1px solid #d5dfd8;
+  border-radius: 6px;
+  background: #fff;
+  color: #263b35;
+  outline: none;
+}
+
+.rf-pagination-controls select:focus {
+  border-color: #718d7d;
+  box-shadow: 0 0 0 2px rgba(59, 85, 73, .10);
+}
+
+.rf-pagination-page {
+  min-width: 76px;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 12px;
+  color: #52645a;
+}
+
+.rf-pagination-controls button {
+  height: 32px;
+  min-width: 82px;
+  padding: 0 11px;
+  border: 1px solid #d5dfd8;
+  border-radius: 6px;
+  background: #fff;
+  color: #263b35;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rf-pagination-controls button:not(:disabled):hover {
+  background: #edf3ef;
+  border-color: #8da495;
+}
+
+.rf-pagination-controls button:disabled {
+  background: #f1f3f1;
+  color: #a3ada6;
+  border-color: #e4e8e5;
+}
+
+@media (max-width: 700px) {
+  .table-card > .rf-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .rf-pagination-controls {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}

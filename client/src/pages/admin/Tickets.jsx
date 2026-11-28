@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Ticket, Clock3, UserX, AlertTriangle } from "lucide-react";
 
 import {
   getAllTickets,
+  getDashboard,
   getAgents,
   assignTicket
 } from "../../services/adminService";
@@ -12,6 +14,8 @@ import PriorityBadge from "../../components/PriorityBadge";
 const Tickets = () => {
   const [tickets, setTickets] =
     useState([]);
+
+  const [stats, setStats] = useState({});
 
   const [agents, setAgents] =
     useState([]);
@@ -37,6 +41,19 @@ const Tickets = () => {
   const [error, setError] =
     useState("");
 
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+
+  const totalPages = Math.max(1, Math.ceil(tickets.length / pageSize));
+
+  const paginatedTickets = useMemo(() => {
+    const start = (currentPage - 1) * pageSize;
+    return tickets.slice(start, start + pageSize);
+  }, [tickets, currentPage, pageSize]);
+
+  const startItem = tickets.length === 0 ? 0 : (currentPage - 1) * pageSize + 1;
+  const endItem = Math.min(currentPage * pageSize, tickets.length);
+
   useEffect(() => {
     loadData();
   }, []);
@@ -48,10 +65,12 @@ const Tickets = () => {
 
       const [
         ticketData,
-        agentData
+        agentData,
+        dashboardData
       ] = await Promise.all([
         getAllTickets(),
-        getAgents()
+        getAgents(),
+        getDashboard()
       ]);
 
       setTickets(
@@ -61,6 +80,8 @@ const Tickets = () => {
       setAgents(
         agentData.agents
       );
+
+      setStats(dashboardData.stats || {});
     } catch (error) {
       console.error(error);
 
@@ -87,6 +108,7 @@ const Tickets = () => {
         });
 
       setTickets(data.tickets);
+      setCurrentPage(1);
     } catch (error) {
       console.error(error);
 
@@ -146,6 +168,32 @@ const Tickets = () => {
           </p>
         </div>
       </div>
+
+      <section className="rf-queue-metrics">
+        <article className="rf-queue-metric rf-queue-open">
+          <div><span>Open tickets</span><Ticket size={19} /></div>
+          <strong>{stats.openTickets ?? 0}</strong>
+          <small>Awaiting support</small>
+        </article>
+
+        <article className="rf-queue-metric rf-queue-pending">
+          <div><span>Pending tickets</span><Clock3 size={19} /></div>
+          <strong>{stats.pendingTickets ?? 0}</strong>
+          <small>In progress or waiting</small>
+        </article>
+
+        <article className="rf-queue-metric rf-queue-unassigned">
+          <div><span>Unassigned</span><UserX size={19} /></div>
+          <strong>{stats.unassignedTickets ?? 0}</strong>
+          <small>Need an agent</small>
+        </article>
+
+        <article className="rf-queue-metric rf-queue-priority">
+          <div><span>High priority</span><AlertTriangle size={19} /></div>
+          <strong>{stats.highPriorityTickets ?? 0}</strong>
+          <small>Active urgent requests</small>
+        </article>
+      </section>
 
       <div className="filter-card">
         <form
@@ -315,7 +363,7 @@ const Tickets = () => {
               </thead>
 
               <tbody>
-                {tickets.map((ticket) => (
+                {paginatedTickets.map((ticket) => (
                   <tr key={ticket.id}>
                     <td>
                       #{ticket.id}
@@ -408,6 +456,51 @@ const Tickets = () => {
                 ))}
               </tbody>
             </table>
+          </div>
+        )}
+
+        {!loading && tickets.length > 0 && (
+          <div className="rf-pagination">
+            <div className="rf-pagination-info">
+              Showing <strong>{startItem}–{endItem}</strong> of{" "}
+              <strong>{tickets.length}</strong> tickets
+            </div>
+
+            <div className="rf-pagination-controls">
+              <label htmlFor="ticket-page-size">Rows per page</label>
+              <select
+                id="ticket-page-size"
+                value={pageSize}
+                onChange={(event) => {
+                  setPageSize(Number(event.target.value));
+                  setCurrentPage(1);
+                }}
+              >
+                {[5, 10, 20, 50].map((size) => (
+                  <option key={size} value={size}>{size}</option>
+                ))}
+              </select>
+
+              <span className="rf-pagination-page">
+                Page {currentPage} of {totalPages}
+              </span>
+
+              <button
+                type="button"
+                onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                disabled={currentPage === 1}
+              >
+                ← Previous
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
+                disabled={currentPage >= totalPages}
+              >
+                Next →
+              </button>
+            </div>
           </div>
         )}
       </div>

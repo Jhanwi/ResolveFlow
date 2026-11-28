@@ -1,0 +1,45 @@
+
+.agent-performance {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #e8e5dc;
+}
+
+.agent-performance-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  color: #52645b;
+  font-size: 13px;
+}
+
+.agent-performance-label span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.agent-performance-label strong {
+  color: #263b35;
+  font-size: 14px;
+}
+
+.agent-progress-track {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e9eee9;
+}
+
+.agent-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6c927c, #d18b62);
+  transition: width 0.4s ease;
+}
+
+.agent-performance-label svg {
+  color: #d18b62;
+}

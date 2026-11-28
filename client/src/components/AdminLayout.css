@@ -1,0 +1,99 @@
+
+.rf-admin-shell {
+  --admin-green: #263b35;
+  --admin-green-light: #344d43;
+  --admin-terracotta: #c9825b;
+  --admin-ivory: #f5f0e8;
+  --admin-sage: #e6ece5;
+  --admin-ink: #29332f;
+  --admin-muted: #7c8780;
+  --admin-border: #e8e4dc;
+  display: flex;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 85% 5%, rgba(220,229,222,.55), transparent 34%),
+    var(--admin-ivory);
+  color: var(--admin-ink);
+}
+.rf-admin-sidebar {
+  width: 258px;
+  min-width: 258px;
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 15px 16px;
+  color: #f7f5ef;
+  background: var(--admin-green);
+  transition: width .22s ease, min-width .22s ease;
+  z-index: 30;
+}
+.rf-admin-shell.is-collapsed .rf-admin-sidebar {
+  width: 82px;
+  min-width: 82px;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.rf-admin-brand { display:flex; align-items:center; gap:11px; min-height:48px; padding:0 5px; }
+.rf-admin-brand-icon { width:39px; height:39px; flex-shrink:0; display:grid; place-items:center; border-radius:12px; color:#fff; background:#c9825b; }
+.rf-admin-brand-name { font-size:17px; font-weight:750; letter-spacing:-.4px; white-space:nowrap; }
+.rf-admin-brand-name small { display:block; margin-top:3px; color:#b9c8bd; font-size:8px; letter-spacing:1.5px; font-weight:600; }
+.rf-admin-collapse { margin-left:auto; border:0; color:#dce5de; background:transparent; cursor:pointer; padding:5px; }
+.rf-admin-mobile-close { display:none; }
+.rf-admin-nav-caption { margin:39px 10px 12px; color:#aabbb0; font-size:9px; letter-spacing:1.7px; font-weight:700; }
+.rf-admin-nav { display:flex; flex-direction:column; gap:5px; }
+.rf-admin-nav-link { min-height:46px; display:flex; align-items:center; gap:13px; padding:0 12px; border-radius:9px; color:#d5dfd8; font-size:13px; font-weight:550; transition:background .18s,color .18s; white-space:nowrap; }
+.rf-admin-nav-link svg { flex-shrink:0; }
+.rf-admin-nav-link:hover { background:rgba(255,255,255,.09); color:#fff; }
+.rf-admin-nav-link.active { color:#fff; background:#3b5549; box-shadow:inset 3px 0 #d18b62; }
+.rf-admin-shell.is-collapsed .rf-admin-nav-link { justify-content:center; padding:0; }
+.rf-admin-sidebar-help { margin-top:auto; margin-bottom:18px; padding:15px; border:1px solid rgba(255,255,255,.12); border-radius:12px; background:rgba(255,255,255,.07); }
+.rf-admin-help-icon { width:31px; height:31px; display:grid; place-items:center; margin-bottom:10px; border-radius:9px; color:#f1c3a6; background:rgba(209,139,98,.17); }
+.rf-admin-sidebar-help strong { display:block; font-size:12px; }
+.rf-admin-sidebar-help p { margin:6px 0 10px; color:#bdcbc1; font-size:10px; line-height:1.5; }
+.rf-admin-sidebar-help > span { color:#e8b18f; font-size:10px; font-weight:650; }
+.rf-admin-profile { display:flex; align-items:center; gap:10px; padding:14px 3px 0; border-top:1px solid rgba(255,255,255,.14); }
+.rf-admin-avatar { width:35px; height:35px; flex-shrink:0; display:grid; place-items:center; border-radius:50%; color:#263b35; background:#e2c3a9; font-size:13px; font-weight:750; }
+.rf-admin-profile-info { min-width:0; display:flex; flex:1; flex-direction:column; gap:3px; }
+.rf-admin-profile-info strong { overflow:hidden; color:#fff; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
+.rf-admin-profile-info span { color:#b8c7bd; font-size:10px; }
+.rf-admin-logout { padding:7px; border:0; border-radius:7px; color:#d6e0d8; background:transparent; cursor:pointer; }
+.rf-admin-logout:hover { color:#fff; background:rgba(255,255,255,.1); }
+.rf-admin-shell.is-collapsed .rf-admin-profile { justify-content:center; flex-wrap:wrap; }
+.rf-admin-main { min-width:0; flex:1; }
+.rf-admin-topbar { height:70px; display:flex; align-items:center; justify-content:space-between; gap:18px; padding:0 34px; border-bottom:1px solid rgba(229,227,220,.9); background:rgba(255,255,255,.72); }
+.rf-admin-breadcrumb { display:flex; align-items:center; gap:10px; color:#89928c; font-size:12px; }
+.rf-admin-breadcrumb b { color:#c3c8c2; }
+.rf-admin-breadcrumb strong { color:#3d4a43; font-weight:650; }
+.rf-admin-top-actions { display:flex; align-items:center; gap:17px; }
+.rf-admin-theme-toggle { width:36px; height:36px; display:grid; place-items:center; border:1px solid var(--admin-border); border-radius:10px; color:var(--admin-green); background:#fff; cursor:pointer; }
+.rf-admin-top-user { display:flex; align-items:center; gap:9px; color:#46534b; font-size:11px; font-weight:650; }
+.rf-admin-avatar.small { width:30px; height:30px; font-size:11px; }
+.rf-admin-content { max-width:1600px; margin:0 auto; padding:30px 34px 48px; }
+.rf-admin-menu-button { display:none; border:0; background:transparent; color:var(--admin-green); cursor:pointer; }
+.rf-admin-mobile-overlay { display:none; }
+.rf-admin-shell [class*="notification"] { z-index:50; }
+[data-theme="dark"] .rf-admin-shell { --admin-ivory:#202b26; --admin-ink:#f1f2ec; --admin-border:#435148; background:#202b26; }
+[data-theme="dark"] .rf-admin-topbar { border-color:#435148; background:#26352e; }
+[data-theme="dark"] .rf-admin-breadcrumb strong, [data-theme="dark"] .rf-admin-top-user { color:#e5e9e3; }
+[data-theme="dark"] .rf-admin-theme-toggle { color:#f1c3a6; background:#34463c; border-color:#435148; }
+@media(max-width:900px) {
+  .rf-admin-sidebar { position:fixed; left:0; top:0; transform:translateX(-105%); transition:transform .22s ease; }
+  .rf-admin-sidebar.mobile-open { transform:translateX(0); }
+  .rf-admin-mobile-overlay { display:block; position:fixed; inset:0; z-index:29; border:0; background:rgba(20,32,26,.48); }
+  .rf-admin-menu-button { display:grid; place-items:center; }
+  .rf-admin-topbar { justify-content:flex-start; padding:0 20px; }
+  .rf-admin-top-actions { margin-left:auto; }
+  .rf-admin-collapse { display:none; }
+  .rf-admin-mobile-close { display:block; margin-left:auto; border:0; color:#fff; background:transparent; }
+  .rf-admin-content { padding:24px 20px 40px; }
+}
+@media(max-width:560px) {
+  .rf-admin-topbar { height:62px; gap:10px; padding:0 13px; }
+  .rf-admin-breadcrumb { font-size:10px; gap:6px; }
+  .rf-admin-top-user > span:last-child { display:none; }
+  .rf-admin-top-actions { gap:10px; }
+  .rf-admin-content { padding:20px 13px 32px; }
+}
