@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
-  LayoutDashboard, Ticket, PlusCircle, MessageSquare,
+  LayoutDashboard, Ticket, MessageSquare,
   Star, Menu, X, Moon, Sun, LogOut, Headset,
   ChevronLeft, ChevronRight, UserRound
 } from "lucide-react";
@@ -13,8 +13,7 @@ import "./CustomerTheme.css";
 
 const navigation = [
   { label: "Overview", path: "/dashboard", icon: LayoutDashboard, end: true },
-  { label: "My Tickets", path: "/tickets", icon: Ticket, end: true },
-  { label: "Create Ticket", path: "/tickets/create", icon: PlusCircle, end: true },
+  { label: "Tickets", path: "/tickets", icon: Ticket, end: true },
   { label: "Feedback", path: "/feedback", icon: MessageSquare },
   { label: "Ratings", path: "/ratings", icon: Star }
 ];

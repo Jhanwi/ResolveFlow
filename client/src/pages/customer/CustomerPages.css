@@ -1564,3 +1564,909 @@
     flex-direction: column;
   }
 }
+
+/* =========================================================
+   CUSTOMER TICKETS — LIGHT THEME
+========================================================= */
+
+.rf-customer-tickets {
+  max-width: 1500px;
+  margin: 0 auto;
+  color: #203b45;
+}
+
+.rf-tickets-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.rf-tickets-header h1 {
+  margin: 7px 0 4px;
+  color: #203b45;
+  font-size: 29px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.rf-tickets-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rf-tickets-refresh,
+.rf-tickets-create-button,
+.rf-ticket-cancel-button,
+.rf-ticket-close-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.rf-tickets-create-button {
+  color: #fff;
+  background: #147f86;
+  border: 1px solid #147f86;
+}
+
+.rf-tickets-create-button:hover:not(:disabled) {
+  background: #106b72;
+  border-color: #106b72;
+  transform: translateY(-1px);
+}
+
+.rf-tickets-refresh {
+  color: #315963;
+  background: #fff;
+  border: 1px solid #dce8eb;
+}
+
+.rf-tickets-refresh:hover:not(:disabled) {
+  background: #edf7f7;
+  border-color: #a9cfd0;
+}
+
+.rf-tickets-refresh:disabled,
+.rf-tickets-create-button:disabled,
+.rf-ticket-cancel-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.rf-spinning {
+  animation: rf-ticket-spin 1s linear infinite;
+}
+
+@keyframes rf-ticket-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Overview cards */
+
+.rf-tickets-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.rf-tickets-overview-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 17px;
+  background: #fff;
+  border: 1px solid #dce8eb;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(25, 65, 75, .035);
+}
+
+.rf-tickets-overview-icon {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 12px;
+}
+
+.rf-tickets-overview-icon.total {
+  color: #147f86;
+  background: #e3f4f3;
+}
+
+.rf-tickets-overview-icon.active {
+  color: #b7791f;
+  background: #fff4dc;
+}
+
+.rf-tickets-overview-icon.resolved {
+  color: #27845c;
+  background: #e4f5eb;
+}
+
+.rf-tickets-overview-card > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rf-tickets-overview-card strong {
+  color: #203b45;
+  font-size: 23px;
+  line-height: 1.1;
+}
+
+.rf-tickets-overview-card span:last-child {
+  color: #71858c;
+  font-size: 12px;
+}
+
+/* Panels and headings */
+
+.rf-customer-tickets .rf-customer-panel {
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #dce8eb;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(25, 65, 75, .035);
+}
+
+.rf-ticket-create-panel {
+  margin-bottom: 20px;
+}
+
+.rf-ticket-form-heading,
+.rf-ticket-list-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 19px;
+}
+
+.rf-ticket-form-heading h2,
+.rf-ticket-list-heading h2 {
+  margin: 5px 0;
+  color: #203b45;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.rf-ticket-form-heading p,
+.rf-ticket-list-heading p {
+  margin: 4px 0 0;
+  color: #71858c;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.rf-ticket-close-button {
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  min-height: 38px;
+  padding: 0;
+  color: #60777e;
+  background: #f2f7f7;
+  border: 1px solid #dce8eb;
+}
+
+.rf-ticket-close-button:hover {
+  color: #a33d3d;
+  background: #fff0f0;
+}
+
+/* Create ticket form */
+
+.rf-ticket-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.rf-ticket-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: #40575e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rf-ticket-field-wide {
+  grid-column: 1 / -1;
+}
+
+.rf-ticket-field input,
+.rf-ticket-field select,
+.rf-ticket-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  color: #203b45;
+  background: #fbfdfd;
+  border: 1px solid #d6e3e6;
+  border-radius: 9px;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.rf-ticket-field input,
+.rf-ticket-field select {
+  min-height: 42px;
+}
+
+.rf-ticket-field textarea {
+  min-height: 115px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.rf-ticket-field input:focus,
+.rf-ticket-field select:focus,
+.rf-ticket-field textarea:focus {
+  border-color: #26999c;
+  box-shadow: 0 0 0 3px rgba(38, 153, 156, .12);
+}
+
+.rf-ticket-field input::placeholder,
+.rf-ticket-field textarea::placeholder {
+  color: #91a4a9;
+}
+
+.rf-ticket-upload {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 12px;
+  color: #147f86;
+  background: #f2f9f9;
+  border: 1px dashed #9dc7c8;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rf-ticket-upload:hover {
+  background: #e8f5f4;
+}
+
+.rf-ticket-upload input {
+  display: none;
+}
+
+.rf-ticket-field-hint {
+  color: #819398;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.rf-ticket-form-error {
+  grid-column: 1 / -1;
+  padding: 11px 13px;
+  color: #a33d3d;
+  background: #fff1f0;
+  border: 1px solid #f1d0cd;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.rf-ticket-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  grid-column: 1 / -1;
+  padding-top: 5px;
+}
+
+.rf-ticket-cancel-button {
+  color: #526b72;
+  background: #fff;
+  border: 1px solid #d6e3e6;
+}
+
+.rf-ticket-cancel-button:hover:not(:disabled) {
+  background: #f1f7f7;
+}
+
+/* Ticket list and filters */
+
+.rf-ticket-list-heading {
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.rf-ticket-result-count {
+  padding: 6px 10px;
+  color: #147f86;
+  background: #e8f5f4;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.rf-ticket-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px;
+  margin: 17px 0;
+}
+
+.rf-ticket-search {
+  display: flex;
+  flex: 1 1 240px;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 0 12px;
+  color: #81969c;
+  background: #f8fbfb;
+  border: 1px solid #dce8eb;
+  border-radius: 10px;
+}
+
+.rf-ticket-search:focus-within {
+  border-color: #26999c;
+  box-shadow: 0 0 0 3px rgba(38, 153, 156, .09);
+}
+
+.rf-ticket-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0;
+  color: #203b45;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-size: 12px;
+}
+
+.rf-ticket-search input::placeholder {
+  color: #91a4a9;
+}
+
+.rf-ticket-search button {
+  display: grid;
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  color: #71858c;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.rf-ticket-search button:hover {
+  color: #a33d3d;
+  background: #fceeee;
+}
+
+.rf-ticket-filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rf-ticket-filter-controls label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 9px;
+  color: #71858c;
+  background: #fff;
+  border: 1px solid #dce8eb;
+  border-radius: 9px;
+}
+
+.rf-ticket-filter-controls select {
+  max-width: 145px;
+  min-height: 40px;
+  padding: 8px 2px;
+  color: #40575e;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.rf-ticket-filter-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 13px;
+  color: #71858c;
+  font-size: 11px;
+}
+
+.rf-ticket-filter-summary button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  color: #147f86;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rf-ticket-filter-summary button:hover {
+  background: #e8f5f4;
+}
+
+/* Table */
+
+.rf-ticket-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e0e9eb;
+  border-radius: 12px;
+}
+
+.rf-ticket-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.rf-ticket-table th {
+  padding: 13px 15px;
+  color: #71858c;
+  background: #f2f8f8;
+  border-bottom: 1px solid #e0e9eb;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rf-ticket-table td {
+  padding: 14px 15px;
+  color: #526a71;
+  border-bottom: 1px solid #edf2f3;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.rf-ticket-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.rf-ticket-table tbody tr {
+  transition: background .15s ease;
+}
+
+.rf-ticket-table tbody tr:hover {
+  background: #f5fbfa;
+}
+
+.rf-ticket-id {
+  color: #147f86;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.rf-ticket-subject-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 180px;
+}
+
+.rf-ticket-subject-cell strong {
+  color: #203b45;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rf-ticket-subject-cell small {
+  overflow: hidden;
+  max-width: 270px;
+  color: #819398;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rf-ticket-date {
+  color: #71858c;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.rf-ticket-view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #147f86;
+  font-size: 11px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rf-ticket-view-link:hover {
+  color: #0b5f66;
+  text-decoration: underline;
+}
+
+/* Empty, loading and error states */
+
+.rf-ticket-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  padding: 28px 15px;
+  text-align: center;
+}
+
+.rf-ticket-empty h3 {
+  margin: 13px 0 5px;
+  color: #203b45;
+  font-size: 16px;
+}
+
+.rf-ticket-empty p {
+  max-width: 360px;
+  margin: 0 0 16px;
+  color: #71858c;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.rf-ticket-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 17px;
+  color: #71858c;
+  font-size: 11px;
+}
+
+.rf-ticket-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.rf-ticket-pagination-controls label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rf-ticket-pagination-controls select {
+  min-height: 34px;
+  padding: 5px 8px;
+  color: #40575e;
+  background: #fff;
+  border: 1px solid #dce8eb;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.rf-ticket-pagination-controls button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  color: #315963;
+  background: #fff;
+  border: 1px solid #dce8eb;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.rf-ticket-pagination-controls button:hover:not(:disabled) {
+  color: #147f86;
+  background: #edf7f7;
+  border-color: #a9cfd0;
+}
+
+.rf-ticket-pagination-controls button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.rf-ticket-page-number {
+  min-width: 48px;
+  color: #40575e;
+  font-size: 11px;
+  font-weight: 750;
+  text-align: center;
+}
+
+/* =========================================================
+   CUSTOMER TICKETS — DARK THEME
+========================================================= */
+
+[data-theme="dark"] .rf-customer-tickets {
+  color: #e7f1f2;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-tickets-header h1,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-form-heading h2,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-list-heading h2,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-empty h3,
+[data-theme="dark"] .rf-customer-tickets .rf-tickets-overview-card strong,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-subject-cell strong {
+  color: #e7f1f2;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-customer-panel,
+[data-theme="dark"] .rf-customer-tickets .rf-tickets-overview-card {
+  background: #1b3540;
+  border-color: #31505a;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-tickets-refresh,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-cancel-button,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-close-button,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-filter-controls label,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-pagination-controls select,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-pagination-controls button {
+  color: #d0e0e3;
+  background: #213f49;
+  border-color: #3b5963;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-tickets-refresh:hover,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-cancel-button:hover,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-pagination-controls button:hover:not(:disabled) {
+  background: #2a4d58;
+  border-color: #527783;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-field {
+  color: #c3d5d9;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-field input,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-field select,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-field textarea {
+  color: #e7f1f2;
+  background: #142a33;
+  border-color: #3b5963;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-field input::placeholder,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-field textarea::placeholder,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-search input::placeholder {
+  color: #91aab1;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-field input:focus,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-field select:focus,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-field textarea:focus {
+  border-color: #42b9b5;
+  box-shadow: 0 0 0 3px rgba(66, 185, 181, .13);
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-upload {
+  color: #70d3cb;
+  background: #1d4148;
+  border-color: #477b7c;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-upload:hover {
+  background: #254e54;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-form-heading p,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-list-heading p,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-empty p,
+[data-theme="dark"] .rf-customer-tickets .rf-tickets-overview-card span:last-child,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-date,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-pagination,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-filter-summary {
+  color: #a9c0c6;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-search {
+  color: #a9c0c6;
+  background: #142a33;
+  border-color: #3b5963;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-search input {
+  color: #e7f1f2;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-search button {
+  color: #b2c8cd;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-filter-controls select,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-pagination-controls select {
+  color: #d6e5e8;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-filter-controls select option,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-pagination-controls select option,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-field select option {
+  color: #e7f1f2;
+  background: #1b3540;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-table-wrap {
+  border-color: #31505a;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-table th {
+  color: #b0c7cc;
+  background: #213f49;
+  border-color: #31505a;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-table td {
+  color: #c3d5d9;
+  border-color: #2c4852;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-table tbody tr:hover {
+  background: #213f49;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-subject-cell small {
+  color: #a0b7bd;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-id,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-view-link,
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-filter-summary button {
+  color: #70d3cb;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-result-count {
+  color: #8ce0d7;
+  background: #20464b;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-overview-icon.total {
+  color: #70d3cb;
+  background: #20464b;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-tickets-overview-icon.active {
+  color: #f4c978;
+  background: #51432d;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-tickets-overview-icon.resolved {
+  color: #82d7a7;
+  background: #204638;
+}
+
+[data-theme="dark"] .rf-customer-tickets .rf-ticket-form-error {
+  color: #ffaaa5;
+  background: #482c31;
+  border-color: #75434a;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+  .rf-tickets-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .rf-ticket-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .rf-ticket-search {
+    flex-basis: auto;
+  }
+
+  .rf-ticket-filter-controls {
+    width: 100%;
+  }
+
+  .rf-ticket-filter-controls label {
+    flex: 1 1 140px;
+  }
+
+  .rf-ticket-filter-controls select {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .rf-customer-tickets .rf-customer-panel {
+    padding: 16px;
+    border-radius: 13px;
+  }
+
+  .rf-tickets-header h1 {
+    font-size: 25px;
+  }
+
+  .rf-tickets-overview {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .rf-tickets-overview-card {
+    padding: 13px;
+  }
+
+  .rf-tickets-overview-card strong {
+    font-size: 20px;
+  }
+
+  .rf-ticket-form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .rf-ticket-field-wide {
+    grid-column: auto;
+  }
+
+  .rf-ticket-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .rf-ticket-form-actions button {
+    width: 100%;
+  }
+
+  .rf-ticket-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .rf-ticket-pagination-controls {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .rf-ticket-list-heading {
+    align-items: flex-start;
+  }
+
+  .rf-ticket-filter-controls label {
+    flex-basis: 100%;
+  }
+}
+
