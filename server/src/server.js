@@ -11,6 +11,7 @@ const adminRoutes = require("./routes/adminRoutes");
 const slaRoutes = require("./routes/slaRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const reviewRoutes = require("./routes/reviewRoutes");
+const profileRoutes = require("./routes/profileRoutes");
 
 const app = express();
 
@@ -62,6 +63,7 @@ app.use("/api/sla", slaRoutes);
 app.use("/api/notifications", notificationRoutes);
 
 app.use("/api/customer", reviewRoutes);
+app.use("/api/profile", profileRoutes);
 
 const PORT = process.env.PORT || 5000;
 

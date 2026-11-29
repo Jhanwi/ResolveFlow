@@ -188,6 +188,7 @@ const replyToTicket = async (req, res) => {
     await pool.query(
       `UPDATE tickets
        SET status = 'in_progress',
+           resolved_at = NULL,
            updated_at = CURRENT_TIMESTAMP
        WHERE id = $1 AND organization_id = $2`,
       [id, req.user.organization_id]
@@ -301,6 +302,10 @@ const updateTicketStatus = async (req, res) => {
     const result = await pool.query(
       `UPDATE tickets
        SET status = $1,
+           resolved_at = CASE
+             WHEN $1 = 'resolved' THEN COALESCE(resolved_at, CURRENT_TIMESTAMP)
+             ELSE NULL
+           END,
            updated_at = CURRENT_TIMESTAMP
        WHERE id = $2
        AND assigned_agent_id = $3

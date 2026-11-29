@@ -96,6 +96,65 @@ const getAgents = async () => {
   return response.data;
 };
 
+const createAgent = async (agentData) => {
+  const response = await axios.post(
+    `${API_URL}/agents`,
+    agentData,
+    { headers: getHeaders() }
+  );
+
+  return response.data;
+};
+
+const updateAgentAvailability = async (agentId, availability) => {
+  const response = await axios.patch(
+    `${API_URL}/agents/${agentId}/availability`,
+    { availability },
+    { headers: getHeaders() }
+  );
+
+  return response.data;
+};
+
+
+const getFunctionalAreas = async () => {
+  const response = await axios.get(
+    `${API_URL}/functional-areas`,
+    { headers: getHeaders() }
+  );
+
+  return response.data;
+};
+
+const createFunctionalArea = async (name) => {
+  const response = await axios.post(
+    `${API_URL}/functional-areas`,
+    { name },
+    { headers: getHeaders() }
+  );
+
+  return response.data;
+};
+
+const updateFunctionalArea = async (id, name) => {
+  const response = await axios.patch(
+    `${API_URL}/functional-areas/${id}`,
+    { name },
+    { headers: getHeaders() }
+  );
+
+  return response.data;
+};
+
+const deleteFunctionalArea = async (id) => {
+  const response = await axios.delete(
+    `${API_URL}/functional-areas/${id}`,
+    { headers: getHeaders() }
+  );
+
+  return response.data;
+};
+
 const getCustomers = async () => {
   const response = await axios.get(
     `${API_URL}/customers`,
@@ -181,6 +240,12 @@ export {
   createQaEvaluation,
   getAllTickets,
   getAgents,
+  createAgent,
+  updateAgentAvailability,
+  getFunctionalAreas,
+  createFunctionalArea,
+  updateFunctionalArea,
+  deleteFunctionalArea,
   getCustomers,
   assignTicket,
   getSlaBreaches,

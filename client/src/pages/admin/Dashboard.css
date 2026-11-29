@@ -1698,3 +1698,74 @@
   font-size: 12px;
 }
 
+
+/* Weekly top ticket solvers */
+.rf-solvers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.rf-solver-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e8ede8;
+  border-radius: 11px;
+  background: #fbfcfa;
+}
+
+.rf-solver-rank {
+  width: 22px;
+  color: #829184;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.rf-solver-avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e5eee6;
+  color: #355542;
+  font-weight: 700;
+}
+
+.rf-solver-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+
+.rf-solver-info strong {
+  overflow: hidden;
+  color: #263b35;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rf-solver-info small {
+  color: #89958b;
+  font-size: 11px;
+}
+
+.rf-solver-count {
+  color: #355b43;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.rf-solver-count small {
+  color: #89958b;
+  font-size: 10px;
+  font-weight: 500;
+}

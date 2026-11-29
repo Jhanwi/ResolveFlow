@@ -30,9 +30,8 @@ import AdminTickets from "./pages/admin/Tickets";
 import AdminAgents from "./pages/admin/Agents";
 import AdminCustomers from "./pages/admin/Customers";
 import SlaManagement from "./pages/admin/SlaManagement";
-import SlaBreaches from "./pages/admin/SlaBreaches";
-import Analytics from "./pages/admin/Analytics";
 import Notifications from "./pages/Notifications";
+import Profile from "./pages/Profile";
 
 const ProtectedRoute = ({
   children,
@@ -85,7 +84,8 @@ const ProtectedRoute = ({
 
 const AppRoutes = () => {
   const location = useLocation();
-  const isAdminArea = location.pathname.startsWith("/admin");
+  const { user } = useAuth();
+  const isAdminArea = location.pathname.startsWith("/admin") || user?.role === "admin";
   const showNavbar = !isAdminArea && !["/login", "/register", "/register-organization"].includes(location.pathname);
 
   return (
@@ -243,18 +243,15 @@ const AppRoutes = () => {
 
         <Route
           path="/admin/breaches"
-          element={
-            <ProtectedRoute roles={["admin"]}>
-              <SlaBreaches />
-            </ProtectedRoute>
-          }
+          element={<Navigate to="/admin/sla" replace />}
         />
 
+
         <Route
-          path="/admin/analytics"
+          path="/profile"
           element={
-            <ProtectedRoute roles={["admin"]}>
-              <Analytics />
+            <ProtectedRoute roles={["customer", "agent", "admin"]}>
+              <Profile />
             </ProtectedRoute>
           }
         />

@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun, UserRound } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 import NotificationBell from "./NotificationBell";
@@ -38,8 +38,6 @@ const Navbar = () => {
               <Link to="/admin/agents">Agents</Link>
               <Link to="/admin/customers">Customers</Link>
               <Link to="/admin/sla">SLA</Link>
-              <Link to="/admin/breaches">Breaches</Link>
-              <Link to="/admin/analytics">Analytics</Link>
             </>
           ) : isAgent ? (
             <>
@@ -72,6 +70,15 @@ const Navbar = () => {
           </button>
 
           <NotificationBell />
+
+          <button
+            className="profile-nav-button"
+            onClick={() => navigate("/profile")}
+            title="My Profile"
+            aria-label="My Profile"
+          >
+            <UserRound size={18} />
+          </button>
 
           <span className="user-name">
             {user.name}

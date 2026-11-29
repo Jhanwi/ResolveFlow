@@ -1,3 +1,4 @@
+const bcrypt = require("bcryptjs");
 const pool = require("../config/db");
 
 const {
@@ -14,6 +15,7 @@ const getDashboard = async (req, res) => {
       statusResult,
       priorityResult,
       agentResult,
+      topSolversResult,
       slaResult,
       reviewResult,
       feedbackResult
@@ -101,6 +103,25 @@ const getDashboard = async (req, res) => {
 
       pool.query(
         `SELECT
+          u.id,
+          u.name,
+          COUNT(t.id)::INTEGER AS resolved_tickets
+         FROM users u
+         JOIN tickets t
+           ON t.assigned_agent_id = u.id
+          AND t.organization_id = u.organization_id
+         WHERE u.role = 'agent'
+           AND u.organization_id = $1
+           AND t.status = 'resolved'
+           AND t.resolved_at >= CURRENT_TIMESTAMP - INTERVAL '7 days'
+         GROUP BY u.id, u.name
+         ORDER BY resolved_tickets DESC, u.name ASC
+         LIMIT 5`,
+        [orgId]
+      ),
+
+      pool.query(
+        `SELECT
           COUNT(*) FILTER (
             WHERE status NOT IN ('resolved', 'closed')
             AND (
@@ -171,6 +192,7 @@ const getDashboard = async (req, res) => {
       statusData: statusResult.rows,
       priorityData: priorityResult.rows,
       agentPerformance: agentResult.rows,
+      topSolvers: topSolversResult.rows,
       slaWatch: sla,
       recentFeedback: feedbackResult.rows
     });
@@ -250,6 +272,7 @@ const getAllTickets = async (req, res) => {
         t.id,
         t.subject,
         t.category,
+        t.functional_area,
         t.priority,
         t.status,
         t.response_due_at,
@@ -286,6 +309,84 @@ const getAllTickets = async (req, res) => {
   }
 };
 
+const createAgent = async (req, res) => {
+  try {
+    const { name, email, password, functionalArea } = req.body;
+
+    if (!name?.trim() || !email?.trim() || !password || !functionalArea) {
+      return res.status(400).json({
+        message: "Name, email, password and functional area are required"
+      });
+    }
+
+    if (password.length < 6) {
+      return res.status(400).json({
+        message: "Password must be at least 6 characters long"
+      });
+    }
+
+    const areaResult = await pool.query(
+      `SELECT id
+       FROM functional_areas
+       WHERE organization_id = $1
+         AND name = $2`,
+      [req.user.organization_id, functionalArea.trim()]
+    );
+
+    if (areaResult.rows.length === 0) {
+      return res.status(400).json({
+        message: "Please select a valid functional area"
+      });
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+
+    const existingUser = await pool.query(
+      "SELECT id FROM users WHERE email = $1",
+      [normalizedEmail]
+    );
+
+    if (existingUser.rows.length > 0) {
+      return res.status(409).json({
+        message: "An account with this email already exists"
+      });
+    }
+
+    const passwordHash = await bcrypt.hash(password, 10);
+
+    const result = await pool.query(
+      `INSERT INTO users
+        (name, email, password_hash, role, organization_id, functional_area)
+       VALUES ($1, $2, $3, 'agent', $4, $5)
+       RETURNING id, name, email, role, organization_id,
+                 functional_area, availability, created_at`,
+      [
+        name.trim(),
+        normalizedEmail,
+        passwordHash,
+        req.user.organization_id,
+        functionalArea
+      ]
+    );
+
+    return res.status(201).json({
+      message: "Support agent created successfully",
+      agent: result.rows[0]
+    });
+  } catch (error) {
+    if (error.code === "23505") {
+      return res.status(409).json({
+        message: "An account with this email already exists"
+      });
+    }
+
+    console.error("Create support agent error:", error);
+    return res.status(500).json({
+      message: "Unable to create support agent"
+    });
+  }
+};
+
 const getAgents = async (req, res) => {
   try {
     const result = await pool.query(
@@ -293,6 +394,8 @@ const getAgents = async (req, res) => {
         u.id,
         u.name,
         u.email,
+        u.availability,
+        u.functional_area,
         COUNT(t.id)::INTEGER AS assigned_tickets,
         COUNT(t.id) FILTER (
           WHERE t.status IN ('resolved', 'closed')
@@ -314,7 +417,7 @@ const getAgents = async (req, res) => {
         AND t.organization_id = u.organization_id
        WHERE u.role = 'agent'
          AND u.organization_id = $1
-       GROUP BY u.id, u.name, u.email
+       GROUP BY u.id, u.name, u.email, u.availability, u.functional_area
        ORDER BY u.name ASC`,
       [req.user.organization_id]
     );
@@ -331,26 +434,188 @@ const getAgents = async (req, res) => {
   }
 };
 
+const updateAgentAvailability = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { availability } = req.body;
+
+    const allowedStatuses = ["available", "busy", "offline"];
+
+    if (!allowedStatuses.includes(availability)) {
+      return res.status(400).json({
+        message: "Availability must be available, busy, or offline"
+      });
+    }
+
+    const result = await pool.query(
+      `UPDATE users
+       SET availability = $1
+       WHERE id = $2
+         AND role = 'agent'
+         AND organization_id = $3
+       RETURNING id, name, email, availability`,
+      [availability, id, req.user.organization_id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        message: "Support agent not found"
+      });
+    }
+
+    res.json({
+      message: "Agent availability updated successfully",
+      agent: result.rows[0]
+    });
+  } catch (error) {
+    console.error("Update agent availability error:", error);
+    res.status(500).json({
+      message: "Unable to update agent availability"
+    });
+  }
+};
+
 const getCustomers = async (req, res) => {
   try {
+    const organizationId = req.user.organization_id;
+
     const result = await pool.query(
       `SELECT
-        id,
-        name,
-        email,
-        created_at
+        c.id,
+        c.name,
+        c.email,
+        c.created_at,
+
+        ticket_stats.total_tickets,
+        ticket_stats.open_tickets,
+        ticket_stats.in_progress_tickets,
+        ticket_stats.resolved_tickets,
+
+        rating_stats.average_rating,
+        rating_stats.review_count,
+
+        COALESCE(agent_data.assigned_agents, '[]'::json) AS assigned_agents,
+        COALESCE(ticket_data.tickets, '[]'::json) AS tickets
+
+       FROM users c
+
+       LEFT JOIN LATERAL (
+         SELECT
+           COUNT(*)::INTEGER AS total_tickets,
+           COUNT(*) FILTER (
+             WHERE t.status NOT IN ('resolved', 'closed')
+           )::INTEGER AS open_tickets,
+           COUNT(*) FILTER (
+             WHERE t.status IN ('in_progress', 'waiting_for_customer')
+           )::INTEGER AS in_progress_tickets,
+           COUNT(*) FILTER (
+             WHERE t.status IN ('resolved', 'closed')
+           )::INTEGER AS resolved_tickets
+         FROM tickets t
+         WHERE t.customer_id = c.id
+           AND t.organization_id = c.organization_id
+       ) ticket_stats ON TRUE
+
+       LEFT JOIN LATERAL (
+         SELECT
+           COALESCE(ROUND(AVG(r.rating)::NUMERIC, 1), 0) AS average_rating,
+           COUNT(r.id)::INTEGER AS review_count
+         FROM reviews r
+         WHERE r.customer_id = c.id
+           AND r.organization_id = c.organization_id
+       ) rating_stats ON TRUE
+
+       LEFT JOIN LATERAL (
+         SELECT json_agg(
+           json_build_object(
+             'id', agents.id,
+             'name', agents.name,
+             'availability', agents.availability
+           )
+         ) AS assigned_agents
+         FROM (
+           SELECT DISTINCT
+             a.id,
+             a.name,
+             a.availability
+           FROM tickets t
+           JOIN users a ON a.id = t.assigned_agent_id
+             AND a.organization_id = t.organization_id
+           WHERE t.customer_id = c.id
+             AND t.organization_id = c.organization_id
+         ) agents
+       ) agent_data ON TRUE
+
+       LEFT JOIN LATERAL (
+         SELECT json_agg(
+           json_build_object(
+             'id', t.id,
+             'subject', t.subject,
+             'category', t.category,
+             'priority', t.priority,
+             'status', t.status,
+             'created_at', t.created_at,
+             'updated_at', t.updated_at,
+             'resolved_at', t.resolved_at,
+             'agent_id', a.id,
+             'agent_name', a.name,
+             'agent_availability', a.availability,
+             'rating', r.rating,
+             'review_comment', r.comment,
+             'reviewed_at', r.created_at
+           )
+           ORDER BY t.created_at DESC
+         ) AS tickets
+         FROM tickets t
+         LEFT JOIN users a ON a.id = t.assigned_agent_id
+           AND a.organization_id = t.organization_id
+         LEFT JOIN reviews r ON r.ticket_id = t.id
+           AND r.organization_id = t.organization_id
+         WHERE t.customer_id = c.id
+           AND t.organization_id = c.organization_id
+       ) ticket_data ON TRUE
+
+       WHERE c.role = 'customer'
+         AND c.organization_id = $1
+       ORDER BY c.created_at DESC`,
+      [organizationId]
+    );
+
+    const summaryResult = await pool.query(
+      `SELECT
+        COUNT(*)::INTEGER AS total_customers,
+
+        COALESCE((
+          SELECT COUNT(*)::INTEGER
+          FROM tickets
+          WHERE organization_id = $1
+        ), 0) AS total_tickets,
+
+        COALESCE((
+          SELECT COUNT(*)::INTEGER
+          FROM tickets
+          WHERE organization_id = $1
+            AND status IN ('resolved', 'closed')
+        ), 0) AS resolved_tickets,
+
+        COALESCE((
+          SELECT ROUND(AVG(rating)::NUMERIC, 1)
+          FROM reviews
+          WHERE organization_id = $1
+        ), 0) AS average_rating
+
        FROM users
        WHERE role = 'customer'
-         AND organization_id = $1
-       ORDER BY created_at DESC`,
-      [req.user.organization_id]
+         AND organization_id = $1`,
+      [organizationId]
     );
 
     res.json({
-      customers: result.rows
+      customers: result.rows,
+      summary: summaryResult.rows[0]
     });
   } catch (error) {
-    console.error(error);
+    console.error("Get customers error:", error);
 
     res.status(500).json({
       message: "Unable to fetch customers"
@@ -373,11 +638,13 @@ const assignTicket = async (req, res) => {
       `SELECT
         id,
         name,
-        email
+        email,
+        functional_area,
+        availability
        FROM users
        WHERE id = $1
-       AND role = 'agent'
-       AND organization_id = $2`,
+         AND role = 'agent'
+         AND organization_id = $2`,
       [agentId, req.user.organization_id]
     );
 
@@ -393,10 +660,11 @@ const assignTicket = async (req, res) => {
         subject,
         customer_id,
         assigned_agent_id,
-        status
+        status,
+        functional_area
        FROM tickets
        WHERE id = $1
-       AND organization_id = $2`,
+         AND organization_id = $2`,
       [id, req.user.organization_id]
     );
 
@@ -406,31 +674,58 @@ const assignTicket = async (req, res) => {
       });
     }
 
-    const ticket =
-      ticketResult.rows[0];
+    const ticket = ticketResult.rows[0];
+    const agent = agentResult.rows[0];
 
-    const agent =
-      agentResult.rows[0];
+    if (agent.availability !== "available") {
+      return res.status(409).json({
+        message: "This agent is not currently available"
+      });
+    }
+
+    if (
+      !ticket.functional_area ||
+      agent.functional_area !== ticket.functional_area
+    ) {
+      return res.status(409).json({
+        message: "Agent functional area does not match this ticket"
+      });
+    }
 
     const result = await pool.query(
-      `UPDATE tickets
+      `UPDATE tickets t
        SET
          assigned_agent_id = $1,
          status = CASE
-           WHEN status = 'resolved'
-           THEN status
+           WHEN t.status = 'resolved'
+           THEN t.status
            ELSE 'assigned'
          END,
          updated_at = CURRENT_TIMESTAMP
-       WHERE id = $2
-       AND organization_id = $3
-       RETURNING *`,
+       WHERE t.id = $2
+         AND t.organization_id = $3
+         AND EXISTS (
+           SELECT 1
+           FROM users u
+           WHERE u.id = $1
+             AND u.role = 'agent'
+             AND u.organization_id = $3
+             AND u.availability = 'available'
+             AND u.functional_area = t.functional_area
+         )
+       RETURNING t.*`,
       [
         agentId,
         id,
         req.user.organization_id
       ]
     );
+
+    if (result.rows.length === 0) {
+      return res.status(409).json({
+        message: "Agent is no longer eligible for this ticket. Refresh and try again."
+      });
+    }
 
     await createNotification(
       agent.id,
@@ -467,6 +762,17 @@ const getSlaBreaches = async (req, res) => {
         t.status,
         t.response_due_at,
         t.resolution_due_at,
+        (
+          SELECT MIN(tm.created_at)
+          FROM ticket_messages tm
+          JOIN users sender
+            ON sender.id = tm.sender_id
+           AND sender.organization_id = tm.organization_id
+          WHERE tm.ticket_id = t.id
+            AND tm.organization_id = t.organization_id
+            AND sender.role = 'agent'
+            AND tm.message NOT LIKE '[Internal Note]%'
+        ) AS first_response_at,
         customer.name AS customer_name,
         agent.name AS agent_name
        FROM tickets t
@@ -477,10 +783,10 @@ const getSlaBreaches = async (req, res) => {
          ON t.assigned_agent_id = agent.id
         AND agent.organization_id = t.organization_id
        WHERE t.organization_id = $1
-       AND t.status != 'resolved'
+       AND t.status NOT IN ('resolved', 'closed')
        AND (
-         t.response_due_at < CURRENT_TIMESTAMP
-         OR t.resolution_due_at < CURRENT_TIMESTAMP
+         t.response_due_at IS NOT NULL
+         OR t.resolution_due_at IS NOT NULL
        )
        ORDER BY t.created_at ASC`,
       [req.user.organization_id]
@@ -774,10 +1080,214 @@ const createQaEvaluation = async (req, res) => {
   }
 };
 
+
+const getFunctionalAreas = async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT id, name, created_at
+       FROM functional_areas
+       WHERE organization_id = $1
+       ORDER BY name ASC`,
+      [req.user.organization_id]
+    );
+
+    res.json({ functionalAreas: result.rows });
+  } catch (error) {
+    console.error("Get functional areas error:", error);
+    res.status(500).json({
+      message: "Unable to fetch functional areas"
+    });
+  }
+};
+
+const createFunctionalArea = async (req, res) => {
+  try {
+    const name = req.body.name?.trim();
+
+    if (!name) {
+      return res.status(400).json({
+        message: "Functional area name is required"
+      });
+    }
+
+    if (name.length > 100) {
+      return res.status(400).json({
+        message: "Functional area name must be 100 characters or less"
+      });
+    }
+
+    const result = await pool.query(
+      `INSERT INTO functional_areas (organization_id, name)
+       VALUES ($1, $2)
+       RETURNING id, name, created_at`,
+      [req.user.organization_id, name]
+    );
+
+    res.status(201).json({
+      message: "Functional area created successfully",
+      functionalArea: result.rows[0]
+    });
+  } catch (error) {
+    if (error.code === "23505") {
+      return res.status(409).json({
+        message: "This functional area already exists"
+      });
+    }
+
+    console.error("Create functional area error:", error);
+    res.status(500).json({
+      message: "Unable to create functional area"
+    });
+  }
+};
+
+const updateFunctionalArea = async (req, res) => {
+  const client = await pool.connect();
+
+  try {
+    const { id } = req.params;
+    const name = req.body.name?.trim();
+    const organizationId = req.user.organization_id;
+
+    if (!name) {
+      return res.status(400).json({
+        message: "Functional area name is required"
+      });
+    }
+
+    if (name.length > 100) {
+      return res.status(400).json({
+        message: "Functional area name must be 100 characters or less"
+      });
+    }
+
+    await client.query("BEGIN");
+
+    const existing = await client.query(
+      `SELECT name
+       FROM functional_areas
+       WHERE id = $1 AND organization_id = $2
+       FOR UPDATE`,
+      [id, organizationId]
+    );
+
+    if (existing.rows.length === 0) {
+      await client.query("ROLLBACK");
+      return res.status(404).json({
+        message: "Functional area not found"
+      });
+    }
+
+    const oldName = existing.rows[0].name;
+
+    const result = await client.query(
+      `UPDATE functional_areas
+       SET name = $1
+       WHERE id = $2 AND organization_id = $3
+       RETURNING id, name, created_at`,
+      [name, id, organizationId]
+    );
+
+    if (oldName !== name) {
+      await client.query(
+        `UPDATE users
+         SET functional_area = $1
+         WHERE organization_id = $2 AND functional_area = $3`,
+        [name, organizationId, oldName]
+      );
+
+      await client.query(
+        `UPDATE tickets
+         SET functional_area = $1
+         WHERE organization_id = $2 AND functional_area = $3`,
+        [name, organizationId, oldName]
+      );
+    }
+
+    await client.query("COMMIT");
+
+    res.json({
+      message: "Functional area updated successfully",
+      functionalArea: result.rows[0]
+    });
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() => {});
+
+    if (error.code === "23505") {
+      return res.status(409).json({
+        message: "This functional area already exists"
+      });
+    }
+
+    console.error("Update functional area error:", error);
+    res.status(500).json({
+      message: "Unable to update functional area"
+    });
+  } finally {
+    client.release();
+  }
+};
+
+const deleteFunctionalArea = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const result = await pool.query(
+      `DELETE FROM functional_areas fa
+       WHERE fa.id = $1
+         AND fa.organization_id = $2
+         AND NOT EXISTS (
+           SELECT 1
+           FROM users u
+           WHERE u.organization_id = fa.organization_id
+             AND u.functional_area = fa.name
+         )
+         AND NOT EXISTS (
+           SELECT 1
+           FROM tickets t
+           WHERE t.organization_id = fa.organization_id
+             AND t.functional_area = fa.name
+         )
+       RETURNING id`,
+      [id, req.user.organization_id]
+    );
+
+    if (result.rows.length === 0) {
+      const areaResult = await pool.query(
+        `SELECT name
+         FROM functional_areas
+         WHERE id = $1 AND organization_id = $2`,
+        [id, req.user.organization_id]
+      );
+
+      if (areaResult.rows.length === 0) {
+        return res.status(404).json({
+          message: "Functional area not found"
+        });
+      }
+
+      return res.status(409).json({
+        message: "This area is in use by an agent or ticket and cannot be deleted"
+      });
+    }
+
+    res.json({
+      message: "Functional area deleted successfully"
+    });
+  } catch (error) {
+    console.error("Delete functional area error:", error);
+    res.status(500).json({
+      message: "Unable to delete functional area"
+    });
+  }
+};
+
 module.exports = {
   getDashboard,
   getAllTickets,
   getAgents,
+  createAgent,
+  updateAgentAvailability,
   getCustomers,
   assignTicket,
   getSlaBreaches,
@@ -785,5 +1295,9 @@ module.exports = {
   createSlaPolicy,
   updateSlaPolicy,
   getQaEvaluations,
-  createQaEvaluation
+  createQaEvaluation,
+  getFunctionalAreas,
+  createFunctionalArea,
+  updateFunctionalArea,
+  deleteFunctionalArea
 };

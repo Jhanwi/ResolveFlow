@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { createTicket } from "../../services/ticketService";
+import { createTicket, getFunctionalAreas } from "../../services/ticketService";
 
 const CreateTicket = () => {
   const navigate = useNavigate();
@@ -15,6 +15,10 @@ const CreateTicket = () => {
   const [category, setCategory] =
     useState("");
 
+  const [functionalAreas, setFunctionalAreas] = useState([]);
+  const [functionalArea, setFunctionalArea] = useState("");
+  const [areasLoading, setAreasLoading] = useState(true);
+
   const [priority, setPriority] =
     useState("medium");
 
@@ -27,10 +31,33 @@ const CreateTicket = () => {
   const [error, setError] =
     useState("");
 
+  useEffect(() => {
+    const loadFunctionalAreas = async () => {
+      try {
+        const data = await getFunctionalAreas();
+        setFunctionalAreas(data.functionalAreas || []);
+      } catch (error) {
+        setError(
+          error.response?.data?.message ||
+            "Unable to load functional areas"
+        );
+      } finally {
+        setAreasLoading(false);
+      }
+    };
+
+    loadFunctionalAreas();
+  }, []);
+
   const handleSubmit = async (event) => {
     event.preventDefault();
 
     setError("");
+
+    if (!functionalArea) {
+      setError("Please select a functional area");
+      return;
+    }
 
     if (!subject.trim() || !description.trim()) {
       setError(
@@ -58,6 +85,11 @@ const CreateTicket = () => {
       formData.append(
         "category",
         category
+      );
+
+      formData.append(
+        "functional_area",
+        functionalArea
       );
 
       formData.append(
@@ -199,6 +231,34 @@ const CreateTicket = () => {
               <option value="general">
                 General
               </option>
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="functionalArea">
+              Functional Area
+            </label>
+
+            <select
+              id="functionalArea"
+              value={functionalArea}
+              onChange={(event) =>
+                setFunctionalArea(event.target.value)
+              }
+              disabled={loading || areasLoading}
+              required
+            >
+              <option value="">
+                {areasLoading
+                  ? "Loading functional areas..."
+                  : "Select functional area"}
+              </option>
+
+              {functionalAreas.map((area) => (
+                <option key={area.id} value={area.name}>
+                  {area.name}
+                </option>
+              ))}
             </select>
           </div>
 

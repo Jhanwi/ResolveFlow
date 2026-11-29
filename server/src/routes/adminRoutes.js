@@ -7,6 +7,12 @@ const {
   getDashboard,
   getAllTickets,
   getAgents,
+  createAgent,
+  getFunctionalAreas,
+  createFunctionalArea,
+  updateFunctionalArea,
+  deleteFunctionalArea,
+  updateAgentAvailability,
   getCustomers,
   assignTicket,
   getSlaBreaches,
@@ -38,6 +44,36 @@ router.get(
 router.get(
   "/agents",
   getAgents
+);
+
+router.post(
+  "/agents",
+  createAgent
+);
+
+router.get(
+  "/functional-areas",
+  getFunctionalAreas
+);
+
+router.post(
+  "/functional-areas",
+  createFunctionalArea
+);
+
+router.patch(
+  "/functional-areas/:id",
+  updateFunctionalArea
+);
+
+router.delete(
+  "/functional-areas/:id",
+  deleteFunctionalArea
+);
+
+router.patch(
+  "/agents/:id/availability",
+  updateAgentAvailability
 );
 
 router.get(

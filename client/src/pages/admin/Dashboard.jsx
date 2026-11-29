@@ -84,6 +84,7 @@ const Dashboard = () => {
   }, []);
 
   const stats = data?.stats || {};
+  const topSolvers = data?.topSolvers || [];
   const qaSummary = qaData?.summary || {};
   const qaScore = Math.min(
     100,
@@ -246,57 +247,39 @@ const Dashboard = () => {
           <article className="rf-analytics-card rf-status-card">
           <div className="rf-analytics-card-heading">
             <div>
-              <span className="rf-analytics-eyebrow">CURRENT QUEUE</span>
-              <h2>📊 Ticket distribution</h2>
-              <p>Where your support requests stand</p>
+              <span className="rf-analytics-eyebrow">TEAM PERFORMANCE</span>
+              <h2>🏆 Top ticket solvers</h2>
+              <p>Tickets resolved in the last 7 days</p>
             </div>
-            <span className="rf-analytics-heading-icon">📊</span>
+            <span className="rf-analytics-heading-icon">🏆</span>
           </div>
 
-          <div className="rf-status-layout">
-            <div className="rf-status-donut">
-              {statusData.length === 0 ? (
-                <div className="rf-analytics-empty">
-                  <Ticket size={25} />
-                  <span>No tickets yet</span>
-                </div>
-              ) : (
-                <>
-                  <ResponsiveContainer width="100%" height={190}>
-                    <PieChart>
-                      <Pie
-                        data={statusData}
-                        dataKey="count"
-                        nameKey="label"
-                        innerRadius={55}
-                        outerRadius={79}
-                        paddingAngle={3}
-                        stroke="none"
-                      >
-                        {statusData.map(item => (
-                          <Cell key={item.status} fill={item.color} />
-                        ))}
-                      </Pie>
-                      <Tooltip />
-                    </PieChart>
-                  </ResponsiveContainer>
-                  <div className="rf-status-center">
-                    <strong>{stats.totalTickets ?? 0}</strong>
-                    <span>Total tickets</span>
+          <div className="rf-solvers-list">
+            {topSolvers.length === 0 ? (
+              <div className="rf-analytics-empty">
+                <Users size={25} />
+                <span>No resolved tickets in the last 7 days</span>
+              </div>
+            ) : (
+              topSolvers.map((solver, index) => (
+                <div className="rf-solver-row" key={solver.id}>
+                  <span className="rf-solver-rank">
+                    {index + 1}
+                  </span>
+                  <span className="rf-solver-avatar">
+                    {(solver.name || "A").charAt(0).toUpperCase()}
+                  </span>
+                  <div className="rf-solver-info">
+                    <strong>{solver.name}</strong>
+                    <small>{index === 0 ? "Top performer" : "Support agent"}</small>
                   </div>
-                </>
-              )}
-            </div>
-
-            <div className="rf-status-legend">
-              {statusData.map(item => (
-                <div className="rf-status-legend-item" key={item.status}>
-                  <span style={{ background: item.color }} />
-                  <label>{item.label}</label>
-                  <strong>{item.count}</strong>
+                  <strong className="rf-solver-count">
+                    {solver.resolved_tickets}
+                    <small> resolved</small>
+                  </strong>
                 </div>
-              ))}
-            </div>
+              ))
+            )}
           </div>
         </article>
           <article className="rf-analytics-card rf-sla-card">

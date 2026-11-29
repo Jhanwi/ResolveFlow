@@ -8,13 +8,16 @@ const {
   createTicket,
   getMyTickets,
   getTicketDetails,
-  addMessage
+  addMessage,
+  getFunctionalAreas
 } = require("../controllers/ticketController");
 
 const router = express.Router();
 
 router.use(protect);
 router.use(allowRoles("customer"));
+
+router.get("/functional-areas", getFunctionalAreas);
 
 router.post(
   "/tickets",

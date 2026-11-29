@@ -15,22 +15,25 @@ export const AuthProvider = ({ children }) => {
   const login = async (data) => {
     const result = await loginUser(data);
     setUser(result.user);
-
     return result;
   };
 
   const register = async (data) => {
     const result = await registerUser(data);
     setUser(result.user);
-
     return result;
   };
 
   const registerOrganization = async (data) => {
     const result = await registerOrganizationUser(data);
     setUser(result.user);
-
     return result;
+  };
+
+  const updateUser = (updatedUser) => {
+    const nextUser = { ...user, ...updatedUser };
+    localStorage.setItem("user", JSON.stringify(nextUser));
+    setUser(nextUser);
   };
 
   const logout = () => {
@@ -45,6 +48,7 @@ export const AuthProvider = ({ children }) => {
         login,
         register,
         registerOrganization,
+        updateUser,
         logout
       }}
     >

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, Ticket, Users, UserRound, Clock3,
-  AlertTriangle, ChartNoAxesCombined, Menu, X,
+  Menu, X,
   Moon, Sun, LogOut, Headset, ChevronLeft, ChevronRight
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
@@ -16,9 +16,7 @@ const navigation = [
   { label: "Ticket Queue", path: "/admin/tickets", icon: Ticket },
   { label: "Support Agents", path: "/admin/agents", icon: Users },
   { label: "Customers", path: "/admin/customers", icon: UserRound },
-  { label: "SLA Policies", path: "/admin/sla", icon: Clock3 },
-  { label: "SLA Breaches", path: "/admin/breaches", icon: AlertTriangle },
-  { label: "Reports & Insights", path: "/admin/analytics", icon: ChartNoAxesCombined }
+  { label: "SLA Management", path: "/admin/sla", icon: Clock3 }
 ];
 
 const AdminLayout = ({ children }) => {
@@ -124,10 +122,15 @@ const AdminLayout = ({ children }) => {
               title="Toggle theme"
             >{theme === "light" ? <Moon size={18} /> : <Sun size={18} />}</button>
             <NotificationBell />
-            <div className="rf-admin-top-user">
+            <button
+              type="button"
+              className="rf-admin-top-user"
+              onClick={() => navigate("/profile")}
+              title="My Profile"
+            >
               <span className="rf-admin-avatar small">{(user?.name || "A").charAt(0).toUpperCase()}</span>
               <span>{user?.name || "Admin"}</span>
-            </div>
+            </button>
           </div>
         </header>
 

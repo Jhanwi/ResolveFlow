@@ -10,6 +10,17 @@ const getHeaders = () => {
   };
 };
 
+const getFunctionalAreas = async () => {
+  const response = await axios.get(
+    `${API_URL}/functional-areas`,
+    {
+      headers: getHeaders()
+    }
+  );
+
+  return response.data;
+};
+
 const createTicket = async (ticketData) => {
   const response = await axios.post(
     `${API_URL}/tickets`,
@@ -67,6 +78,7 @@ const addMessage = async (
 
 export {
   createTicket,
+  getFunctionalAreas,
   getMyTickets,
   getTicketDetails,
   addMessage

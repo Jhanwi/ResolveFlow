@@ -19,6 +19,7 @@ const createTicket = async (req, res) => {
       subject,
       description,
       category,
+      functional_area,
       priority = "medium"
     } = req.body;
 
@@ -26,6 +27,26 @@ const createTicket = async (req, res) => {
       return res.status(400).json({
         message:
           "Subject and description are required"
+      });
+    }
+
+    if (!functional_area?.trim()) {
+      return res.status(400).json({
+        message: "Please select a functional area"
+      });
+    }
+
+    const areaResult = await pool.query(
+      `SELECT id
+       FROM functional_areas
+       WHERE organization_id = $1
+         AND name = $2`,
+      [req.user.organization_id, functional_area.trim()]
+    );
+
+    if (areaResult.rows.length === 0) {
+      return res.status(400).json({
+        message: "Please select a valid functional area"
       });
     }
 
@@ -54,19 +75,21 @@ const createTicket = async (req, res) => {
          subject,
          description,
          category,
+         functional_area,
          priority,
          response_due_at,
          resolution_due_at,
          organization_id
        )
        VALUES
-       ($1, $2, $3, $4, $5, $6, $7, $8)
+       ($1, $2, $3, $4, $5, $6, $7, $8, $9)
        RETURNING *`,
       [
         req.user.id,
         subject.trim(),
         description.trim(),
         category || null,
+        functional_area.trim(),
         priority,
         responseDueAt,
         resolutionDueAt,
@@ -100,7 +123,7 @@ const createTicket = async (req, res) => {
         email
        FROM users
        WHERE role IN ('agent', 'admin')
-         AND organization_id = $1`
+         AND organization_id = $1`,
       [req.user.organization_id]
     );
 
@@ -324,6 +347,7 @@ const addMessage = async (req, res) => {
     await pool.query(
       `UPDATE tickets
        SET status = 'waiting_for_customer',
+           resolved_at = NULL,
            updated_at = CURRENT_TIMESTAMP
        WHERE id = $1
          AND organization_id = $2`,
@@ -343,9 +367,31 @@ const addMessage = async (req, res) => {
   }
 };
 
+const getFunctionalAreas = async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT id, name
+       FROM functional_areas
+       WHERE organization_id = $1
+       ORDER BY name ASC`,
+      [req.user.organization_id]
+    );
+
+    res.json({
+      functionalAreas: result.rows
+    });
+  } catch (error) {
+    console.error("Get customer functional areas error:", error);
+    res.status(500).json({
+      message: "Unable to fetch functional areas"
+    });
+  }
+};
+
 module.exports = {
   createTicket,
   getMyTickets,
   getTicketDetails,
-  addMessage
+  addMessage,
+  getFunctionalAreas
 };
