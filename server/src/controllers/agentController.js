@@ -548,8 +548,62 @@ const escalateTicket = async (req, res) => {
   }
 };
 
+const getAgentFeedback = async (req, res) => {
+  try {
+    const organizationId = req.user.organization_id;
+
+    const result = await pool.query(
+      `SELECT
+        r.id,
+        r.rating,
+        r.comment,
+        r.created_at,
+        t.id AS ticket_id,
+        t.subject AS ticket_subject,
+        customer.name AS customer_name,
+        customer.email AS customer_email,
+        agent.name AS agent_name
+       FROM reviews r
+       JOIN tickets t
+         ON t.id = r.ticket_id
+        AND t.organization_id = r.organization_id
+       JOIN users customer
+         ON customer.id = r.customer_id
+        AND customer.organization_id = r.organization_id
+       LEFT JOIN users agent
+         ON agent.id = t.assigned_agent_id
+        AND agent.organization_id = t.organization_id
+       WHERE r.organization_id = $1
+       ORDER BY r.created_at DESC`,
+      [organizationId]
+    );
+
+    const summaryResult = await pool.query(
+      `SELECT
+        COUNT(*)::INTEGER AS total_reviews,
+        COALESCE(ROUND(AVG(rating)::NUMERIC, 1), 0) AS average_rating,
+        COUNT(*) FILTER (WHERE rating >= 4)::INTEGER AS positive_reviews,
+        COUNT(*) FILTER (WHERE rating <= 2)::INTEGER AS low_reviews
+       FROM reviews
+       WHERE organization_id = $1`,
+      [organizationId]
+    );
+
+    res.json({
+      feedback: result.rows,
+      summary: summaryResult.rows[0]
+    });
+  } catch (error) {
+    console.error("Get agent feedback error:", error);
+    res.status(500).json({
+      message: "Unable to fetch organization feedback"
+    });
+  }
+};
+
 module.exports = {
   getAgentTickets,
+  getAgentFeedback,
   getAgentTicketDetails,
   replyToTicket,
   addInternalNote,

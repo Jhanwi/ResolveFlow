@@ -20,6 +20,17 @@ const getAgentTickets = async () => {
   return response.data;
 };
 
+const getAgentFeedback = async () => {
+  const response = await axios.get(
+    `${API_URL}/feedback`,
+    {
+      headers: getHeaders()
+    }
+  );
+
+  return response.data;
+};
+
 const getAgentTicketDetails = async (id) => {
   const response = await axios.get(
     `${API_URL}/tickets/${id}`,
@@ -102,6 +113,7 @@ const escalateTicket = async (id) => {
 
 export {
   getAgentTickets,
+  getAgentFeedback,
   getAgentTicketDetails,
   replyToTicket,
   addInternalNote,

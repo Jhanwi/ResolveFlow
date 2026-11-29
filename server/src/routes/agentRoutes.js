@@ -5,6 +5,7 @@ const allowRoles = require("../middleware/roleMiddleware");
 
 const {
   getAgentTickets,
+  getAgentFeedback,
   getAgentTicketDetails,
   replyToTicket,
   addInternalNote,
@@ -21,6 +22,7 @@ router.use(protect);
 router.use(allowRoles("agent", "admin"));
 
 router.get("/tickets", getAgentTickets);
+router.get("/feedback", getAgentFeedback);
 
 router.get(
   "/tickets/:id",

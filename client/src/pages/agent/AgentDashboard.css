@@ -1,0 +1,184 @@
+/* Agent dashboard chart layout */
+.rf-agent-dashboard .rf-agent-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.rf-agent-dashboard .rf-volume-card {
+  grid-column: span 2;
+}
+
+.rf-agent-dashboard .rf-volume-chart {
+  width: 100%;
+  height: 205px;
+}
+
+.rf-agent-dashboard .rf-status-card .rf-status-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.rf-agent-dashboard .rf-status-card .rf-status-donut {
+  width: 100%;
+  max-width: 220px;
+  height: 155px;
+  min-height: 155px;
+}
+
+.rf-agent-dashboard .rf-status-card .rf-status-legend {
+  width: 100%;
+  max-width: 440px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+
+.rf-agent-dashboard .rf-priority-chart {
+  height: 190px;
+}
+
+/* Recent assigned tickets */
+.rf-agent-dashboard .rf-agent-recent-card {
+  margin-top: 16px;
+}
+
+.rf-agent-dashboard .rf-agent-recent-card .rf-analytics-card-heading {
+  align-items: center;
+  margin-bottom: 13px;
+}
+
+.rf-agent-dashboard .rf-agent-recent-list {
+  display: grid;
+}
+
+.rf-agent-dashboard .rf-agent-recent-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 3px;
+  border-top: 1px solid #edf0eb;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.rf-agent-dashboard .rf-agent-recent-row:hover {
+  background: #f8faf7;
+}
+
+.rf-agent-dashboard .rf-agent-recent-main {
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rf-agent-dashboard .rf-agent-recent-main strong {
+  overflow: hidden;
+  color: #29372f;
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rf-agent-dashboard .rf-agent-recent-main span {
+  color: #89948b;
+  font-size: 10px;
+}
+
+.rf-agent-dashboard .rf-agent-priority,
+.rf-agent-dashboard .rf-agent-status {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.rf-agent-dashboard .rf-agent-priority.priority-critical,
+.rf-agent-dashboard .rf-agent-priority.priority-urgent {
+  color: #a94f3e;
+  background: #f9e9e5;
+}
+
+.rf-agent-dashboard .rf-agent-priority.priority-high {
+  color: #ad704e;
+  background: #fbefe5;
+}
+
+.rf-agent-dashboard .rf-agent-priority.priority-medium {
+  color: #927744;
+  background: #f7f1df;
+}
+
+.rf-agent-dashboard .rf-agent-priority.priority-low {
+  color: #527b63;
+  background: #e9f1e9;
+}
+
+.rf-agent-dashboard .rf-agent-status {
+  color: #527b63;
+  background: #eaf1e9;
+}
+
+.rf-agent-dashboard .rf-agent-status.status-open {
+  color: #ad704e;
+  background: #fbefe5;
+}
+
+.rf-agent-dashboard .rf-agent-status.status-waiting_for_customer {
+  color: #927744;
+  background: #f7f1df;
+}
+
+.rf-agent-dashboard .rf-agent-status.status-resolved,
+.rf-agent-dashboard .rf-agent-status.status-closed {
+  color: #527b63;
+  background: #e9f1e9;
+}
+
+.rf-agent-dashboard .rf-agent-recent-row > svg {
+  flex-shrink: 0;
+  color: #789783;
+}
+
+@media (max-width: 760px) {
+  .rf-agent-dashboard .rf-agent-chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rf-agent-dashboard .rf-volume-card {
+    grid-column: auto;
+  }
+
+  .rf-agent-dashboard .rf-agent-recent-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .rf-agent-dashboard .rf-agent-recent-main {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .rf-agent-dashboard .rf-status-card .rf-status-legend {
+    grid-template-columns: 1fr;
+  }
+
+  .rf-agent-dashboard .rf-volume-chart {
+    height: 180px;
+  }
+
+  .rf-agent-dashboard .rf-agent-priority,
+  .rf-agent-dashboard .rf-agent-status {
+    font-size: 9px;
+  }
+}

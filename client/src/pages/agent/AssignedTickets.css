@@ -1,0 +1,148 @@
+.rf-agent-ticket-page .rf-agent-ticket-overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.rf-agent-ticket-overview h2 {
+  margin: 0 0 5px;
+  color: var(--text-color);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.rf-agent-ticket-overview p {
+  margin: 0;
+  color: var(--muted-color);
+  font-size: 13px;
+}
+
+.rf-agent-overdue-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  color: #b94c45;
+  background: #fce9e6;
+  border: 1px solid #f4d2ce;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.rf-agent-ticket-table {
+  min-width: 950px;
+}
+
+.rf-agent-ticket-table th,
+.rf-agent-ticket-table td {
+  white-space: nowrap;
+}
+
+.rf-agent-ticket-table .rf-ticket-main-cell {
+  max-width: 260px;
+  white-space: normal;
+}
+
+.rf-agent-ticket-table .rf-ticket-main-cell strong {
+  line-height: 1.5;
+}
+
+.rf-agent-sla {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.rf-agent-sla-complete {
+  color: #287b55;
+  background: #e6f4eb;
+}
+
+.rf-agent-sla-overdue {
+  color: #b94c45;
+  background: #fce9e6;
+}
+
+.rf-agent-sla-warning {
+  color: #a66b19;
+  background: #fff2d9;
+}
+
+.rf-agent-sla-neutral {
+  color: var(--muted-color);
+  background: var(--bg-color);
+}
+
+.rf-agent-ticket-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rf-agent-open-ticket,
+.rf-agent-resolve-ticket {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rf-agent-open-ticket {
+  color: var(--primary-color);
+  background: var(--input-color);
+  border: 1px solid var(--border-color);
+}
+
+.rf-agent-open-ticket:hover {
+  border-color: var(--primary-color);
+  background: var(--bg-color);
+}
+
+.rf-agent-resolve-ticket {
+  color: #fff;
+  background: #287b55;
+  border: 1px solid #287b55;
+}
+
+.rf-agent-resolve-ticket:hover:not(:disabled) {
+  background: #206443;
+  border-color: #206443;
+}
+
+.rf-agent-resolve-ticket:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.rf-agent-ticket-page .rf-ticket-error {
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .rf-agent-ticket-page .rf-agent-ticket-overview {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .rf-agent-ticket-actions {
+    flex-wrap: wrap;
+  }
+}
