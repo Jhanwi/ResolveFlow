@@ -1,423 +1,196 @@
+
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import {
-  Ticket, Clock3, AlertTriangle, CheckCircle2,
-  Activity, CalendarDays, ArrowUpRight, RefreshCw
+  Ticket, Clock3, AlertTriangle, CheckCircle2, RefreshCw,
+  ArrowUpRight, Users, Sparkles, CalendarClock, CircleDot
 } from "lucide-react";
-import {
-  ResponsiveContainer, AreaChart, Area, XAxis, YAxis,
-  CartesianGrid, Tooltip, PieChart, Pie, Cell,
-  BarChart, Bar
-} from "recharts";
 import { getAgentTickets } from "../../services/agentService";
-import "./../admin/Dashboard.css";
 import "./AgentDashboard.css";
 
-const statusColors = {
-  open: "#d18b62",
-  assigned: "#8c9bd8",
-  in_progress: "#789783",
-  waiting_for_customer: "#c6a66b",
-  resolved: "#527b63",
-  closed: "#c7d0c8"
-};
+const isDone = t => ["resolved", "closed"].includes(t.status);
+const labelize = v => String(v || "").replaceAll("_", " ").replace(/\b\w/g, c => c.toUpperCase());
 
-const priorityColors = {
-  critical: "#a94f3e",
-  urgent: "#a94f3e",
-  high: "#d18b62",
-  medium: "#c6a66b",
-  low: "#789783"
-};
-
-const labelize = value =>
-  String(value || "")
-    .replaceAll("_", " ")
-    .replace(/\b\w/g, letter => letter.toUpperCase());
-
-const shortDate = value => {
+const dueTime = value => {
+  if (!value) return "No SLA deadline";
   const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? ""
-    : date.toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "short"
-      });
+  if (Number.isNaN(date.getTime())) return "Deadline unavailable";
+  const remaining = date.getTime() - Date.now();
+  if (remaining < 0) return "Overdue";
+  if (remaining < 3600000) return `Due in ${Math.max(1, Math.ceil(remaining / 60000))}m`;
+  if (remaining < 86400000) return `Due in ${Math.ceil(remaining / 3600000)}h`;
+  return `Due ${date.toLocaleDateString("en-IN", { day: "numeric", month: "short" })}`;
 };
 
-const Dashboard = () => {
+export default function Dashboard() {
   const { user } = useAuth();
   const [tickets, setTickets] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
+  const [filter, setFilter] = useState("all");
 
-  const loadTickets = async () => {
+  const loadTickets = async (refresh = false) => {
     try {
-      setLoading(true);
+      if (refresh) setRefreshing(true);
+      else setLoading(true);
       setError("");
       const result = await getAgentTickets();
       setTickets(result.tickets || []);
     } catch (err) {
       console.error(err);
-      setError(
-        err.response?.data?.message || "Unable to load dashboard data."
-      );
+      setError(err.response?.data?.message || "Unable to load your assigned tickets.");
     } finally {
       setLoading(false);
+      setRefreshing(false);
     }
   };
 
-  useEffect(() => {
-    loadTickets();
-  }, []);
+  useEffect(() => { loadTickets(); }, []);
 
-  const pending = tickets.filter(t => t.status !== "resolved" && t.status !== "closed");
-  const resolved = tickets.filter(t => t.status === "resolved" || t.status === "closed");
-  const critical = pending.filter(t => ["critical", "urgent"].includes(t.priority));
-
-  const now = Date.now();
-  const overdue = pending.filter(t =>
-    t.resolution_due_at &&
-    new Date(t.resolution_due_at).getTime() < now
+  const active = tickets.filter(t => !isDone(t));
+  const resolved = tickets.filter(isDone);
+  const urgent = active.filter(t => ["critical", "urgent", "high"].includes(t.priority));
+  const overdue = active.filter(t =>
+    t.resolution_due_at && new Date(t.resolution_due_at).getTime() < Date.now()
   );
-
-  const atRisk = pending.filter(t => {
+  const dueSoon = active.filter(t => {
     if (!t.resolution_due_at) return false;
     const due = new Date(t.resolution_due_at).getTime();
-    return due >= now && due <= now + 24 * 60 * 60 * 1000;
+    return due >= Date.now() && due <= Date.now() + 86400000;
   });
 
-  const volumeData = useMemo(() => {
-    const days = [];
-    for (let i = 6; i >= 0; i--) {
-      const date = new Date();
-      date.setHours(0, 0, 0, 0);
-      date.setDate(date.getDate() - i);
-
-      const next = new Date(date);
-      next.setDate(next.getDate() + 1);
-
-      const created = tickets.filter(t => {
-        const value = new Date(t.created_at).getTime();
-        return value >= date.getTime() && value < next.getTime();
-      }).length;
-
-      days.push({
-        dateLabel: date.toLocaleDateString("en-IN", { day: "numeric", month: "short" }),
-        created
-      });
-    }
-    return days;
-  }, [tickets]);
-
-  const statusData = useMemo(() => {
-    const statuses = ["open", "assigned", "in_progress", "waiting_for_customer", "resolved", "closed"];
-    return statuses
-      .map(status => ({
-        status,
-        label: labelize(status),
-        count: tickets.filter(t => t.status === status).length,
-        color: statusColors[status]
-      }))
-      .filter(item => item.count > 0);
-  }, [tickets]);
-
-  const priorityData = useMemo(() => {
-    return ["critical", "high", "medium", "low"].map(priority => ({
-      label: labelize(priority),
-      count: tickets.filter(t => t.priority === priority).length,
-      fill: priorityColors[priority]
-    }));
-  }, [tickets]);
-
-  const recentTickets = [...tickets]
-    .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
-    .slice(0, 5);
-
-  if (loading) {
-    return (
-      <div className="rf-analytics-loading">
-        <Activity size={25} />
-        <p>Preparing your workspace...</p>
-      </div>
+  const queue = useMemo(() => {
+    let items = [...active];
+    if (filter === "urgent") items = items.filter(t => ["critical", "urgent", "high"].includes(t.priority));
+    if (filter === "overdue") items = items.filter(t =>
+      t.resolution_due_at && new Date(t.resolution_due_at).getTime() < Date.now()
     );
-  }
+    const rank = v => ({ critical: 0, urgent: 0, high: 1, medium: 2, low: 3 }[v] ?? 4);
+    return items.sort((a, b) =>
+      rank(a.priority) - rank(b.priority) ||
+      (new Date(a.resolution_due_at || "9999-12-31") - new Date(b.resolution_due_at || "9999-12-31"))
+    ).slice(0, 6);
+  }, [active, filter]);
+
+  if (loading) return <div className="rf-agent-home-loading"><Sparkles size={22} />Preparing your support desk...</div>;
 
   return (
-    <main className="rf-analytics rf-agent-dashboard">
-      <header className="rf-analytics-header">
+    <div className="rf-agent-home">
+      <section className="rf-agent-welcome">
         <div>
-          <span className="rf-analytics-eyebrow">
-            <span /> AGENT WORKSPACE
-          </span>
-          <h1>
-            Your work, <em>in focus.</em>
-          </h1>
-          <p>
-            Hello {user?.name?.split(" ")[0] || "Agent"} — here's your ticket
-            workload and service performance.
-          </p>
-        </div>
-
-        <div className="rf-header-art" aria-hidden="true">
-          <span className="rf-header-emoji">🎧</span>
-          <span className="rf-header-spark">✳</span>
-          <span className="rf-header-plant">✦</span>
-        </div>
-
-        <div className="rf-header-date">
-          <CalendarDays size={15} />
-          {new Date().toLocaleDateString("en-IN", {
-            weekday: "short",
-            day: "numeric",
-            month: "short"
-          })}
-          <button
-            type="button"
-            onClick={loadTickets}
-            title="Refresh dashboard"
-            aria-label="Refresh dashboard"
-          >
-            <RefreshCw size={14} />
-          </button>
-        </div>
-      </header>
-
-      {error && (
-        <div className="rf-analytics-error">
-          <AlertTriangle size={17} />
-          {error}
-        </div>
-      )}
-
-      <section className="rf-analytics-metrics">
-        <article className="rf-analytics-metric peach">
-          <div className="rf-analytics-metric-top">
-            Assigned tickets
-            <span className="rf-analytics-metric-icon"><Ticket size={16} /></span>
+          <span className="rf-agent-kicker"><Sparkles size={13} /> YOUR SUPPORT DESK</span>
+          <h1>Welcome back, {user?.name?.split(" ")[0] || "Agent"}.</h1>
+          <p>Here’s what needs your attention today. Let’s keep every customer moving forward.</p>
+          <div className="rf-agent-welcome-meta">
+            <CalendarClock size={15} />
+            {new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}
           </div>
-          <strong>{tickets.length}</strong>
-          <small>Total tickets assigned to you</small>
+        </div>
+        <div className="rf-agent-welcome-art" aria-hidden="true">
+          <div className="rf-agent-orbit orbit-one" />
+          <div className="rf-agent-orbit orbit-two" />
+          <div className="rf-agent-headset"><Users size={35} /></div>
+          <span>✦</span>
+        </div>
+        <button className="rf-agent-refresh" onClick={() => loadTickets(true)} disabled={refreshing}>
+          <RefreshCw size={16} className={refreshing ? "is-spinning" : ""} />
+          {refreshing ? "Refreshing" : "Refresh"}
+        </button>
+      </section>
+
+      {error && <div className="rf-agent-home-error"><AlertTriangle size={16} />{error}</div>}
+
+      <section className="rf-agent-pulse-grid">
+        <article className="rf-agent-pulse-card">
+          <span className="rf-agent-pulse-icon purple"><Ticket size={18} /></span>
+          <div><small>Active workload</small><strong>{active.length}</strong><span>Tickets to work on</span></div>
+          <i>{tickets.length ? Math.round(resolved.length / tickets.length * 100) : 0}% resolved</i>
         </article>
-
-        <article className="rf-analytics-metric sage">
-          <div className="rf-analytics-metric-top">
-            Pending work
-            <span className="rf-analytics-metric-icon"><Clock3 size={16} /></span>
-          </div>
-          <strong>{pending.length}</strong>
-          <small>Tickets requiring action</small>
+        <article className="rf-agent-pulse-card">
+          <span className="rf-agent-pulse-icon amber"><AlertTriangle size={18} /></span>
+          <div><small>Priority attention</small><strong>{urgent.length}</strong><span>High / urgent tickets</span></div>
+          <i className={urgent.length ? "needs-attention" : ""}>{urgent.length ? "Needs focus" : "All clear"}</i>
         </article>
-
-        <article className="rf-analytics-metric cream">
-          <div className="rf-analytics-metric-top">
-            Resolved tickets
-            <span className="rf-analytics-metric-icon"><CheckCircle2 size={16} /></span>
-          </div>
-          <strong>{resolved.length}</strong>
-          <small>Resolved or closed by workflow</small>
-        </article>
-
-        <article className="rf-analytics-metric rose">
-          <div className="rf-analytics-metric-top">
-            Critical priority
-            <span className="rf-analytics-metric-icon"><AlertTriangle size={16} /></span>
-          </div>
-          <strong>{critical.length}</strong>
-          <small>High-attention pending tickets</small>
+        <article className="rf-agent-pulse-card">
+          <span className="rf-agent-pulse-icon rose"><Clock3 size={18} /></span>
+          <div><small>SLA at risk</small><strong>{overdue.length + dueSoon.length}</strong><span>Overdue or due in 24h</span></div>
+          <i className={overdue.length ? "needs-attention" : ""}>{overdue.length} overdue</i>
         </article>
       </section>
 
-      <section className="rf-analytics-grid rf-agent-chart-grid">
-        <article className="rf-analytics-card rf-volume-card">
-          <div className="rf-analytics-card-heading">
-            <div>
-              <span className="rf-analytics-eyebrow">WORKLOAD ACTIVITY</span>
-              <h2>Ticket activity</h2>
-              <p>Tickets assigned to you, by creation date</p>
-            </div>
-            <span className="rf-analytics-heading-icon"><Activity size={17} /></span>
+      <section className="rf-agent-work-area">
+        <div className="rf-agent-queue-panel">
+          <div className="rf-agent-section-heading">
+            <div><span className="rf-agent-kicker">NEXT UP</span><h2>Your action queue</h2><p>Prioritized by urgency and SLA deadline</p></div>
+            <Link to="/agent/tickets" className="rf-agent-text-link">All tickets <ArrowUpRight size={15} /></Link>
           </div>
 
-          <div className="rf-volume-summary">
-            <strong>{tickets.length}</strong>
-            <span>total assigned tickets</span>
-          </div>
-
-          {tickets.length === 0 ? (
-            <div className="rf-analytics-empty">No ticket activity available yet</div>
-          ) : (
-            <div className="rf-volume-chart">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={volumeData} margin={{ top: 8, right: 8, left: -22, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="agentVolumeGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#789783" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="#789783" stopOpacity={0.02} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#edf0eb" />
-                  <XAxis dataKey="dateLabel" tick={{ fill: "#89948b", fontSize: 10 }} axisLine={false} tickLine={false} />
-                  <YAxis allowDecimals={false} tick={{ fill: "#89948b", fontSize: 10 }} axisLine={false} tickLine={false} />
-                  <Tooltip />
-                  <Area type="monotone" dataKey="created" name="Tickets" stroke="#789783" strokeWidth={2.5} fill="url(#agentVolumeGradient)" />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          )}
-        </article>
-
-        <article className="rf-analytics-card rf-status-card">
-          <div className="rf-analytics-card-heading">
-            <div>
-              <span className="rf-analytics-eyebrow">CURRENT WORKLOAD</span>
-              <h2>Ticket status</h2>
-              <p>Distribution of your assigned tickets</p>
-            </div>
-            <span className="rf-analytics-heading-icon">◉</span>
-          </div>
-
-          {tickets.length === 0 ? (
-            <div className="rf-analytics-empty">No assigned tickets to display</div>
-          ) : (
-            <div className="rf-status-layout">
-              <div className="rf-status-donut">
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie data={statusData} dataKey="count" nameKey="label" innerRadius={48} outerRadius={69} paddingAngle={3}>
-                      {statusData.map(item => (
-                        <Cell key={item.status} fill={item.color} />
-                      ))}
-                    </Pie>
-                    <Tooltip />
-                  </PieChart>
-                </ResponsiveContainer>
-                <div className="rf-status-center">
-                  <strong>{tickets.length}</strong>
-                  <span>Tickets</span>
-                </div>
-              </div>
-
-              <div className="rf-status-legend">
-                {statusData.map(item => (
-                  <div className="rf-status-legend-item" key={item.status}>
-                    <span style={{ background: item.color }} />
-                    <label>{item.label}</label>
-                    <strong>{item.count}</strong>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </article>
-
-        <article className="rf-analytics-card">
-          <div className="rf-analytics-card-heading">
-            <div>
-              <span className="rf-analytics-eyebrow">PRIORITY OVERVIEW</span>
-              <h2>Ticket priorities</h2>
-              <p>Understand where to focus your attention</p>
-            </div>
-            <span className="rf-analytics-heading-icon">▥</span>
-          </div>
-
-          <div className="rf-priority-chart">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={priorityData} margin={{ top: 8, right: 5, left: -22, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#edf0eb" />
-                <XAxis dataKey="label" tick={{ fill: "#89948b", fontSize: 10 }} axisLine={false} tickLine={false} />
-                <YAxis allowDecimals={false} tick={{ fill: "#89948b", fontSize: 10 }} axisLine={false} tickLine={false} />
-                <Tooltip />
-                <Bar dataKey="count" name="Tickets" radius={[6, 6, 0, 0]}>
-                  {priorityData.map(item => (
-                    <Cell key={item.label} fill={item.fill} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </article>
-
-        <article className="rf-analytics-card rf-agent-sla-card">
-          <div className="rf-analytics-card-heading">
-            <div>
-              <span className="rf-analytics-eyebrow">SERVICE LEVEL</span>
-              <h2>SLA watch</h2>
-              <p>Deadlines that need your attention</p>
-            </div>
-            <span className="rf-analytics-heading-icon">🛡️</span>
-          </div>
-
-          <div className="rf-sla-watch">
-            <div className="rf-sla-item rf-sla-overdue">
-              <span className="rf-sla-symbol"><AlertTriangle size={17} /></span>
-              <div>
-                <strong>{overdue.length}</strong>
-                <span>Overdue resolution deadlines</span>
-              </div>
-              <small>Overdue</small>
-            </div>
-            <div className="rf-sla-item rf-sla-upcoming">
-              <span className="rf-sla-symbol"><Clock3 size={17} /></span>
-              <div>
-                <strong>{atRisk.length}</strong>
-                <span>Due within 24 hours</span>
-              </div>
-              <small>Upcoming</small>
-            </div>
-          </div>
-
-          <Link to="/agent/tickets" className="rf-analytics-link">
-            Review my tickets <ArrowUpRight size={14} />
-          </Link>
-        </article>
-      </section>
-
-      <section className="rf-analytics-card rf-agent-recent-card">
-        <div className="rf-analytics-card-heading">
-          <div>
-            <span className="rf-analytics-eyebrow">YOUR WORK QUEUE</span>
-            <h2>Recently updated tickets</h2>
-            <p>Your latest assigned ticket activity</p>
-          </div>
-          <Link to="/agent/tickets" className="rf-analytics-link">
-            View all tickets <ArrowUpRight size={14} />
-          </Link>
-        </div>
-
-        {recentTickets.length === 0 ? (
-          <div className="rf-analytics-empty">
-            <Ticket size={24} />
-            No tickets are currently assigned to you
-          </div>
-        ) : (
-          <div className="rf-agent-recent-list">
-            {recentTickets.map(ticket => (
-              <Link to={`/agent/tickets/${ticket.id}`} className="rf-agent-recent-row" key={ticket.id}>
-                <div className="rf-agent-recent-main">
-                  <strong>#{ticket.id} · {ticket.subject}</strong>
-                  <span>{ticket.customer_name} · Updated {shortDate(ticket.updated_at)}</span>
-                </div>
-                <span className={`rf-agent-priority priority-${ticket.priority}`}>
-                  {labelize(ticket.priority)}
-                </span>
-                <span className={`rf-agent-status status-${ticket.status}`}>
-                  {labelize(ticket.status)}
-                </span>
-                <ArrowUpRight size={15} />
-              </Link>
+          <div className="rf-agent-queue-tabs">
+            {[
+              { id: "all", label: "All active", count: active.length },
+              { id: "urgent", label: "Priority", count: urgent.length },
+              { id: "overdue", label: "Overdue", count: overdue.length }
+            ].map(tab => (
+              <button key={tab.id} className={filter === tab.id ? "active" : ""} onClick={() => setFilter(tab.id)}>
+                {tab.label}<span>{tab.count}</span>
+              </button>
             ))}
           </div>
-        )}
+
+          {queue.length ? (
+            <div className="rf-agent-queue-list">
+              {queue.map(ticket => {
+                const late = ticket.resolution_due_at && new Date(ticket.resolution_due_at).getTime() < Date.now();
+                return (
+                  <Link to={`/agent/tickets/${ticket.id}`} className="rf-agent-queue-item" key={ticket.id}>
+                    <span className={`rf-agent-queue-priority priority-${ticket.priority || "medium"}`}><CircleDot size={15} /></span>
+                    <span className="rf-agent-queue-info">
+                      <strong>#{ticket.id} · {ticket.subject || "Untitled ticket"}</strong>
+                      <small>{ticket.customer_name || "Customer"} <b>·</b> {labelize(ticket.status)}</small>
+                    </span>
+                    <span className={`rf-agent-queue-deadline ${late ? "overdue" : ""}`}><Clock3 size={13} />{dueTime(ticket.resolution_due_at)}</span>
+                    <ArrowUpRight className="rf-agent-queue-arrow" size={16} />
+                  </Link>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="rf-agent-queue-empty">
+              <CheckCircle2 size={25} />
+              <strong>{filter === "overdue" ? "No overdue tickets" : filter === "urgent" ? "No priority tickets" : "You’re all caught up"}</strong>
+              <span>{filter === "all" ? "Newly assigned work will appear here." : "There’s nothing in this queue right now."}</span>
+            </div>
+          )}
+          {active.length > 6 && <div className="rf-agent-queue-foot">Showing 6 of {active.length} active tickets <Link to="/agent/tickets">Open full queue <ArrowUpRight size={13} /></Link></div>}
+        </div>
+
+        <aside className="rf-agent-side-column">
+          <div className="rf-agent-sla-card">
+            <div className="rf-agent-sla-card-icon"><Clock3 size={19} /></div>
+            <span className="rf-agent-kicker">DEADLINE CHECK</span>
+            <h3>Stay ahead of the clock.</h3>
+            <p>Keep an eye on tickets approaching their resolution deadline.</p>
+            <div className="rf-agent-sla-numbers">
+              <div><strong>{overdue.length}</strong><span>Overdue</span></div>
+              <div><strong>{dueSoon.length}</strong><span>Due soon</span></div>
+            </div>
+            <Link to="/agent/tickets" className="rf-agent-sla-link">Review deadlines <ArrowUpRight size={14} /></Link>
+          </div>
+
+          <div className="rf-agent-shortcuts">
+            <span className="rf-agent-kicker">WORKSPACE SHORTCUTS</span>
+            <Link to="/agent/tickets"><span className="shortcut-icon"><Ticket size={17} /></span><span><strong>My tickets</strong><small>Search and manage assignments</small></span><ArrowUpRight size={15} /></Link>
+            <Link to="/agent/customers"><span className="shortcut-icon"><Users size={17} /></span><span><strong>Customer feedback</strong><small>Review customer experiences</small></span><ArrowUpRight size={15} /></Link>
+          </div>
+        </aside>
       </section>
 
-      <footer className="rf-analytics-footer">
-        <span><CheckCircle2 size={14} /> Your assigned-ticket data is private to this workspace</span>
-        <span><RefreshCw size={14} /> Refresh to update your workload insights</span>
+      <footer className="rf-agent-home-footer">
+        <span><CheckCircle2 size={14} /> You’re viewing tickets assigned to your account</span>
+        <span>{resolved.length} resolved · {tickets.length} total assigned</span>
       </footer>
-    </main>
+    </div>
   );
-};
-
-export default Dashboard;
+}

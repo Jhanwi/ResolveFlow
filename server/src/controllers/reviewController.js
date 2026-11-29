@@ -123,7 +123,132 @@ const getTicketReview = async (req, res) => {
   }
 };
 
+
+const getCustomerFeedback = async (req, res) => {
+  try {
+    const organizationId = req.user.organization_id;
+    const customerId = req.user.id;
+
+    const [
+      myReviewsResult,
+      communityResult,
+      summaryResult,
+      agentRatingsResult,
+      areaRatingsResult
+    ] = await Promise.all([
+      pool.query(
+        `SELECT
+          r.id,
+          r.ticket_id,
+          r.rating,
+          r.comment,
+          r.created_at,
+          t.subject AS ticket_subject,
+          t.functional_area,
+          agent.name AS agent_name
+         FROM reviews r
+         JOIN tickets t
+           ON t.id = r.ticket_id
+          AND t.organization_id = r.organization_id
+         LEFT JOIN users agent
+           ON agent.id = t.assigned_agent_id
+          AND agent.organization_id = t.organization_id
+         WHERE r.customer_id = $1
+           AND r.organization_id = $2
+         ORDER BY r.created_at DESC`,
+        [customerId, organizationId]
+      ),
+
+      pool.query(
+        `SELECT
+          r.id,
+          r.rating,
+          r.comment,
+          r.created_at,
+          t.functional_area,
+          agent.name AS agent_name
+         FROM reviews r
+         JOIN tickets t
+           ON t.id = r.ticket_id
+          AND t.organization_id = r.organization_id
+         LEFT JOIN users agent
+           ON agent.id = t.assigned_agent_id
+          AND agent.organization_id = t.organization_id
+         WHERE r.organization_id = $1
+         ORDER BY r.created_at DESC
+         LIMIT 100`,
+        [organizationId]
+      ),
+
+      pool.query(
+        `SELECT
+          COUNT(*)::INTEGER AS total_reviews,
+          COALESCE(ROUND(AVG(rating)::NUMERIC, 1), 0) AS average_rating,
+          COUNT(*) FILTER (WHERE rating >= 4)::INTEGER AS positive_reviews
+         FROM reviews
+         WHERE organization_id = $1`,
+        [organizationId]
+      ),
+
+      pool.query(
+        `SELECT
+          agent.id AS agent_id,
+          agent.name AS agent_name,
+          COUNT(r.id)::INTEGER AS review_count,
+          ROUND(AVG(r.rating)::NUMERIC, 1) AS average_rating,
+          COUNT(r.id) FILTER (WHERE r.rating >= 4)::INTEGER AS positive_reviews
+         FROM reviews r
+         JOIN tickets t
+           ON t.id = r.ticket_id
+          AND t.organization_id = r.organization_id
+         JOIN users agent
+           ON agent.id = t.assigned_agent_id
+          AND agent.organization_id = t.organization_id
+         WHERE r.organization_id = $1
+         GROUP BY agent.id, agent.name
+         ORDER BY AVG(r.rating) DESC, COUNT(r.id) DESC, agent.name`,
+        [organizationId]
+      ),
+
+      pool.query(
+        `SELECT
+          t.functional_area,
+          COUNT(r.id)::INTEGER AS review_count,
+          ROUND(AVG(r.rating)::NUMERIC, 1) AS average_rating,
+          COUNT(r.id) FILTER (WHERE r.rating >= 4)::INTEGER AS positive_reviews
+         FROM reviews r
+         JOIN tickets t
+           ON t.id = r.ticket_id
+          AND t.organization_id = r.organization_id
+         WHERE r.organization_id = $1
+           AND NULLIF(TRIM(t.functional_area), '') IS NOT NULL
+         GROUP BY t.functional_area
+         ORDER BY AVG(r.rating) DESC, COUNT(r.id) DESC, t.functional_area`,
+        [organizationId]
+      )
+    ]);
+
+    res.json({
+      myReviews: myReviewsResult.rows,
+      communityFeedback: communityResult.rows.map(review => ({
+        ...review,
+        reviewer: "Customer"
+      })),
+      summary: summaryResult.rows[0],
+      agentRatings: agentRatingsResult.rows,
+      areaRatings: areaRatingsResult.rows
+    });
+  } catch (error) {
+    console.error("Customer feedback error:", error);
+
+    res.status(500).json({
+      message: "Unable to load customer feedback"
+    });
+  }
+};
+
 module.exports = {
   createReview,
-  getTicketReview
+  getTicketReview,
+  getCustomerFeedback
 };

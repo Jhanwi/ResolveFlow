@@ -1,184 +1,87 @@
-/* Agent dashboard chart layout */
-.rf-agent-dashboard .rf-agent-chart-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
 
-.rf-agent-dashboard .rf-volume-card {
-  grid-column: span 2;
-}
-
-.rf-agent-dashboard .rf-volume-chart {
-  width: 100%;
-  height: 205px;
-}
-
-.rf-agent-dashboard .rf-status-card .rf-status-layout {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.rf-agent-dashboard .rf-status-card .rf-status-donut {
-  width: 100%;
-  max-width: 220px;
-  height: 155px;
-  min-height: 155px;
-}
-
-.rf-agent-dashboard .rf-status-card .rf-status-legend {
-  width: 100%;
-  max-width: 440px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 14px;
-}
-
-.rf-agent-dashboard .rf-priority-chart {
-  height: 190px;
-}
-
-/* Recent assigned tickets */
-.rf-agent-dashboard .rf-agent-recent-card {
-  margin-top: 16px;
-}
-
-.rf-agent-dashboard .rf-agent-recent-card .rf-analytics-card-heading {
-  align-items: center;
-  margin-bottom: 13px;
-}
-
-.rf-agent-dashboard .rf-agent-recent-list {
-  display: grid;
-}
-
-.rf-agent-dashboard .rf-agent-recent-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 13px 3px;
-  border-top: 1px solid #edf0eb;
-  color: inherit;
-  text-decoration: none;
-  transition: background 0.2s ease;
-}
-
-.rf-agent-dashboard .rf-agent-recent-row:hover {
-  background: #f8faf7;
-}
-
-.rf-agent-dashboard .rf-agent-recent-main {
-  min-width: 0;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.rf-agent-dashboard .rf-agent-recent-main strong {
-  overflow: hidden;
-  color: #29372f;
-  font-size: 12px;
-  font-weight: 700;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.rf-agent-dashboard .rf-agent-recent-main span {
-  color: #89948b;
-  font-size: 10px;
-}
-
-.rf-agent-dashboard .rf-agent-priority,
-.rf-agent-dashboard .rf-agent-status {
-  flex-shrink: 0;
-  padding: 5px 9px;
-  border-radius: 20px;
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: capitalize;
-}
-
-.rf-agent-dashboard .rf-agent-priority.priority-critical,
-.rf-agent-dashboard .rf-agent-priority.priority-urgent {
-  color: #a94f3e;
-  background: #f9e9e5;
-}
-
-.rf-agent-dashboard .rf-agent-priority.priority-high {
-  color: #ad704e;
-  background: #fbefe5;
-}
-
-.rf-agent-dashboard .rf-agent-priority.priority-medium {
-  color: #927744;
-  background: #f7f1df;
-}
-
-.rf-agent-dashboard .rf-agent-priority.priority-low {
-  color: #527b63;
-  background: #e9f1e9;
-}
-
-.rf-agent-dashboard .rf-agent-status {
-  color: #527b63;
-  background: #eaf1e9;
-}
-
-.rf-agent-dashboard .rf-agent-status.status-open {
-  color: #ad704e;
-  background: #fbefe5;
-}
-
-.rf-agent-dashboard .rf-agent-status.status-waiting_for_customer {
-  color: #927744;
-  background: #f7f1df;
-}
-
-.rf-agent-dashboard .rf-agent-status.status-resolved,
-.rf-agent-dashboard .rf-agent-status.status-closed {
-  color: #527b63;
-  background: #e9f1e9;
-}
-
-.rf-agent-dashboard .rf-agent-recent-row > svg {
-  flex-shrink: 0;
-  color: #789783;
-}
-
-@media (max-width: 760px) {
-  .rf-agent-dashboard .rf-agent-chart-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .rf-agent-dashboard .rf-volume-card {
-    grid-column: auto;
-  }
-
-  .rf-agent-dashboard .rf-agent-recent-row {
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  .rf-agent-dashboard .rf-agent-recent-main {
-    flex-basis: 100%;
-  }
-}
-
-@media (max-width: 480px) {
-  .rf-agent-dashboard .rf-status-card .rf-status-legend {
-    grid-template-columns: 1fr;
-  }
-
-  .rf-agent-dashboard .rf-volume-chart {
-    height: 180px;
-  }
-
-  .rf-agent-dashboard .rf-agent-priority,
-  .rf-agent-dashboard .rf-agent-status {
-    font-size: 9px;
-  }
-}
+.rf-agent-home { max-width: 1450px; margin: 0 auto; color: #302b3c; }
+.rf-agent-home-loading { min-height: 55vh; display:flex; align-items:center; justify-content:center; gap:12px; color:#796b96; font-size:13px; }
+.rf-agent-welcome { position:relative; min-height:190px; display:flex; align-items:center; justify-content:space-between; gap:20px; overflow:hidden; padding:27px 30px; border:1px solid #e7def5; border-radius:18px; background:linear-gradient(112deg,#fff 0%,#f2edfb 62%,#e9e0f7 100%); box-shadow:0 5px 20px rgba(62,45,94,.045); }
+.rf-agent-welcome-copy { position:relative; z-index:2; max-width:650px; }
+.rf-agent-kicker { display:inline-flex; align-items:center; gap:7px; color:#806bb5; font-size:9px; font-weight:800; letter-spacing:1.5px; }
+.rf-agent-welcome h1 { margin:12px 0 7px; color:#302842; font-size:29px; letter-spacing:-.8px; font-weight:780; }
+.rf-agent-welcome p { max-width:560px; margin:0; color:#777087; font-size:12px; line-height:1.7; }
+.rf-agent-welcome-meta { display:flex; align-items:center; gap:7px; margin-top:17px; color:#776a91; font-size:11px; }
+.rf-agent-refresh { position:absolute; z-index:3; right:24px; top:20px; display:flex; align-items:center; gap:7px; padding:8px 11px; border:1px solid #ded4ef; border-radius:8px; color:#7059ad; background:rgba(255,255,255,.8); font-size:11px; font-weight:700; cursor:pointer; }
+.rf-agent-refresh:disabled { opacity:.65; cursor:wait; }
+.rf-agent-welcome-art { position:absolute; right:100px; top:50%; width:175px; height:175px; transform:translateY(-50%); display:grid; place-items:center; }
+.rf-agent-orbit { position:absolute; border:1px solid rgba(141,120,199,.22); border-radius:50%; }
+.rf-agent-orbit.orbit-one { width:155px; height:155px; }
+.rf-agent-orbit.orbit-two { width:118px; height:118px; border-style:dashed; }
+.rf-agent-headset { width:75px; height:75px; display:grid; place-items:center; border-radius:24px; color:#fff; background:linear-gradient(145deg,#a18bd4,#715bad); box-shadow:0 12px 30px rgba(112,89,173,.25); transform:rotate(-8deg); }
+.rf-agent-welcome-art > span { position:absolute; top:21px; right:25px; color:#a18bd4; font-size:24px; }
+.rf-agent-home-error { display:flex; align-items:center; gap:9px; margin:15px 0; padding:11px 14px; border:1px solid #f0d1d5; border-radius:9px; color:#a64b57; background:#fff4f5; font-size:12px; }
+.rf-agent-pulse-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; margin:18px 0; }
+.rf-agent-pulse-card { min-width:0; display:flex; align-items:center; gap:12px; padding:16px; border:1px solid #e9e4f2; border-radius:13px; background:#fff; box-shadow:0 3px 12px rgba(56,42,82,.035); }
+.rf-agent-pulse-icon { width:40px; height:40px; flex-shrink:0; display:grid; place-items:center; border-radius:12px; }
+.rf-agent-pulse-icon.purple { color:#755eaf; background:#eee9fa; }
+.rf-agent-pulse-icon.amber { color:#a9782b; background:#fff3df; }
+.rf-agent-pulse-icon.rose { color:#b45f73; background:#fbecef; }
+.rf-agent-pulse-card > div { min-width:0; flex:1; display:flex; flex-direction:column; gap:3px; }
+.rf-agent-pulse-card small { color:#827a90; font-size:10px; }
+.rf-agent-pulse-card strong { color:#302842; font-size:25px; line-height:1.1; }
+.rf-agent-pulse-card > div span { color:#9991a4; font-size:10px; }
+.rf-agent-pulse-card > i { align-self:flex-start; color:#81768f; font-size:9px; font-style:normal; white-space:nowrap; }
+.rf-agent-pulse-card > i.needs-attention { color:#b35c66; font-weight:750; }
+.rf-agent-work-area { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr); align-items:start; gap:15px; }
+.rf-agent-queue-panel,.rf-agent-sla-card,.rf-agent-shortcuts { border:1px solid #e9e4f2; border-radius:13px; background:#fff; box-shadow:0 3px 12px rgba(56,42,82,.035); }
+.rf-agent-queue-panel { min-width:0; padding:19px; }
+.rf-agent-section-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.rf-agent-section-heading h2 { margin:6px 0 4px; color:#302842; font-size:18px; letter-spacing:-.3px; }
+.rf-agent-section-heading p { margin:0; color:#8a8298; font-size:11px; }
+.rf-agent-text-link,.rf-agent-sla-link { display:inline-flex; align-items:center; gap:5px; color:#765fae; font-size:11px; font-weight:750; text-decoration:none; white-space:nowrap; }
+.rf-agent-queue-tabs { display:flex; gap:6px; margin:19px 0 5px; padding-bottom:10px; border-bottom:1px solid #f0edf5; }
+.rf-agent-queue-tabs button { display:flex; align-items:center; gap:7px; padding:7px 10px; border:0; border-radius:7px; color:#81798e; background:transparent; font-size:10px; font-weight:650; cursor:pointer; }
+.rf-agent-queue-tabs button span { min-width:18px; padding:2px 5px; border-radius:10px; background:#f1eef6; color:#776b8d; font-size:9px; }
+.rf-agent-queue-tabs button.active { color:#6d55a7; background:#f0ebfa; }
+.rf-agent-queue-tabs button.active span { color:#fff; background:#8872c0; }
+.rf-agent-queue-list { display:flex; flex-direction:column; }
+.rf-agent-queue-item { min-width:0; display:flex; align-items:center; gap:11px; padding:13px 4px; border-bottom:1px solid #f1eef5; color:inherit; text-decoration:none; transition:background .15s; }
+.rf-agent-queue-item:hover { background:#faf8fe; }
+.rf-agent-queue-priority { width:31px; height:31px; flex-shrink:0; display:grid; place-items:center; border-radius:9px; color:#8872bc; background:#f0ebfa; }
+.rf-agent-queue-priority.priority-critical,.rf-agent-queue-priority.priority-urgent { color:#b34f5b; background:#fbecef; }
+.rf-agent-queue-priority.priority-high { color:#a9782b; background:#fff3df; }
+.rf-agent-queue-info { min-width:0; flex:1; display:flex; flex-direction:column; gap:5px; }
+.rf-agent-queue-info strong { overflow:hidden; color:#3b3349; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
+.rf-agent-queue-info small { color:#928a9e; font-size:9px; }
+.rf-agent-queue-info small b { padding:0 4px; color:#c3bbcd; }
+.rf-agent-queue-deadline { display:flex; align-items:center; gap:5px; color:#847a96; font-size:9px; white-space:nowrap; }
+.rf-agent-queue-deadline.overdue { color:#b34f5b; font-weight:750; }
+.rf-agent-queue-arrow { flex-shrink:0; color:#a69bb9; }
+.rf-agent-queue-empty { min-height:180px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:#8b7ab4; text-align:center; }
+.rf-agent-queue-empty strong { color:#514660; font-size:12px; }
+.rf-agent-queue-empty span { color:#9991a4; font-size:10px; }
+.rf-agent-queue-foot { display:flex; justify-content:space-between; gap:10px; padding-top:13px; color:#8e869b; font-size:10px; }
+.rf-agent-queue-foot a { display:flex; align-items:center; gap:4px; color:#765fae; font-weight:700; text-decoration:none; }
+.rf-agent-side-column { display:grid; gap:13px; }
+.rf-agent-sla-card { padding:18px; color:#fff; background:linear-gradient(145deg,#403653,#302842); border-color:#403653; }
+.rf-agent-sla-card-icon { width:36px; height:36px; display:grid; place-items:center; margin-bottom:14px; border:1px solid rgba(255,255,255,.14); border-radius:11px; color:#e2d7fb; background:rgba(255,255,255,.09); }
+.rf-agent-sla-card .rf-agent-kicker { color:#c8b9eb; }
+.rf-agent-sla-card h3 { margin:8px 0 6px; color:#fff; font-size:17px; }
+.rf-agent-sla-card p { margin:0; color:#c7bfd2; font-size:10px; line-height:1.6; }
+.rf-agent-sla-numbers { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:17px 0; padding:12px 0; border-top:1px solid rgba(255,255,255,.13); border-bottom:1px solid rgba(255,255,255,.13); }
+.rf-agent-sla-numbers div { display:flex; flex-direction:column; gap:4px; }
+.rf-agent-sla-numbers strong { color:#fff; font-size:22px; }
+.rf-agent-sla-numbers span { color:#c7bfd2; font-size:10px; }
+.rf-agent-sla-link { color:#dfd2ff; }
+.rf-agent-shortcuts { padding:17px; }
+.rf-agent-shortcuts > .rf-agent-kicker { margin-bottom:9px; }
+.rf-agent-shortcuts a { display:flex; align-items:center; gap:10px; padding:11px 0; border-top:1px solid #f0edf5; color:inherit; text-decoration:none; }
+.rf-agent-shortcuts a > span:nth-child(2) { min-width:0; flex:1; display:flex; flex-direction:column; gap:4px; }
+.rf-agent-shortcuts a strong { color:#40364f; font-size:11px; }
+.rf-agent-shortcuts a small { color:#91899d; font-size:9px; }
+.rf-agent-shortcuts a > svg { color:#9a8bb8; }
+.rf-agent-shortcuts .shortcut-icon { width:32px; height:32px; display:grid; place-items:center; border-radius:9px; color:#765fae; background:#f0ebfa; }
+.rf-agent-home-footer { display:flex; justify-content:space-between; gap:12px; margin-top:16px; color:#938b9e; font-size:10px; }
+.rf-agent-home-footer span:first-child { display:flex; align-items:center; gap:6px; }
+.rf-agent-home-footer svg { color:#7f6bb2; }
+.is-spinning { animation:rf-agent-spin 1s linear infinite; }
+@keyframes rf-agent-spin { to { transform:rotate(360deg); } }
+@media(max-width:1050px) { .rf-agent-work-area { grid-template-columns:minmax(0,1fr); } .rf-agent-side-column { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:700px) { .rf-agent-welcome { padding:23px 18px; } .rf-agent-welcome h1 { font-size:23px; } .rf-agent-welcome-art { right:12px; opacity:.22; } .rf-agent-refresh { right:14px; top:13px; } .rf-agent-pulse-grid { grid-template-columns:1fr; gap:9px; } .rf-agent-pulse-card { padding:12px; } .rf-agent-side-column { grid-template-columns:1fr; } .rf-agent-queue-panel { padding:14px; } .rf-agent-queue-deadline { display:none; } .rf-agent-home-footer { flex-direction:column; } }
+@media(max-width:420px) { .rf-agent-section-heading { align-items:flex-start; flex-direction:column; } .rf-agent-queue-foot { flex-direction:column; } .rf-agent-queue-tabs { gap:2px; } .rf-agent-queue-tabs button { padding:7px; } }

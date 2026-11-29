@@ -301,9 +301,9 @@ const updateTicketStatus = async (req, res) => {
 
     const result = await pool.query(
       `UPDATE tickets
-       SET status = $1,
+       SET status = $1::varchar,
            resolved_at = CASE
-             WHEN $1 = 'resolved' THEN COALESCE(resolved_at, CURRENT_TIMESTAMP)
+             WHEN $1::varchar = 'resolved'::varchar THEN COALESCE(resolved_at, CURRENT_TIMESTAMP)
              ELSE NULL
            END,
            updated_at = CURRENT_TIMESTAMP

@@ -1,0 +1,75 @@
+.rf-customer-shell {
+  --admin-green: #164e63;
+  --admin-green-light: #1e6478;
+  --admin-terracotta: #14a3a3;
+  --admin-ivory: #f1f7f8;
+  --admin-sage: #dceff0;
+  --admin-ink: #203b45;
+  --admin-muted: #71858c;
+  --admin-border: #dce8eb;
+  background:
+    radial-gradient(ellipse at 85% 5%, rgba(190, 226, 229, .38), transparent 36%),
+    var(--admin-ivory);
+}
+
+.rf-customer-shell .rf-admin-sidebar {
+  background: #123e50;
+}
+
+.rf-customer-shell .rf-admin-brand-icon {
+  background: #16a3a3;
+}
+
+.rf-customer-shell .rf-admin-nav-link.active {
+  background: #20596b;
+  box-shadow: inset 3px 0 #55d3c7;
+}
+
+.rf-customer-shell .rf-admin-help-icon {
+  color: #8ce2da;
+  background: rgba(85, 211, 199, .15);
+}
+
+.rf-customer-shell .rf-admin-sidebar-help > span {
+  color: #8ce2da;
+}
+
+.rf-customer-shell .rf-admin-avatar {
+  color: #123e50;
+  background: #a9e1dc;
+}
+
+.rf-customer-shell .rf-admin-theme-toggle {
+  color: #176477;
+}
+
+.rf-customer-shell .rf-admin-menu-button {
+  color: #176477;
+}
+
+[data-theme="dark"] .rf-customer-shell {
+  --admin-ivory: #142a33;
+  --admin-ink: #e7f1f2;
+  --admin-border: #31505a;
+  background: #142a33;
+}
+
+[data-theme="dark"] .rf-customer-shell .rf-admin-sidebar {
+  background: #102f3b;
+}
+
+[data-theme="dark"] .rf-customer-shell .rf-admin-topbar {
+  background: #193640;
+  border-color: #31505a;
+}
+
+[data-theme="dark"] .rf-customer-shell .rf-admin-breadcrumb strong,
+[data-theme="dark"] .rf-customer-shell .rf-admin-top-user {
+  color: #e2eff0;
+}
+
+[data-theme="dark"] .rf-customer-shell .rf-admin-theme-toggle {
+  color: #8ce2da;
+  background: #244651;
+  border-color: #31505a;
+}

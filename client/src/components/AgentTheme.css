@@ -1,0 +1,50 @@
+
+.rf-agent-shell { --agent-plum:#302842; --agent-lavender:#8d78c7; --agent-lavender-dark:#7059ad; --agent-border:#e9e4f2; background:radial-gradient(ellipse at 85% 4%,rgba(225,216,246,.58),transparent 35%),#f7f5fc; color:#302b3c; }
+.rf-agent-shell .rf-admin-sidebar { background:#302842; }
+.rf-agent-shell .rf-admin-brand-icon { background:#8d78c7; }
+.rf-agent-shell .rf-admin-brand-name small,.rf-agent-shell .rf-admin-profile-info span { color:#c9bddf; }
+.rf-agent-shell .rf-admin-nav-caption { color:#b7aaca; }
+.rf-agent-shell .rf-admin-nav-link { color:#e0d9eb; }
+.rf-agent-shell .rf-admin-nav-link.active { background:#403653; box-shadow:inset 3px 0 #b9a5ed; color:#fff; }
+.rf-agent-shell .rf-admin-sidebar-help { border-color:rgba(213,198,244,.18); background:rgba(255,255,255,.06); }
+.rf-agent-shell .rf-admin-help-icon { color:#d9cafa; background:rgba(160,135,218,.2); }
+.rf-agent-shell .rf-admin-sidebar-help p { color:#c8bfd5; }
+.rf-agent-shell .rf-admin-sidebar-help > span { color:#cbb8f4; }
+.rf-agent-shell .rf-admin-avatar { color:#332a45; background:#d9ccef; }
+.rf-agent-shell .rf-admin-topbar { border-color:#e9e4f2; background:rgba(255,255,255,.8); }
+.rf-agent-shell .rf-admin-breadcrumb strong,.rf-agent-shell .rf-admin-top-user { color:#40384e; }
+.rf-agent-shell .rf-admin-theme-toggle,.rf-agent-shell .rf-admin-menu-button { color:#7059ad; }
+.rf-agent-shell .rf-ticket-stat,.rf-agent-shell .rf-ticket-workspace,.rf-agent-shell .rf-ac-section,.rf-agent-shell .rf-ac-stat { border-color:#e9e4f2; }
+.rf-agent-shell .rf-ticket-stat-icon { background:#eee9fa; color:#7059ad; }
+.rf-agent-shell .rf-ticket-workspace,.rf-agent-shell .rf-ac-section,.rf-agent-shell .rf-ac-stat { background:#fff; }
+.rf-agent-shell .rf-ticket-apply,.rf-agent-shell .rf-ticket-refresh,.rf-agent-shell .rf-ticket-state button { background:#7059ad; border-color:#7059ad; }
+.rf-agent-shell .rf-ticket-apply:hover,.rf-agent-shell .rf-ticket-refresh:hover,.rf-agent-shell .rf-ticket-state button:hover { background:#302842; border-color:#302842; }
+.rf-agent-shell .rf-ticket-table th { background:#f5f2fb; color:#645978; }
+.rf-agent-shell .rf-ticket-table tbody tr:hover { background:#faf8fe; }
+.rf-agent-shell .rf-agent-ticket-overview h2 { color:#302b3c; }
+.rf-agent-shell .rf-agent-open-ticket { color:#7059ad; background:#f5f2fb; border-color:#e5def2; }
+.rf-agent-shell .rf-agent-open-ticket:hover { border-color:#8d78c7; background:#eee9fa; }
+.rf-agent-shell .rf-agent-resolve-ticket { background:#7059ad; border-color:#7059ad; }
+.rf-agent-shell .rf-agent-resolve-ticket:hover:not(:disabled) { background:#59448f; border-color:#59448f; }
+.rf-agent-shell .rf-agent-customers { color:#302b3c; }
+.rf-agent-shell .rf-ac-heading h1,.rf-agent-shell .rf-ac-section-heading h2 { color:#302842; }
+.rf-agent-shell .rf-ac-refresh { border-color:#dfd6f0; color:#7059ad; }
+.rf-agent-shell .rf-ac-refresh:hover { background:#f4f0fb; }
+.rf-agent-shell .rf-ac-stat-icon.customers,.rf-agent-shell .rf-ac-stat-icon.reviews { color:#735eaa; background:#eee9fa; }
+.rf-agent-shell .rf-ac-section-heading h2 svg { color:#8d78c7; }
+.rf-agent-shell .rf-ac-count { color:#7059ad; background:#eee9fa; }
+.rf-agent-shell .rf-ac-avatar { color:#7059ad; background:#eee9fa; }
+.rf-agent-shell .rf-ac-review-comment { border-left-color:#a894d6; background:#f5f2fb; color:#5d536e; }
+.rf-agent-shell .rf-ac-toolbar:focus-within { border-color:#8d78c7; box-shadow:0 0 0 3px rgba(141,120,199,.1); }
+.rf-agent-shell .rf-ac-customer-card,.rf-agent-shell .rf-ac-feedback-card { border-color:#ebe6f3; background:#fdfcff; }
+.rf-agent-shell .rf-agent-sla-complete { color:#39785c; background:#e9f5ee; }
+.rf-agent-shell .rf-agent-sla-warning { color:#96651b; background:#fff3dc; }
+.rf-agent-shell .rf-agent-sla-neutral { color:#746a88; background:#f1eef7; }
+[data-theme="dark"] .rf-agent-shell { background:#211d2b; color:#eeeaf5; }
+[data-theme="dark"] .rf-agent-shell .rf-admin-topbar { border-color:#40364e; background:#2b2537; }
+[data-theme="dark"] .rf-agent-shell .rf-admin-breadcrumb strong,[data-theme="dark"] .rf-agent-shell .rf-admin-top-user { color:#eeeaf5; }
+[data-theme="dark"] .rf-agent-shell .rf-admin-theme-toggle { color:#d6c7f5; background:#3b324a; border-color:#514662; }
+[data-theme="dark"] .rf-agent-shell .rf-ticket-stat,[data-theme="dark"] .rf-agent-shell .rf-ticket-workspace,[data-theme="dark"] .rf-agent-shell .rf-ac-section,[data-theme="dark"] .rf-agent-shell .rf-ac-stat { background:#2b2537; border-color:#40364e; }
+[data-theme="dark"] .rf-agent-shell .rf-ac-heading h1,[data-theme="dark"] .rf-agent-shell .rf-ac-section-heading h2,[data-theme="dark"] .rf-agent-shell .rf-ac-stat strong { color:#eeeaf5; }
+[data-theme="dark"] .rf-agent-shell .rf-ac-customer-card,[data-theme="dark"] .rf-agent-shell .rf-ac-feedback-card { background:#302a3c; border-color:#484057; }
+@media(max-width:900px) { .rf-agent-shell .rf-admin-mobile-overlay { background:rgba(25,19,36,.55); } }

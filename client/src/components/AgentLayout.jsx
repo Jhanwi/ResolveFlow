@@ -8,6 +8,7 @@ import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 import NotificationBell from "./NotificationBell";
 import "./AdminLayout.css";
+import "./AgentTheme.css";
 
 const navigation = [
   { label: "Overview", path: "/agent/dashboard", icon: LayoutDashboard },
@@ -28,7 +29,7 @@ const AgentLayout = ({ children }) => {
   };
 
   return (
-    <div className={`rf-admin-shell ${collapsed ? "is-collapsed" : ""}`}>
+    <div className={`rf-admin-shell rf-agent-shell ${collapsed ? "is-collapsed" : ""}`}>
       {mobileOpen && (
         <button
           className="rf-admin-mobile-overlay"

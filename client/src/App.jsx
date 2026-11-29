@@ -11,6 +11,7 @@ import { AuthProvider, useAuth } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
 import AdminLayout from "./components/AdminLayout";
 import AgentLayout from "./components/AgentLayout";
+import CustomerLayout from "./components/CustomerLayout";
 
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
@@ -20,6 +21,8 @@ import CustomerDashboard from "./pages/customer/Dashboard";
 import CreateTicket from "./pages/customer/CreateTicket";
 import MyTickets from "./pages/customer/MyTickets";
 import CustomerTicketDetails from "./pages/customer/TicketDetails";
+import CustomerFeedback from "./pages/customer/Feedback";
+import CustomerRatings from "./pages/customer/Ratings";
 
 import AgentDashboard from "./pages/agent/Dashboard";
 import AssignedTickets from "./pages/agent/AssignedTickets";
@@ -86,13 +89,17 @@ const ProtectedRoute = ({
     return <AgentLayout>{children}</AgentLayout>;
   }
 
+  if (user.role === "customer") {
+    return <CustomerLayout>{children}</CustomerLayout>;
+  }
+
   return children;
 };
 
 const AppRoutes = () => {
   const location = useLocation();
   const { user } = useAuth();
-  const isAdminArea = location.pathname.startsWith("/admin") || location.pathname.startsWith("/agent") || user?.role === "admin" || user?.role === "agent";
+  const isAdminArea = location.pathname.startsWith("/admin") || location.pathname.startsWith("/agent") || user?.role === "admin" || user?.role === "agent" || user?.role === "customer";
   const showNavbar = !isAdminArea && !["/login", "/register", "/register-organization"].includes(location.pathname);
 
   return (
@@ -159,6 +166,24 @@ const AppRoutes = () => {
           element={
             <ProtectedRoute roles={["customer"]}>
               <CustomerTicketDetails />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/feedback"
+          element={
+            <ProtectedRoute roles={["customer"]}>
+              <CustomerFeedback />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/ratings"
+          element={
+            <ProtectedRoute roles={["customer"]}>
+              <CustomerRatings />
             </ProtectedRoute>
           }
         />
