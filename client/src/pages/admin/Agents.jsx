@@ -297,47 +297,60 @@ const Agents = () => {
 
   return (
     <div className="page">
-      <div className="page-header">
-        <div>
-          <h1>Support Agents</h1>
-          <p>Monitor workload and ticket resolution across your team.</p>
+      <section className="agent-page-intro">
+        <div className="agent-welcome-card">
+          <div className="agent-welcome-copy">
+            <span className="agent-eyebrow">TEAM WORKSPACE</span>
+            <p>Keep your support team in sync. Track availability, balance workloads and help every ticket find the right person.</p>
+          </div>
+          <div className="agent-welcome-art" aria-hidden="true">
+            <span className="agent-art-sparkle">✦</span>
+            <span className="agent-art-headset">🎧</span>
+            <span className="agent-art-chat">💬</span>
+            <span className="agent-art-heart">💚</span>
+          </div>
         </div>
 
         <div className="agent-header-actions">
-          <button
-            className="primary-button"
-            onClick={() => {
-              setShowCreateForm((current) => !current);
-              setCreateError("");
-              setCreateSuccess("");
-            }}
-          >
+          <button className="primary-button" onClick={() => {
+            setShowCreateForm((current) => !current);
+            setCreateError("");
+            setCreateSuccess("");
+          }}>
             {showCreateForm ? "Close Form" : "+ Create Agent"}
           </button>
-
-          <button
-            type="button"
-            className="secondary-button"
-            onClick={() => {
-              setShowAreasModal(true);
-              setAreaError("");
-              setAreaSuccess("");
-              loadFunctionalAreas();
-            }}
-          >
+          <button type="button" className="secondary-button" onClick={() => {
+            setShowAreasModal(true);
+            setAreaError("");
+            setAreaSuccess("");
+            loadFunctionalAreas();
+          }}>
             Manage Functional Areas
           </button>
-
-          <button
-            className="secondary-button"
-            onClick={loadAgents}
-            disabled={loading}
-          >
-            <RefreshCw size={16} />
-            Refresh
+          <button className="secondary-button" onClick={loadAgents} disabled={loading}>
+            <RefreshCw size={16} /> Refresh
           </button>
         </div>
-      </div>
+      </section>
+
+      <section className="agent-stats-grid" aria-label="Agent overview">
+        <article className="agent-stat-card agent-stat-total">
+          <span className="agent-stat-icon">👥</span>
+          <div><span className="agent-stat-label">Total agents</span><strong>{agents.length}</strong><small>Support team members</small></div>
+        </article>
+        <article className="agent-stat-card agent-stat-available">
+          <span className="agent-stat-icon">🟢</span>
+          <div><span className="agent-stat-label">Available</span><strong>{availabilityTotals.available}</strong><small>Ready for new tickets</small></div>
+        </article>
+        <article className="agent-stat-card agent-stat-busy">
+          <span className="agent-stat-icon">⚡</span>
+          <div><span className="agent-stat-label">Busy</span><strong>{availabilityTotals.busy}</strong><small>Currently handling work</small></div>
+        </article>
+        <article className="agent-stat-card agent-stat-offline">
+          <span className="agent-stat-icon">🌙</span>
+          <div><span className="agent-stat-label">Offline</span><strong>{availabilityTotals.offline}</strong><small>Currently unavailable</small></div>
+        </article>
+      </section>
 
       {showAreasModal && (
         <div className="area-modal-overlay">
@@ -559,16 +572,6 @@ const Agents = () => {
       ) : !error ? (
         <>
           <section className="agent-analytics-section">
-            <div className="page-header agent-section-heading">
-              <div>
-                <h2>Team Analytics</h2>
-                <p>
-                  {agents.length} support agents · Ticket workload and team
-                  distribution
-                </p>
-              </div>
-            </div>
-
             <div className="agent-analytics-grid">
               <div className="agent-chart-card">
                 <div className="agent-chart-heading">
@@ -644,37 +647,6 @@ const Agents = () => {
                 )}
               </div>
 
-              <div className="agent-chart-card">
-                <div className="agent-chart-heading">
-                  <h3>Functional Areas</h3>
-                  <p>Agent distribution by support category</p>
-                </div>
-
-                <ResponsiveContainer width="100%" height={260}>
-                  <BarChart
-                    data={functionalAreaChartData}
-                    margin={{ top: 8, right: 12, left: -18, bottom: 8 }}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                    <XAxis
-                      dataKey="name"
-                      interval={0}
-                      tick={{ fontSize: 10 }}
-                      angle={-15}
-                      textAnchor="end"
-                      height={55}
-                    />
-                    <YAxis allowDecimals={false} />
-                    <Tooltip />
-                    <Bar
-                      dataKey="agents"
-                      name="Agents"
-                      fill="#547cba"
-                      radius={[5, 5, 0, 0]}
-                    />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
             </div>
           </section>
 
@@ -757,7 +729,14 @@ const Agents = () => {
 
                       return (
                         <tr key={agent.id}>
-                          <td className="agent-table-name">{agent.name}</td>
+                          <td className="agent-table-name">
+                            <div className="agent-identity">
+                              <span className="agent-avatar" aria-hidden="true">
+                                {agent.name?.trim()?.charAt(0)?.toUpperCase() || "A"}
+                              </span>
+                              <span>{agent.name}</span>
+                            </div>
+                          </td>
                           <td>{agent.email}</td>
                           <td>
                             {agent.functional_area || "General Support"}
