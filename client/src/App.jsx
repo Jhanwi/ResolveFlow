@@ -18,7 +18,6 @@ import Register from "./pages/auth/Register";
 import OrganizationRegister from "./pages/auth/OrganizationRegister";
 
 import CustomerDashboard from "./pages/customer/Dashboard";
-import MyTickets from "./pages/customer/MyTickets";
 import CustomerTicketDetails from "./pages/customer/TicketDetails";
 import CustomerFeedback from "./pages/customer/Feedback";
 import CustomerRatings from "./pages/customer/Ratings";
@@ -147,7 +146,7 @@ const AppRoutes = () => {
           path="/tickets"
           element={
             <ProtectedRoute roles={["customer"]}>
-              <MyTickets />
+              <Navigate to="/dashboard?view=all" replace />
             </ProtectedRoute>
           }
         />
@@ -156,7 +155,7 @@ const AppRoutes = () => {
           path="/tickets/create"
           element={
             <ProtectedRoute roles={["customer"]}>
-              <Navigate to="/tickets?create=1" replace />
+              <Navigate to="/dashboard?create=1" replace />
             </ProtectedRoute>
           }
         />

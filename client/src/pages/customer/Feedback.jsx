@@ -94,16 +94,7 @@ const Feedback = () => {
 
   return (
     <div className="rf-customer-page">
-      <header className="rf-customer-page-header">
-        <div>
-          <span className="rf-customer-eyebrow">CUSTOMER VOICE</span>
-          <h1>Feedback & reviews</h1>
-          <p>See how support experiences are being rated across your organization.</p>
-        </div>
-        <button className="rf-customer-icon-button" onClick={loadFeedback} title="Refresh feedback">
-          <RefreshCw size={17} />
-        </button>
-      </header>
+
 
       {error && <div className="rf-customer-error">{error}</div>}
 
@@ -136,6 +127,9 @@ const Feedback = () => {
             <h2>Customer experiences</h2>
             <p>Explore submitted feedback. Customer identities are kept private.</p>
           </div>
+          <button className="rf-customer-icon-button" onClick={loadFeedback} title="Refresh feedback">
+            <RefreshCw size={17} />
+          </button>
         </div>
 
         <div className="rf-customer-feedback-tabs">

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
-  LayoutDashboard, Ticket, MessageSquare,
+  LayoutDashboard, MessageSquare,
   Star, Menu, X, Moon, Sun, LogOut, Headset,
   ChevronLeft, ChevronRight, UserRound
 } from "lucide-react";
@@ -13,7 +13,6 @@ import "./CustomerTheme.css";
 
 const navigation = [
   { label: "Overview", path: "/dashboard", icon: LayoutDashboard, end: true },
-  { label: "Tickets", path: "/tickets", icon: Ticket, end: true },
   { label: "Feedback", path: "/feedback", icon: MessageSquare },
   { label: "Ratings", path: "/ratings", icon: Star },
   { label: "Help & Support", path: "/help-support", icon: Headset }
@@ -80,15 +79,6 @@ const CustomerLayout = ({ children }) => {
             </NavLink>
           ))}
         </nav>
-
-        {!collapsed && (
-          <div className="rf-admin-sidebar-help">
-            <div className="rf-admin-help-icon"><Headset size={19} /></div>
-            <strong>We're here to help</strong>
-            <p>Track your requests and stay connected with our support team.</p>
-            <span>Customer support</span>
-          </div>
-        )}
 
         <div className="rf-admin-profile">
           <div className="rf-admin-avatar">

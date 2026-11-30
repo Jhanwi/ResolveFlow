@@ -3147,3 +3147,70 @@
     width: 100%;
   }
 }
+
+/* Customer dashboard status overview */
+.rf-customer-status-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0 0 20px;
+  padding: 18px;
+  border: 1px solid #dce8eb;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .9);
+}
+
+.rf-customer-status-overview-row {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rf-customer-status-overview-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #71858c;
+  font-size: 12px;
+}
+
+.rf-customer-status-overview-label strong {
+  color: #294b56;
+  font-size: 13px;
+}
+
+.rf-customer-status-overview-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e8eff1;
+}
+
+.rf-customer-status-overview-track span {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  border-radius: inherit;
+  transition: width .25s ease;
+}
+
+@media (max-width: 760px) {
+  .rf-customer-status-overview {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
+
+[data-theme="dark"] .rf-customer-status-overview {
+  border-color: #344950;
+  background: #202f35;
+}
+
+[data-theme="dark"] .rf-customer-status-overview-label,
+[data-theme="dark"] .rf-customer-status-overview-label strong {
+  color: #d2e0e3;
+}
+
+[data-theme="dark"] .rf-customer-status-overview-track {
+  background: #35474e;
+}

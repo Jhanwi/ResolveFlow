@@ -26,12 +26,13 @@ const formatDate = (value) => {
   });
 };
 
-const MyTickets = () => {
+const MyTickets = ({ embedded = false, showAll = false, onViewAll, tickets: suppliedTickets = [], onTicketsChanged }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const [tickets, setTickets] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [localTickets, setLocalTickets] = useState([]);
+  const tickets = embedded ? suppliedTickets : localTickets;
+  const [loading, setLoading] = useState(!embedded);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
 
@@ -63,8 +64,12 @@ const MyTickets = () => {
       else setLoading(true);
 
       setError("");
-      const result = await getMyTickets();
-      setTickets(Array.isArray(result.tickets) ? result.tickets : []);
+      if (embedded) {
+        if (onTicketsChanged) await onTicketsChanged();
+      } else {
+        const result = await getMyTickets();
+        setLocalTickets(Array.isArray(result.tickets) ? result.tickets : []);
+      }
     } catch (err) {
       setError(err.response?.data?.message || "Unable to load your tickets.");
     } finally {
@@ -74,8 +79,8 @@ const MyTickets = () => {
   };
 
   useEffect(() => {
-    loadTickets();
-  }, []);
+    if (!embedded) loadTickets();
+  }, [embedded]);
 
   useEffect(() => {
     const loadAreas = async () => {
@@ -141,7 +146,9 @@ const MyTickets = () => {
   const totalPages = Math.max(1, Math.ceil(filteredTickets.length / pageSize));
   const currentPage = Math.min(page, totalPages);
   const startIndex = (currentPage - 1) * pageSize;
-  const visibleTickets = filteredTickets.slice(startIndex, startIndex + pageSize);
+  const visibleTickets = embedded && !showAll
+    ? filteredTickets.slice(0, 7)
+    : filteredTickets.slice(startIndex, startIndex + pageSize);
 
   useEffect(() => {
     setPage(1);
@@ -184,6 +191,7 @@ const MyTickets = () => {
       }
 
       const data = await createTicket(formData);
+      if (embedded && onTicketsChanged) await onTicketsChanged();
       navigate(`/tickets/${data.ticket.id}`);
     } catch (err) {
       setFormError(
@@ -237,8 +245,8 @@ const MyTickets = () => {
   };
 
   return (
-    <div className="rf-customer-page rf-customer-tickets">
-      <div className="rf-customer-page-header rf-tickets-header">
+    <div className={`rf-customer-page rf-customer-tickets${embedded ? " rf-tickets-embedded" : ""}`}>
+      {!embedded && <div className="rf-customer-page-header rf-tickets-header">
         <div>
           <span className="rf-customer-eyebrow">SUPPORT CENTER</span>
           <h1>My Tickets</h1>
@@ -269,9 +277,9 @@ const MyTickets = () => {
             Create Ticket
           </button>
         </div>
-      </div>
+      </div>}
 
-      <div className="rf-tickets-overview">
+      {!embedded && <div className="rf-tickets-overview">
         <div className="rf-tickets-overview-card">
           <span className="rf-tickets-overview-icon total"><Ticket size={19} /></span>
           <div><small>Total requests</small><strong>{tickets.length}</strong></div>
@@ -284,7 +292,7 @@ const MyTickets = () => {
           <span className="rf-tickets-overview-icon resolved"><CheckCircle2 size={19} /></span>
           <div><small>Resolved</small><strong>{resolvedTickets}</strong></div>
         </div>
-      </div>
+      </div>}
 
       {showCreateForm && (
         <section className="rf-customer-panel rf-ticket-create-panel">
@@ -414,13 +422,34 @@ const MyTickets = () => {
       <section className="rf-customer-panel rf-ticket-list-panel">
         <div className="rf-ticket-list-heading">
           <div>
-            <h2>Your support requests</h2>
-            <p>Search and filter your tickets to find the request you need.</p>
+            <h2>{embedded && !showAll ? "Recent support requests" : "Your support requests"}</h2>
+            {(!embedded || showAll) && <p>Search and filter your tickets to find the request you need.</p>}
           </div>
-          <span className="rf-ticket-result-count">{filteredTickets.length} found</span>
+          <div className="rf-ticket-result-actions">
+            {embedded && (
+              <button
+                type="button"
+                className="rf-tickets-create-button"
+                onClick={() => {
+                  setShowCreateForm(true);
+                  setSearchParams({ create: "1" });
+                }}
+              >
+                <Plus size={17} />
+                Create Ticket
+              </button>
+            )}
+            <span className="rf-ticket-result-count">{filteredTickets.length} found</span>
+            {embedded && !showAll && (
+              <button type="button" className="rf-customer-dashboard-link" onClick={onViewAll}>View all</button>
+            )}
+            {embedded && showAll && (
+              <button type="button" className="rf-customer-dashboard-link" onClick={onViewAll}>Back to recent</button>
+            )}
+          </div>
         </div>
 
-        <div className="rf-ticket-toolbar">
+        {(!embedded || showAll) && <div className="rf-ticket-toolbar">
           <label className="rf-ticket-search">
             <Search size={18} />
             <input
@@ -470,9 +499,9 @@ const MyTickets = () => {
               </select>
             </label>
           </div>
-        </div>
+        </div>}
 
-        {(search || statusFilter !== "all" || priorityFilter !== "all" || dateFilter !== "all") && (
+        {(!embedded || showAll) && (search || statusFilter !== "all" || priorityFilter !== "all" || dateFilter !== "all") && (
           <div className="rf-ticket-filter-summary">
             <span>Filters applied</span>
             <button type="button" onClick={clearFilters}>Clear all <X size={14} /></button>
@@ -543,7 +572,7 @@ const MyTickets = () => {
               </table>
             </div>
 
-            <div className="rf-ticket-pagination">
+            {(!embedded || showAll) && <div className="rf-ticket-pagination">
               <span>
                 Showing <strong>{startIndex + 1}–{Math.min(startIndex + pageSize, filteredTickets.length)}</strong> of <strong>{filteredTickets.length}</strong>
               </span>
@@ -567,7 +596,7 @@ const MyTickets = () => {
                   Next <ChevronRight size={17} />
                 </button>
               </div>
-            </div>
+            </div>}
           </>
         )}
       </section>

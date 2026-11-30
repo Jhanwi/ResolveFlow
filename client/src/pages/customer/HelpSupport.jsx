@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Mail, Ticket, ClipboardList, ChevronDown,
-  CircleHelp, MessageCircle, BookOpen, ArrowUpRight
+  MessageCircle, BookOpen, ArrowUpRight
 } from "lucide-react";
 import "./CustomerPages.css";
 
@@ -34,15 +34,6 @@ export default function CustomerHelpSupport() {
 
   return (
     <div className="rf-customer-help">
-      <section className="rf-customer-help-hero">
-        <div>
-          <span className="rf-customer-dashboard-kicker">CUSTOMER CARE</span>
-          <h1>Help &amp; Support</h1>
-          <p>Find answers, manage your requests or get in touch with our support team.</p>
-        </div>
-        <div className="rf-customer-help-hero-icon"><CircleHelp size={34} /></div>
-      </section>
-
       <section className="rf-customer-help-contact">
         <div className="rf-customer-help-contact-icon"><Mail size={22} /></div>
         <div className="rf-customer-help-contact-copy">

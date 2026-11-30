@@ -126,21 +126,7 @@ const Ratings = () => {
 
   return (
     <div className="rf-customer-page rf-customer-ratings">
-      <header className="rf-customer-page-header">
-        <div>
-          <span className="rf-customer-eyebrow">SERVICE QUALITY</span>
-          <h1>Support ratings</h1>
-          <p>Understand how customers rate support across your organization.</p>
-        </div>
-        <button
-          className="rf-customer-icon-button"
-          onClick={loadRatings}
-          title="Refresh ratings"
-          aria-label="Refresh ratings"
-        >
-          <RefreshCw size={17} />
-        </button>
-      </header>
+
 
       {error && <div className="rf-customer-error">{error}</div>}
 
@@ -183,6 +169,14 @@ const Ratings = () => {
               <h2>Rating distribution</h2>
               <p>Breakdown of submitted customer ratings</p>
             </div>
+            <button
+              className="rf-customer-icon-button"
+              onClick={loadRatings}
+              title="Refresh ratings"
+              aria-label="Refresh ratings"
+            >
+              <RefreshCw size={17} />
+            </button>
           </div>
 
           {total === 0 ? (

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import {
   Ticket, Clock3, CheckCircle2, RefreshCw, ArrowUpRight,
@@ -9,6 +9,7 @@ import {
 import { getMyTickets } from "../../services/ticketService";
 import StatusBadge from "../../components/StatusBadge";
 import PriorityBadge from "../../components/PriorityBadge";
+import MyTickets from "./MyTickets";
 import "./CustomerPages.css";
 
 const isDone = ticket =>
@@ -21,11 +22,13 @@ const labelize = value =>
 
 export default function Dashboard() {
   const { user } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [tickets, setTickets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
+  const [showAllTickets, setShowAllTickets] = useState(searchParams.get("view") === "all");
 
   const loadTickets = async (refresh = false) => {
     try {
@@ -62,7 +65,7 @@ export default function Dashboard() {
 
   const recentTickets = [...tickets]
     .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
-    .slice(0, 5);
+    .slice(0, 7);
 
   const areaSummary = useMemo(() => {
     const areas = {};
@@ -82,7 +85,16 @@ export default function Dashboard() {
     value: tickets.filter(ticket => ticket.priority?.toLowerCase() === priority).length
   }));
 
-  const maxPriorityCount = Math.max(1, ...prioritySummary.map(item => item.value));
+  const priorityColors = ["#dc6464", "#e99a52", "#e6c45c", "#55a99a"];
+  const priorityTotal = prioritySummary.reduce((sum, item) => sum + item.value, 0);
+  let priorityOffset = 0;
+  const priorityGradient = priorityTotal
+    ? prioritySummary.map((item, index) => {
+        const start = priorityOffset;
+        priorityOffset += (item.value / priorityTotal) * 100;
+        return `${priorityColors[index]} ${start}% ${priorityOffset}%`;
+      }).join(", ")
+    : "#e8edf1 0% 100%";
   const maxAreaCount = Math.max(1, ...areaSummary.map(([, count]) => count));
 
   if (loading) {
@@ -201,78 +213,59 @@ export default function Dashboard() {
         </article>
       </section>
 
-      <section className="rf-customer-dashboard-main">
-        <div className="rf-customer-panel rf-customer-recent-panel">
-          <div className="rf-customer-panel-heading">
-            <div>
-              <span className="rf-customer-dashboard-kicker">YOUR ACTIVITY</span>
-              <h2>Recent support requests</h2>
-              <p>Follow the latest updates on your tickets.</p>
+      <section className="rf-customer-status-overview">
+        {[
+          {
+            label: "Open",
+            count: tickets.filter(ticket => ticket.status?.toLowerCase() === "open").length,
+            color: "#4b91c5"
+          },
+          {
+            label: "In Progress",
+            count: tickets.filter(ticket =>
+              ["in_progress", "waiting_for_customer"].includes(ticket.status?.toLowerCase())
+            ).length,
+            color: "#d9a34d"
+          },
+          {
+            label: "Resolved",
+            count: tickets.filter(ticket =>
+              ["resolved", "closed"].includes(ticket.status?.toLowerCase())
+            ).length,
+            color: "#45a580"
+          }
+        ].map(item => (
+          <div className="rf-customer-status-overview-row" key={item.label}>
+            <div className="rf-customer-status-overview-label">
+              <span>{item.label}</span>
+              <strong>{item.count}</strong>
             </div>
-
-            <Link to="/tickets" className="rf-customer-dashboard-link">
-              View all <ArrowUpRight size={15} />
-            </Link>
+            <div className="rf-customer-status-overview-track">
+              <span
+                style={{
+                  width: `${tickets.length ? (item.count / tickets.length) * 100 : 0}%`,
+                  background: item.color
+                }}
+              />
+            </div>
           </div>
+        ))}
+      </section>
 
-          {recentTickets.length ? (
-            <div className="rf-customer-ticket-list">
-              {recentTickets.map(ticket => (
-                <Link
-                  to={`/tickets/${ticket.id}`}
-                  className="rf-customer-ticket-item"
-                  key={ticket.id}
-                >
-                  <span className="rf-customer-ticket-icon">
-                    <Ticket size={17} />
-                  </span>
-
-                  <span className="rf-customer-ticket-info">
-                    <strong>
-                      #{ticket.id} · {ticket.subject || "Untitled request"}
-                    </strong>
-                    <small>
-                      {labelize(ticket.functional_area || ticket.category)}
-                      <span>·</span>
-                      {ticket.created_at
-                        ? new Date(ticket.created_at).toLocaleDateString("en-IN", {
-                            day: "numeric",
-                            month: "short"
-                          })
-                        : "Date unavailable"}
-                    </small>
-                  </span>
-
-                  <span className="rf-customer-ticket-badges">
-                    <PriorityBadge priority={ticket.priority} />
-                    <StatusBadge status={ticket.status} />
-                  </span>
-
-                  <ArrowUpRight
-                    size={16}
-                    className="rf-customer-ticket-arrow"
-                  />
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <div className="rf-customer-dashboard-empty">
-              <span><Ticket size={25} /></span>
-              <h3>No support requests yet</h3>
-              <p>When you submit a ticket, its progress will appear here.</p>
-              <Link to="/tickets/create" className="rf-customer-dashboard-link">
-                Create your first ticket <ArrowUpRight size={15} />
-              </Link>
-            </div>
-          )}
-
-          {tickets.length > 5 && (
-            <div className="rf-customer-ticket-list-footer">
-              Showing 5 of {tickets.length} requests
-              <Link to="/tickets">Open all tickets</Link>
-            </div>
-          )}
-        </div>
+      <section className="rf-customer-dashboard-main">
+        <MyTickets
+          embedded
+          showAll={showAllTickets}
+          onViewAll={() => {
+            setShowAllTickets(value => {
+              const next = !value;
+              setSearchParams(next ? { view: "all" } : {});
+              return next;
+            });
+          }}
+          tickets={tickets}
+          onTicketsChanged={() => loadTickets(true)}
+        />
 
         <aside className="rf-customer-dashboard-side">
           <div className="rf-customer-panel rf-customer-status-panel">
@@ -284,18 +277,36 @@ export default function Dashboard() {
               </div>
             </div>
 
-            <div className="rf-customer-area-list">
-              {prioritySummary.map(item => (
-                <div className="rf-customer-area-row" key={item.label}>
-                  <div>
-                    <span>{item.label}</span>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "28px", flexWrap: "wrap", padding: "12px 0" }}>
+              <div
+                role="img"
+                aria-label={`Priority breakdown: ${prioritySummary.map(item => `${item.label}: ${item.value}`).join(", ")}`}
+                style={{
+                  width: "156px",
+                  height: "156px",
+                  borderRadius: "50%",
+                  background: `conic-gradient(${priorityGradient})`,
+                  display: "grid",
+                  placeItems: "center",
+                  flexShrink: 0
+                }}
+              >
+                <div style={{ width: "104px", height: "104px", borderRadius: "50%", background: "var(--rf-customer-panel-bg, #fff)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+                  <strong style={{ fontSize: "27px", lineHeight: 1.2 }}>{priorityTotal}</strong>
+                  <span style={{ fontSize: "11px", color: "var(--rf-text-muted, #78838d)" }}>Total requests</span>
+                </div>
+              </div>
+              <div style={{ display: "grid", gap: "13px", minWidth: "120px" }}>
+                {prioritySummary.map((item, index) => (
+                  <div key={item.label} style={{ display: "flex", alignItems: "center", gap: "9px", justifyContent: "space-between" }}>
+                    <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                      <span style={{ width: "10px", height: "10px", borderRadius: "3px", background: priorityColors[index], flexShrink: 0 }} />
+                      <span>{item.label}</span>
+                    </span>
                     <strong>{item.value}</strong>
                   </div>
-                  <div className="rf-customer-area-track">
-                    <span style={{ width: `${(item.value / maxPriorityCount) * 100}%` }} />
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
 
