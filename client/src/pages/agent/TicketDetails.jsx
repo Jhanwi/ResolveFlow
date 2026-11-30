@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../services/api";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -559,7 +560,7 @@ const TicketDetails = () => {
 
                   {item.attachment_url && (
                     <a
-                      href={`http://localhost:5000${item.attachment_url}`}
+                      href={`${API_BASE_URL}${item.attachment_url}`}
                       target="_blank"
                       rel="noreferrer"
                       className="attachment-link"

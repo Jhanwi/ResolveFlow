@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../services/api";
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
@@ -83,7 +84,7 @@ const CustomerLayout = ({ children }) => {
         <div className="rf-admin-profile">
           <div className="rf-admin-avatar">
             {user?.avatar_url ? (
-              <img src={`http://localhost:5000${user.avatar_url}`} alt="Profile" />
+              <img src={`${API_BASE_URL}${user.avatar_url}`} alt="Profile" />
             ) : (
               (user?.name || "C").charAt(0).toUpperCase()
             )}
@@ -129,7 +130,7 @@ const CustomerLayout = ({ children }) => {
             >
               <span className="rf-admin-avatar small">
                 {user?.avatar_url ? (
-                  <img src={`http://localhost:5000${user.avatar_url}`} alt="Profile" />
+                  <img src={`${API_BASE_URL}${user.avatar_url}`} alt="Profile" />
                 ) : (
                   (user?.name || "C").charAt(0).toUpperCase()
                 )}

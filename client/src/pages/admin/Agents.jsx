@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../services/api";
 import {
   ResponsiveContainer,
   Tooltip,
@@ -707,7 +708,7 @@ const Agents = () => {
                               <span className="agent-avatar" aria-hidden="true">
                                 {agent.avatar_url ? (
                                   <img
-                                    src={`http://localhost:5000${agent.avatar_url}`}
+                                    src={`${API_BASE_URL}${agent.avatar_url}`}
                                     alt=""
                                   />
                                 ) : (

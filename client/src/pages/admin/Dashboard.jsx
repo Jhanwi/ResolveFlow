@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../services/api";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -268,7 +269,7 @@ const Dashboard = () => {
                   </span>
                   <span className="rf-solver-avatar">
                     {solver.avatar_url ? (
-                      <img src={`http://localhost:5000${solver.avatar_url}`} alt={solver.name} />
+                      <img src={`${API_BASE_URL}${solver.avatar_url}`} alt={solver.name} />
                     ) : (
                       (solver.name || "A").charAt(0).toUpperCase()
                     )}

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../services/api";
 import { useEffect, useMemo, useState } from "react";
 import {
   Users,
@@ -431,7 +432,7 @@ const Customers = () => {
                             <div className="customer-avatar">
                               {customer.avatar_url ? (
                                 <img
-                                  src={`http://localhost:5000${customer.avatar_url}`}
+                                  src={`${API_BASE_URL}${customer.avatar_url}`}
                                   alt={customer.name}
                                 />
                               ) : (
@@ -476,7 +477,7 @@ const Customers = () => {
                                   <span className="agent-avatar-small">
                                     {agent.avatar_url ? (
                                       <img
-                                        src={`http://localhost:5000${agent.avatar_url}`}
+                                        src={`${API_BASE_URL}${agent.avatar_url}`}
                                         alt={agent.name}
                                       />
                                     ) : (

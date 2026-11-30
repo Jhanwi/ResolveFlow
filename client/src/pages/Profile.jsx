@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../services/api";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -337,7 +338,7 @@ const Profile = () => {
         <div className="rf-profile-avatar">
           {profile.avatar_url || user?.avatar_url ? (
             <img
-              src={`http://localhost:5000${profile.avatar_url || user.avatar_url}`}
+              src={`${API_BASE_URL}${profile.avatar_url || user.avatar_url}`}
               alt="Profile"
             />
           ) : (

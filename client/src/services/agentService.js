@@ -1,7 +1,8 @@
+import { API_BASE_URL } from "./api";
 import axios from "axios";
 import { getToken } from "./authService";
 
-const API_URL = "http://localhost:5000/api/agent";
+const API_URL = `${API_BASE_URL}/api/agent`;
 
 const getHeaders = () => {
   return {
