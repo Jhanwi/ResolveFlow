@@ -121,9 +121,24 @@ export default function Dashboard() {
       </section>
 
       <section className="rf-agent-work-area">
+        <aside className="rf-agent-side-column">
+          <div className="rf-agent-sla-card">
+            <div className="rf-agent-sla-card-icon"><Clock3 size={19} /></div>
+            <div className="rf-agent-sla-numbers">
+              <div><strong>{overdue.length}</strong><span>Overdue</span></div>
+              <div><strong>{dueSoon.length}</strong><span>Due soon</span></div>
+            </div>
+            <Link to="/agent/tickets" className="rf-agent-sla-link">Review deadlines <ArrowUpRight size={14} /></Link>
+          </div>
+
+          <div className="rf-agent-shortcuts">
+            <Link to="/agent/tickets"><span className="shortcut-icon"><Ticket size={17} /></span><span><strong>My tickets</strong><small>Search and manage assignments</small></span><ArrowUpRight size={15} /></Link>
+            <Link to="/agent/customers"><span className="shortcut-icon"><Users size={17} /></span><span><strong>Customer feedback</strong><small>Review customer experiences</small></span><ArrowUpRight size={15} /></Link>
+          </div>
+        </aside>
+
         <div className="rf-agent-queue-panel">
-          <div className="rf-agent-section-heading">
-            <div><span className="rf-agent-kicker">NEXT UP</span><h2>Your action queue</h2><p>Prioritized by urgency and SLA deadline</p></div>
+          <div className="rf-agent-queue-actions">
             <Link to="/agent/tickets" className="rf-agent-text-link">All tickets <ArrowUpRight size={15} /></Link>
           </div>
 
@@ -165,26 +180,6 @@ export default function Dashboard() {
           )}
           {active.length > 6 && <div className="rf-agent-queue-foot">Showing 6 of {active.length} active tickets <Link to="/agent/tickets">Open full queue <ArrowUpRight size={13} /></Link></div>}
         </div>
-
-        <aside className="rf-agent-side-column">
-          <div className="rf-agent-sla-card">
-            <div className="rf-agent-sla-card-icon"><Clock3 size={19} /></div>
-            <span className="rf-agent-kicker">DEADLINE CHECK</span>
-            <h3>Stay ahead of the clock.</h3>
-            <p>Keep an eye on tickets approaching their resolution deadline.</p>
-            <div className="rf-agent-sla-numbers">
-              <div><strong>{overdue.length}</strong><span>Overdue</span></div>
-              <div><strong>{dueSoon.length}</strong><span>Due soon</span></div>
-            </div>
-            <Link to="/agent/tickets" className="rf-agent-sla-link">Review deadlines <ArrowUpRight size={14} /></Link>
-          </div>
-
-          <div className="rf-agent-shortcuts">
-            <span className="rf-agent-kicker">WORKSPACE SHORTCUTS</span>
-            <Link to="/agent/tickets"><span className="shortcut-icon"><Ticket size={17} /></span><span><strong>My tickets</strong><small>Search and manage assignments</small></span><ArrowUpRight size={15} /></Link>
-            <Link to="/agent/customers"><span className="shortcut-icon"><Users size={17} /></span><span><strong>Customer feedback</strong><small>Review customer experiences</small></span><ArrowUpRight size={15} /></Link>
-          </div>
-        </aside>
       </section>
 
       <footer className="rf-agent-home-footer">

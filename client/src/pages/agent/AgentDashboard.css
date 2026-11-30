@@ -85,3 +85,119 @@
 @media(max-width:1050px) { .rf-agent-work-area { grid-template-columns:minmax(0,1fr); } .rf-agent-side-column { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:700px) { .rf-agent-welcome { padding:23px 18px; } .rf-agent-welcome h1 { font-size:23px; } .rf-agent-welcome-art { right:12px; opacity:.22; } .rf-agent-refresh { right:14px; top:13px; } .rf-agent-pulse-grid { grid-template-columns:1fr; gap:9px; } .rf-agent-pulse-card { padding:12px; } .rf-agent-side-column { grid-template-columns:1fr; } .rf-agent-queue-panel { padding:14px; } .rf-agent-queue-deadline { display:none; } .rf-agent-home-footer { flex-direction:column; } }
 @media(max-width:420px) { .rf-agent-section-heading { align-items:flex-start; flex-direction:column; } .rf-agent-queue-foot { flex-direction:column; } .rf-agent-queue-tabs { gap:2px; } .rf-agent-queue-tabs button { padding:7px; } }
+
+/* Dashboard workspace layout */
+.rf-agent-work-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.rf-agent-side-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+}
+
+.rf-agent-sla-card,
+.rf-agent-shortcuts {
+  min-width: 0;
+  min-height: 150px;
+  padding: 18px;
+  border: 1px solid #e5e8ef;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(31, 41, 55, .035);
+}
+
+.rf-agent-sla-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #344054;
+  background: #fff;
+  border-color: #e5e8ef;
+}
+
+.rf-agent-sla-card-icon {
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  color: #526581;
+  background: #f0f3f8;
+  border: 0;
+  border-radius: 9px;
+}
+
+.rf-agent-sla-numbers {
+  margin: 12px 0;
+  padding: 10px 0;
+  border-color: #edf0f4;
+}
+
+.rf-agent-sla-numbers strong {
+  color: #263449;
+  font-size: 23px;
+}
+
+.rf-agent-sla-numbers span {
+  color: #788397;
+}
+
+.rf-agent-sla-link {
+  color: #526b91;
+}
+
+.rf-agent-shortcuts {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.rf-agent-shortcuts a {
+  padding: 13px 0;
+  border-color: #edf0f4;
+}
+
+.rf-agent-shortcuts a:first-child {
+  border-top: 0;
+}
+
+.rf-agent-shortcuts a strong {
+  color: #344054;
+}
+
+.rf-agent-shortcuts .shortcut-icon {
+  color: #526b91;
+  background: #f0f3f8;
+}
+
+.rf-agent-queue-panel {
+  width: 100%;
+  padding: 17px 19px;
+  border-color: #e5e8ef;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(31, 41, 55, .035);
+}
+
+.rf-agent-queue-actions {
+  display: flex;
+  justify-content: flex-end;
+  min-height: 18px;
+}
+
+.rf-agent-queue-tabs {
+  margin-top: 10px;
+}
+
+@media (max-width: 700px) {
+  .rf-agent-side-column {
+    grid-template-columns: 1fr;
+  }
+
+  .rf-agent-sla-card,
+  .rf-agent-shortcuts {
+    min-height: 130px;
+  }
+}

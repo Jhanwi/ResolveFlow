@@ -489,3 +489,161 @@
     flex-direction: column;
   }
 }
+
+/* Neutral enterprise styling */
+.rf-agent-customers {
+  color: #344054;
+}
+
+.rf-ac-heading {
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.rf-ac-refresh {
+  color: #315b91;
+  border-color: #dce4ee;
+  border-radius: 8px;
+}
+
+.rf-ac-refresh:hover {
+  background: #f2f6fb;
+}
+
+.rf-ac-stats {
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.rf-ac-stat {
+  border-color: #e5e8ef;
+  border-radius: 11px;
+  box-shadow: 0 2px 8px rgba(31, 41, 55, .035);
+}
+
+.rf-ac-stat strong {
+  color: #263449;
+}
+
+.rf-ac-stat span {
+  color: #788397;
+}
+
+.rf-ac-stat-icon.customers,
+.rf-ac-stat-icon.reviews,
+.rf-ac-stat-icon.rating,
+.rf-ac-stat-icon.positive,
+.rf-ac-stat-icon.attention {
+  color: #526b91;
+  background: #f0f3f8;
+}
+
+.rf-ac-section {
+  margin-bottom: 14px;
+  padding: 17px;
+  border-color: #e5e8ef;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(31, 41, 55, .035);
+}
+
+.rf-ac-section-heading {
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.rf-ac-count {
+  color: #526b91;
+  background: #edf3fa;
+  border-radius: 7px;
+}
+
+.rf-ac-toolbar {
+  border-color: #e0e5ed;
+  border-radius: 8px;
+}
+
+.rf-ac-toolbar:focus-within {
+  border-color: #9aafca;
+  box-shadow: 0 0 0 3px rgba(75, 107, 148, .08);
+}
+
+.rf-ac-toolbar input {
+  color: #344054;
+}
+
+.rf-ac-customer-grid {
+  gap: 11px;
+}
+
+.rf-ac-customer-card {
+  border-color: #e5e8ef;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.rf-ac-avatar {
+  color: #45658f;
+  background: #edf2f8;
+}
+
+.rf-ac-customer-identity strong,
+.rf-ac-feedback-customer strong {
+  color: #344054;
+}
+
+.rf-ac-customer-metrics {
+  border-color: #edf0f4;
+}
+
+.rf-ac-customer-metrics strong {
+  color: #344054;
+}
+
+.rf-ac-feedback-toolbar select {
+  border-color: #e0e5ed;
+  border-radius: 8px;
+  color: #46566d;
+}
+
+.rf-ac-feedback-card {
+  border-color: #e5e8ef;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.rf-ac-review-comment {
+  border-left-color: #9aafca;
+  background: #f5f7fa;
+  color: #526176;
+}
+
+.rf-ac-review-details {
+  border-color: #edf0f4;
+}
+
+.rf-ac-review-details svg {
+  color: #7185a1;
+}
+
+.rf-ac-empty {
+  border-color: #e0e5ed;
+}
+
+.rf-ac-empty strong {
+  color: #46566d;
+}
+
+.rf-ac-empty svg {
+  color: #7185a1;
+}
+
+@media (max-width: 700px) {
+  .rf-ac-heading {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .rf-ac-section {
+    padding: 13px;
+  }
+}

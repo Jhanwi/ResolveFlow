@@ -77,15 +77,6 @@ const AgentLayout = ({ children }) => {
           ))}
         </nav>
 
-        {!collapsed && (
-          <div className="rf-admin-sidebar-help">
-            <div className="rf-admin-help-icon"><Headset size={19} /></div>
-            <strong>Need a hand?</strong>
-            <p>Stay on top of your tickets and help customers.</p>
-            <span>Agent workspace</span>
-          </div>
-        )}
-
         <div className="rf-admin-profile">
           <div className="rf-admin-avatar">
             {(user?.name || "A").charAt(0).toUpperCase()}

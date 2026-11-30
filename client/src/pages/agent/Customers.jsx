@@ -159,14 +159,6 @@ const Customers = () => {
   return (
     <div className="rf-agent-customers">
       <div className="rf-ac-heading">
-        <div>
-          <h1>Customers & Feedback</h1>
-          <p>
-            View customers from your assigned tickets and feedback
-            across your organization.
-          </p>
-        </div>
-
         <button
           type="button"
           className="rf-ac-refresh"
@@ -234,10 +226,6 @@ const Customers = () => {
 
       <section className="rf-ac-section">
         <div className="rf-ac-section-heading">
-          <div>
-            <h2><Users size={19} /> My Customers</h2>
-            <p>Customers connected to tickets assigned to you</p>
-          </div>
           <span className="rf-ac-count">{filteredCustomers.length} customers</span>
         </div>
 
@@ -297,13 +285,6 @@ const Customers = () => {
 
       <section className="rf-ac-section rf-ac-feedback-section">
         <div className="rf-ac-section-heading">
-          <div>
-            <h2><MessageSquare size={19} /> Organization Feedback</h2>
-            <p>
-              Reviews submitted by customers for tickets handled by all
-              agents in your organization
-            </p>
-          </div>
           <span className="rf-ac-count">{filteredFeedback.length} reviews</span>
         </div>
 

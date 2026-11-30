@@ -146,3 +146,89 @@
     flex-wrap: wrap;
   }
 }
+
+/* Agent ticket quick views */
+.rf-agent-ticket-quick-views {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+}
+
+.rf-agent-ticket-quick-views button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 37px;
+  padding: 0 12px;
+  color: #526176;
+  background: #fff;
+  border: 1px solid #e3e8ef;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.rf-agent-ticket-quick-views button:hover {
+  color: #315b91;
+  border-color: #b9c9df;
+  background: #f7f9fc;
+}
+
+.rf-agent-ticket-quick-views button.active {
+  color: #315b91;
+  background: #edf3fa;
+  border-color: #b8cbe2;
+}
+
+.rf-agent-ticket-quick-views button strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  color: #63738a;
+  background: #f0f2f5;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rf-agent-ticket-quick-views button.active strong {
+  color: #315b91;
+  background: #dce8f5;
+}
+
+.rf-agent-ticket-page .rf-agent-ticket-overview {
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.rf-agent-ticket-page .rf-ticket-list-heading {
+  align-items: center;
+  margin: 14px 0 10px;
+}
+
+.rf-agent-ticket-page .rf-ticket-list-heading h2 {
+  display: none;
+}
+
+.rf-agent-ticket-page .rf-ticket-filters {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+  .rf-agent-ticket-quick-views {
+    gap: 6px;
+  }
+
+  .rf-agent-ticket-quick-views button {
+    min-height: 35px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+}

@@ -63,6 +63,7 @@ const AssignedTickets = () => {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
   const [priority, setPriority] = useState("");
+  const [quickView, setQuickView] = useState("all");
 
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -110,9 +111,29 @@ const AssignedTickets = () => {
       const matchesStatus = !status || ticket.status === status;
       const matchesPriority = !priority || ticket.priority === priority;
 
-      return matchesSearch && matchesStatus && matchesPriority;
+      const isResolved = ["resolved", "closed"].includes(
+        String(ticket.status || "").toLowerCase()
+      );
+      const deadline = ticket.resolution_due_at
+        ? new Date(ticket.resolution_due_at).getTime()
+        : null;
+      const now = Date.now();
+      const matchesQuickView = {
+        all: true,
+        active: !isResolved,
+        overdue: !isResolved && deadline !== null && !Number.isNaN(deadline) && deadline < now,
+        due_soon: !isResolved && deadline !== null && !Number.isNaN(deadline) &&
+          deadline >= now && deadline <= now + 24 * 60 * 60 * 1000,
+        high_priority: !isResolved && ["high", "critical"].includes(
+          String(ticket.priority || "").toLowerCase()
+        ),
+        waiting: String(ticket.status || "").toLowerCase() === "waiting_for_customer",
+        resolved: isResolved
+      }[quickView];
+
+      return matchesSearch && matchesStatus && matchesPriority && matchesQuickView;
     });
-  }, [tickets, search, status, priority]);
+  }, [tickets, search, status, priority, quickView]);
 
   const totalPages = Math.max(1, Math.ceil(filteredTickets.length / pageSize));
 
@@ -142,6 +163,42 @@ const AssignedTickets = () => {
     if (ticket.status === "resolved" || !ticket.resolution_due_at) return false;
     return new Date(ticket.resolution_due_at).getTime() < Date.now();
   }).length;
+
+  const quickViewCounts = useMemo(() => {
+    const now = Date.now();
+    const unresolved = tickets.filter(
+      (ticket) => !["resolved", "closed"].includes(
+        String(ticket.status || "").toLowerCase()
+      )
+    );
+
+    return {
+      all: tickets.length,
+      active: unresolved.length,
+      overdue: unresolved.filter((ticket) => {
+        const deadline = new Date(ticket.resolution_due_at).getTime();
+        return ticket.resolution_due_at && !Number.isNaN(deadline) && deadline < now;
+      }).length,
+      due_soon: unresolved.filter((ticket) => {
+        const deadline = new Date(ticket.resolution_due_at).getTime();
+        return ticket.resolution_due_at && !Number.isNaN(deadline) &&
+          deadline >= now && deadline <= now + 24 * 60 * 60 * 1000;
+      }).length,
+      high_priority: unresolved.filter(
+        (ticket) => ["high", "critical"].includes(
+          String(ticket.priority || "").toLowerCase()
+        )
+      ).length,
+      waiting: tickets.filter(
+        (ticket) => ticket.status === "waiting_for_customer"
+      ).length,
+      resolved: tickets.filter(
+        (ticket) => ["resolved", "closed"].includes(
+          String(ticket.status || "").toLowerCase()
+        )
+      ).length
+    };
+  }, [tickets]);
 
   const handleResolve = async (ticket) => {
     const confirmed = window.confirm(
@@ -180,6 +237,7 @@ const AssignedTickets = () => {
     setSearch("");
     setStatus("");
     setPriority("");
+    setQuickView("all");
     setCurrentPage(1);
   };
 
@@ -240,15 +298,36 @@ const AssignedTickets = () => {
 
       <section className="rf-ticket-workspace">
         <div className="rf-agent-ticket-overview">
-          <div>
-            <h2>My assigned tickets</h2>
-            <p>Manage your workload, monitor SLA deadlines and resolve tickets.</p>
-          </div>
-
           <div className="rf-agent-overdue-indicator">
             <AlertTriangle size={16} />
             <span>{overdueCount} overdue</span>
           </div>
+        </div>
+
+        <div className="rf-agent-ticket-quick-views" role="group" aria-label="Ticket quick views">
+          {[
+            ["all", "All tickets"],
+            ["active", "Active"],
+            ["overdue", "Overdue"],
+            ["due_soon", "Due soon"],
+            ["high_priority", "High / critical"],
+            ["waiting", "Waiting"],
+            ["resolved", "Resolved"]
+          ].map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              className={quickView === key ? "active" : ""}
+              onClick={() => {
+                setQuickView(key);
+                setCurrentPage(1);
+              }}
+              aria-pressed={quickView === key}
+            >
+              <span>{label}</span>
+              <strong>{quickViewCounts[key]}</strong>
+            </button>
+          ))}
         </div>
 
         <form
@@ -322,7 +401,6 @@ const AssignedTickets = () => {
 
         <div className="rf-ticket-list-heading">
           <div>
-            <h2>Ticket workspace</h2>
             <span>
               {loading
                 ? "Updating ticket list..."
