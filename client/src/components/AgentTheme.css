@@ -48,3 +48,348 @@
 [data-theme="dark"] .rf-agent-shell .rf-ac-heading h1,[data-theme="dark"] .rf-agent-shell .rf-ac-section-heading h2,[data-theme="dark"] .rf-agent-shell .rf-ac-stat strong { color:#eeeaf5; }
 [data-theme="dark"] .rf-agent-shell .rf-ac-customer-card,[data-theme="dark"] .rf-agent-shell .rf-ac-feedback-card { background:#302a3c; border-color:#484057; }
 @media(max-width:900px) { .rf-agent-shell .rf-admin-mobile-overlay { background:rgba(25,19,36,.55); } }
+
+/* Agent dashboard - dark theme refinements */
+[data-theme="dark"] .rf-agent-shell .rf-agent-home,
+[data-theme="dark"] .rf-agent-shell .rf-agent-customers {
+  color: #eeeaf5;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-welcome {
+  border-color: #514662;
+  background: linear-gradient(112deg, #302a3d 0%, #352e46 62%, #403651 100%);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-welcome h1,
+[data-theme="dark"] .rf-agent-shell .rf-agent-pulse-card strong,
+[data-theme="dark"] .rf-agent-shell .rf-agent-section-heading h2,
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-info strong,
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-empty strong,
+[data-theme="dark"] .rf-agent-shell .rf-agent-shortcuts a strong {
+  color: #f0ebf8;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-welcome p,
+[data-theme="dark"] .rf-agent-shell .rf-agent-welcome-meta,
+[data-theme="dark"] .rf-agent-shell .rf-agent-pulse-card small,
+[data-theme="dark"] .rf-agent-shell .rf-agent-pulse-card > div span,
+[data-theme="dark"] .rf-agent-shell .rf-agent-section-heading p,
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-info small,
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-deadline,
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-empty span,
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-foot,
+[data-theme="dark"] .rf-agent-shell .rf-agent-shortcuts a small,
+[data-theme="dark"] .rf-agent-shell .rf-agent-home-footer {
+  color: #b7adca;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-kicker {
+  color: #c5b3f0;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-refresh {
+  border-color: #5a4e6d;
+  color: #e0d3fb;
+  background: #40364f;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-refresh:hover {
+  background: #514363;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-pulse-card,
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-panel,
+[data-theme="dark"] .rf-agent-shell .rf-agent-shortcuts {
+  border-color: #484057;
+  background: #2b2537;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-pulse-icon.purple,
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-priority {
+  color: #d2c2fa;
+  background: #44395a;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-pulse-icon.amber,
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-priority.priority-high {
+  color: #f0c77d;
+  background: #4a3b2c;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-pulse-icon.rose,
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-priority.priority-critical,
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-priority.priority-urgent {
+  color: #f0aab8;
+  background: #4a303d;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-tabs {
+  border-color: #484057;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-tabs button {
+  color: #b7adca;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-tabs button span {
+  color: #cfc4e2;
+  background: #40364f;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-tabs button.active {
+  color: #e1d5ff;
+  background: #44395a;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-tabs button.active span {
+  color: #211d2b;
+  background: #c5b3f0;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-item,
+[data-theme="dark"] .rf-agent-shell .rf-agent-shortcuts a {
+  border-color: #40364e;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-item:hover,
+[data-theme="dark"] .rf-agent-shell .rf-agent-shortcuts a:hover {
+  background: #352e46;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-arrow,
+[data-theme="dark"] .rf-agent-shell .rf-agent-shortcuts a > svg {
+  color: #b7a6d8;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-text-link,
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-foot a {
+  color: #c5b3f0;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-shortcuts .shortcut-icon {
+  color: #d2c2fa;
+  background: #44395a;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-home-error {
+  border-color: #704650;
+  color: #ffc1cb;
+  background: #402c38;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-home-loading {
+  color: #c5b3f0;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-home-footer svg {
+  color: #c5b3f0;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-refresh:focus-visible,
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-tabs button:focus-visible,
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-item:focus-visible,
+[data-theme="dark"] .rf-agent-shell .rf-agent-shortcuts a:focus-visible {
+  outline: 2px solid #c5b3f0;
+  outline-offset: 3px;
+}
+
+
+/* Agent customers and feedback - dark theme refinements */
+[data-theme="dark"] .rf-agent-shell .rf-ac-heading p,
+[data-theme="dark"] .rf-agent-shell .rf-ac-section-heading p,
+[data-theme="dark"] .rf-agent-shell .rf-ac-stat span,
+[data-theme="dark"] .rf-agent-shell .rf-ac-customer-identity span,
+[data-theme="dark"] .rf-agent-shell .rf-ac-feedback-customer span,
+[data-theme="dark"] .rf-agent-shell .rf-ac-customer-metrics span,
+[data-theme="dark"] .rf-agent-shell .rf-ac-review-details > div {
+  color: #b7adca;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-stat strong,
+[data-theme="dark"] .rf-agent-shell .rf-ac-customer-identity strong,
+[data-theme="dark"] .rf-agent-shell .rf-ac-feedback-customer strong,
+[data-theme="dark"] .rf-agent-shell .rf-ac-customer-metrics strong,
+[data-theme="dark"] .rf-agent-shell .rf-ac-empty strong,
+[data-theme="dark"] .rf-agent-shell .rf-ac-rating strong {
+  color: #eeeaf5;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-refresh {
+  color: #d6c7f5;
+  border-color: #514662;
+  background: #352e46;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-refresh:hover {
+  background: #44395a;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-error {
+  color: #ffc1cb;
+  border-color: #704650;
+  background: #402c38;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-stat-icon.rating {
+  color: #f0c77d;
+  background: #4a3b2c;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-stat-icon.positive {
+  color: #8cdbad;
+  background: #294638;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-stat-icon.attention {
+  color: #f0b18b;
+  background: #4a362e;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-toolbar {
+  color: #b7adca;
+  border-color: #514662;
+  background: #241f30;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-toolbar input {
+  color: #eeeaf5;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-toolbar input::placeholder {
+  color: #958aa8;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-toolbar:focus-within {
+  border-color: #b9a5ed;
+  box-shadow: 0 0 0 3px rgba(185, 165, 237, .15);
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-customer-card,
+[data-theme="dark"] .rf-agent-shell .rf-ac-feedback-card {
+  background: #302a3c;
+  border-color: #484057;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-customer-metrics {
+  border-color: #484057;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-feedback-toolbar select {
+  color: #eeeaf5;
+  border-color: #514662;
+  background: #241f30;
+  color-scheme: dark;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-feedback-toolbar select:focus-visible {
+  outline: 2px solid #b9a5ed;
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-review-comment {
+  color: #d5cbe5;
+  border-left-color: #a894d6;
+  background: #3a3149;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-review-details {
+  border-color: #484057;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-review-details svg,
+[data-theme="dark"] .rf-agent-shell .rf-ac-empty svg {
+  color: #b9a5ed;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-empty {
+  color: #b7adca;
+  border-color: #514662;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-empty strong {
+  color: #eeeaf5;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-ac-refresh:focus-visible,
+[data-theme="dark"] .rf-agent-shell .rf-ac-customer-card:focus-visible,
+[data-theme="dark"] .rf-agent-shell .rf-ac-feedback-card:focus-visible {
+  outline: 2px solid #b9a5ed;
+  outline-offset: 3px;
+}
+
+
+/* Agent dashboard - final contrast and interaction fixes */
+[data-theme="dark"] .rf-agent-shell .rf-agent-sla-card {
+  color: #eeeaf5;
+  border-color: #514662;
+  background: linear-gradient(145deg, #403653, #302842);
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-sla-card h3,
+[data-theme="dark"] .rf-agent-shell .rf-agent-sla-numbers strong {
+  color: #fff;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-sla-card p,
+[data-theme="dark"] .rf-agent-shell .rf-agent-sla-numbers span {
+  color: #d0c6df;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-sla-card-icon {
+  color: #e2d7fb;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.09);
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-sla-numbers {
+  border-color: rgba(255,255,255,.16);
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-sla-link {
+  color: #dfd2ff;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-deadline.overdue,
+[data-theme="dark"] .rf-agent-shell .rf-agent-pulse-card > i.needs-attention {
+  color: #ffabb8;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-info small b {
+  color: #796d8d;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-welcome-art > span {
+  color: #c5b3f0;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-orbit {
+  border-color: rgba(197,179,240,.25);
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-headset {
+  color: #fff;
+  background: linear-gradient(145deg, #a18bd4, #715bad);
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-tabs button:hover {
+  color: #eeeaf5;
+  background: #352e46;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-text-link:hover,
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-foot a:hover,
+[data-theme="dark"] .rf-agent-shell .rf-agent-sla-link:hover {
+  color: #fff;
+}
+
+[data-theme="dark"] .rf-agent-shell .rf-agent-refresh:focus-visible,
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-tabs button:focus-visible,
+[data-theme="dark"] .rf-agent-shell .rf-agent-text-link:focus-visible,
+[data-theme="dark"] .rf-agent-shell .rf-agent-queue-foot a:focus-visible,
+[data-theme="dark"] .rf-agent-shell .rf-agent-sla-link:focus-visible {
+  outline: 2px solid #c5b3f0;
+  outline-offset: 3px;
+}
+

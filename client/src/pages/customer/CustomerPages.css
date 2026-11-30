@@ -3645,3 +3645,220 @@
   border-radius: inherit;
   display: block;
 }
+
+/* Customer workspace - dark theme refinements */
+[data-theme="dark"] .rf-customer-dashboard,
+[data-theme="dark"] .rf-customer-page {
+  color: #e3edef;
+}
+
+[data-theme="dark"] .rf-customer-welcome-content > p,
+[data-theme="dark"] .rf-customer-welcome-date,
+[data-theme="dark"] .rf-customer-dashboard-stat small,
+[data-theme="dark"] .rf-customer-dashboard-stat > div > span,
+[data-theme="dark"] .rf-customer-ticket-info small,
+[data-theme="dark"] .rf-customer-ticket-arrow,
+[data-theme="dark"] .rf-customer-resolution-ring small,
+[data-theme="dark"] .rf-customer-resolution-caption span,
+[data-theme="dark"] .rf-customer-status-row > span,
+[data-theme="dark"] .rf-customer-area-row > div:first-child span,
+[data-theme="dark"] .rf-customer-area-empty,
+[data-theme="dark"] .rf-customer-dashboard-bottom p,
+[data-theme="dark"] .rf-customer-dashboard-footer,
+[data-theme="dark"] .rf-customer-page-header p,
+[data-theme="dark"] .rf-customer-panel-heading p,
+[data-theme="dark"] .rf-customer-review-person span,
+[data-theme="dark"] .rf-customer-review-footer,
+[data-theme="dark"] .rf-rating-identity small,
+[data-theme="dark"] .rf-rating-positive small {
+  color: #a9c0c6;
+}
+
+[data-theme="dark"] .rf-customer-dashboard-kicker,
+[data-theme="dark"] .rf-customer-dashboard-link,
+[data-theme="dark"] .rf-customer-ticket-list-footer a,
+[data-theme="dark"] .rf-customer-dashboard-bottom > a {
+  color: #69d1c5;
+}
+
+[data-theme="dark"] .rf-customer-create-button {
+  color: #102f38;
+  background: #69d1c5;
+}
+
+[data-theme="dark"] .rf-customer-create-button:hover {
+  background: #8be1d6;
+}
+
+[data-theme="dark"] .rf-customer-refresh:hover {
+  border-color: #69bcb8;
+  background: #315761;
+}
+
+[data-theme="dark"] .rf-customer-refresh:focus-visible,
+[data-theme="dark"] .rf-customer-create-button:focus-visible,
+[data-theme="dark"] .rf-customer-dashboard-link:focus-visible,
+[data-theme="dark"] .rf-customer-ticket-item:focus-visible {
+  outline: 2px solid #69d1c5;
+  outline-offset: 3px;
+}
+
+[data-theme="dark"] .rf-customer-stat-icon.teal,
+[data-theme="dark"] .rf-customer-stat-icon.blue,
+[data-theme="dark"] .rf-customer-stat-icon.green,
+[data-theme="dark"] .rf-customer-stat-icon.amber,
+[data-theme="dark"] .rf-customer-ticket-icon,
+[data-theme="dark"] .rf-customer-dashboard-empty > span,
+[data-theme="dark"] .rf-customer-bottom-icon {
+  color: #8bded5;
+  background: #294c55;
+}
+
+[data-theme="dark"] .rf-customer-welcome-icon {
+  border-color: #52777c;
+  color: #8be1d6;
+  background: rgba(35, 77, 84, .9);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .18);
+}
+
+[data-theme="dark"] .rf-customer-orbit {
+  border-color: rgba(119, 207, 199, .2);
+}
+
+[data-theme="dark"] .rf-customer-ticket-list-footer {
+  color: #a9c0c6;
+}
+
+[data-theme="dark"] .rf-customer-dashboard-bottom strong {
+  color: #e4f1f2;
+}
+
+[data-theme="dark"] .rf-customer-resolution-ring {
+  background: conic-gradient(#55c9bd var(--resolution), #35535c var(--resolution));
+}
+
+[data-theme="dark"] .rf-customer-resolution-ring strong {
+  color: #e4f1f2;
+}
+
+[data-theme="dark"] .rf-customer-status-row > span svg {
+  color: #69d1c5;
+}
+
+[data-theme="dark"] .rf-customer-area-track > span {
+  background: linear-gradient(90deg, #39aaa7, #83d7bd);
+}
+
+[data-theme="dark"] .rf-customer-dashboard-loading,
+[data-theme="dark"] .rf-customer-loading {
+  color: #83d7d0;
+}
+
+[data-theme="dark"] .rf-customer-error {
+  border-color: #754c49;
+  color: #ffc2b8;
+  background: #402c30;
+}
+
+[data-theme="dark"] .rf-customer-error button {
+  color: #ffc2b8;
+}
+
+[data-theme="dark"] .rf-customer-empty p,
+[data-theme="dark"] .rf-customer-feedback-note {
+  color: #a9c0c6;
+}
+
+[data-theme="dark"] .rf-customer-feedback-tabs button {
+  color: #b4c9ce;
+}
+
+[data-theme="dark"] .rf-customer-feedback-tabs button.active {
+  color: #80d9cf;
+}
+
+[data-theme="dark"] .rf-customer-icon-button {
+  color: #c3d9dc;
+  background: #254650;
+  border-color: #42616a;
+}
+
+[data-theme="dark"] .rf-customer-icon-button:hover {
+  background: #315761;
+}
+
+
+/* Help & Support - align with the active dark theme */
+[data-theme="dark"] .rf-customer-shell .rf-customer-help {
+  color: #e3edef;
+}
+
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-contact,
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-shortcut,
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-faq {
+  color: #e3edef;
+  border-color: #36545d;
+  background: #1b3039;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-contact-copy h2,
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-shortcut strong,
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-section-heading h2,
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-faq-item > button {
+  color: #e3edef;
+}
+
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-contact-copy > span,
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-contact-copy p,
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-section-heading p,
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-shortcut small,
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-faq-item > p {
+  color: #afc5cb;
+}
+
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-contact-copy a {
+  color: #75d4ca;
+}
+
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-email-button {
+  color: #102f38;
+  background: #75d4ca;
+}
+
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-email-button:hover {
+  background: #9ae5dc;
+}
+
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-contact-icon,
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-shortcut-icon,
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-faq-icon {
+  color: #8be1d6;
+  background: #294c55;
+}
+
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-shortcut > svg,
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-faq-item > button svg {
+  color: #9ebbc2;
+}
+
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-shortcut:hover {
+  border-color: #69cfc4;
+  background: #23414a;
+}
+
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-faq-item {
+  border-color: #36545d;
+}
+
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-faq-item > button:hover {
+  color: #8be1d6;
+}
+
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-faq-item > button:focus-visible,
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-shortcut:focus-visible,
+[data-theme="dark"] .rf-customer-shell .rf-customer-help-email-button:focus-visible {
+  outline: 2px solid #75d4ca;
+  outline-offset: 3px;
+}
+
