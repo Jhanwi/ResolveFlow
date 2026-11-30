@@ -49,7 +49,13 @@ const RatingRow = ({ item, type }) => {
     <article className="rf-rating-row">
       <div className="rf-rating-identity">
         <span className="rf-rating-avatar">
-          {type === "agent" ? <Users size={18} /> : <Layers3 size={18} />}
+          {type === "agent" && item.agent_avatar_url ? (
+            <img src={item.agent_avatar_url} alt={name} />
+          ) : type === "agent" ? (
+            <Users size={18} />
+          ) : (
+            <Layers3 size={18} />
+          )}
         </span>
         <div>
           <strong>{name}</strong>

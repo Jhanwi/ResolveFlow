@@ -1790,3 +1790,108 @@
 [data-theme="dark"] .rf-solver-info small:last-child {
   color: #9bc9a5;
 }
+
+/* Dashboard dark theme */
+[data-theme="dark"] .rf-analytics {
+  color: #e5ebe6;
+}
+
+[data-theme="dark"] .rf-analytics-loading,
+[data-theme="dark"] .rf-analytics-footer {
+  color: #aab9af;
+}
+
+[data-theme="dark"] .rf-analytics-loading svg,
+[data-theme="dark"] .rf-analytics-heading-icon {
+  background: #304137;
+  color: #b9d0bd;
+}
+
+[data-theme="dark"] .rf-analytics-error {
+  background: #422d29;
+  border-color: #70483d;
+  color: #f0b9a5;
+}
+
+[data-theme="dark"] .rf-analytics-metric.peach,
+[data-theme="dark"] .rf-analytics-metric.sage,
+[data-theme="dark"] .rf-analytics-metric.cream,
+[data-theme="dark"] .rf-analytics-metric.rose {
+  background: #293a32;
+  border-color: #43564a;
+}
+
+[data-theme="dark"] .rf-analytics-metric-top,
+[data-theme="dark"] .rf-analytics-metric > small {
+  color: #b2c0b6;
+}
+
+[data-theme="dark"] .rf-analytics-metric > strong {
+  color: #edf4ee;
+}
+
+[data-theme="dark"] .rf-analytics-metric-icon {
+  background: #354a3e;
+  color: #c1d8c5;
+}
+
+[data-theme="dark"] .rf-analytics-card,
+[data-theme="dark"] .rf-feedback-item {
+  background: #26352e;
+  border-color: #435148;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .rf-analytics-card-heading h2,
+[data-theme="dark"] .rf-agent-details > strong,
+[data-theme="dark"] .rf-rating-number strong,
+[data-theme="dark"] .rf-feedback-top > strong,
+[data-theme="dark"] .rf-solver-info strong {
+  color: #e5eee7;
+}
+
+[data-theme="dark"] .rf-analytics-card-heading p,
+[data-theme="dark"] .rf-status-legend-item label,
+[data-theme="dark"] .rf-agent-count small,
+[data-theme="dark"] .rf-rating-number > span,
+[data-theme="dark"] .rf-rating-summary small,
+[data-theme="dark"] .rf-feedback-top small,
+[data-theme="dark"] .rf-feedback-item p,
+[data-theme="dark"] .rf-solver-rank,
+[data-theme="dark"] .rf-solver-info small,
+[data-theme="dark"] .rf-solver-count small {
+  color: #aab9af;
+}
+
+[data-theme="dark"] .rf-agent-avatar,
+[data-theme="dark"] .rf-agent-row:nth-child(even) .rf-agent-avatar,
+[data-theme="dark"] .rf-solver-avatar {
+  background: #354a3e;
+  color: #c6dccb;
+}
+
+[data-theme="dark"] .rf-agent-progress {
+  background: #3b4b40;
+}
+
+[data-theme="dark"] .rf-agent-count strong,
+[data-theme="dark"] .rf-solver-count {
+  color: #c5ddca;
+}
+
+[data-theme="dark"] .rf-rating-summary {
+  background: #304137;
+}
+
+[data-theme="dark"] .rf-feedback-item {
+  border-color: #435148;
+}
+
+[data-theme="dark"] .rf-solver-row {
+  background: #293a32;
+  border-color: #43564a;
+}
+
+[data-theme="dark"] .rf-solver-info small:last-child {
+  color: #9bc9a5;
+}

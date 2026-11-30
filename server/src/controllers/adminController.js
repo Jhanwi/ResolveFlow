@@ -1,5 +1,6 @@
 const bcrypt = require("bcryptjs");
 const pool = require("../config/db");
+const { calculateSla } = require("../services/slaService");
 
 const {
   createNotification
@@ -83,13 +84,14 @@ const getDashboard = async (req, res) => {
           u.id,
           u.name,
           u.avatar_url,
+          COUNT(t.id) FILTER (
+            WHERE t.status = 'resolved'
+            AND t.resolved_at >= CURRENT_TIMESTAMP - INTERVAL '7 days'
+          )::INTEGER AS resolved_tickets,
           COUNT(t.id)::INTEGER AS assigned_tickets,
           COUNT(t.id) FILTER (
             WHERE t.status IN ('resolved', 'closed')
-          )::INTEGER AS resolved_tickets,
-          COUNT(t.id) FILTER (
-            WHERE t.status NOT IN ('resolved', 'closed')
-          )::INTEGER AS pending_tickets,
+          )::INTEGER AS total_resolved_tickets,
           CASE
             WHEN COUNT(t.id) = 0 THEN 0
             ELSE ROUND(
@@ -104,9 +106,13 @@ const getDashboard = async (req, res) => {
            ON t.assigned_agent_id = u.id
           AND t.organization_id = u.organization_id
          WHERE u.role = 'agent'
-         AND u.organization_id = $1
+           AND u.organization_id = $1
          GROUP BY u.id, u.name, u.avatar_url
-         ORDER BY resolved_tickets DESC, assigned_tickets DESC
+         HAVING COUNT(t.id) FILTER (
+           WHERE t.status = 'resolved'
+           AND t.resolved_at >= CURRENT_TIMESTAMP - INTERVAL '7 days'
+         ) > 0
+         ORDER BY resolved_tickets DESC, u.name ASC
          LIMIT 5`,
         [orgId]
       ),
@@ -115,16 +121,28 @@ const getDashboard = async (req, res) => {
         `SELECT
           u.id,
           u.name,
-          COUNT(t.id)::INTEGER AS resolved_tickets
+          u.avatar_url,
+          COUNT(t.id)::INTEGER AS resolved_tickets,
+          COALESCE((
+            SELECT ROUND(
+              COUNT(*) FILTER (
+                WHERE assigned.status IN ('resolved', 'closed')
+              ) * 100.0 / NULLIF(COUNT(*), 0),
+              1
+            )
+            FROM tickets assigned
+            WHERE assigned.assigned_agent_id = u.id
+              AND assigned.organization_id = u.organization_id
+          ), 0) AS resolution_rate
          FROM users u
          JOIN tickets t
            ON t.assigned_agent_id = u.id
           AND t.organization_id = u.organization_id
+          AND t.status = 'resolved'
+          AND t.resolved_at >= CURRENT_TIMESTAMP - INTERVAL '7 days'
          WHERE u.role = 'agent'
            AND u.organization_id = $1
-           AND t.status = 'resolved'
-           AND t.resolved_at >= CURRENT_TIMESTAMP - INTERVAL '7 days'
-         GROUP BY u.id, u.name
+         GROUP BY u.id, u.name, u.avatar_url
          ORDER BY resolved_tickets DESC, u.name ASC
          LIMIT 5`,
         [orgId]
@@ -495,6 +513,7 @@ const getCustomers = async (req, res) => {
         c.id,
         c.name,
         c.email,
+        c.avatar_url,
         c.created_at,
 
         ticket_stats.total_tickets,
@@ -541,6 +560,7 @@ const getCustomers = async (req, res) => {
            json_build_object(
              'id', agents.id,
              'name', agents.name,
+             'avatar_url', agents.avatar_url,
              'availability', agents.availability
            )
          ) AS assigned_agents
@@ -548,6 +568,7 @@ const getCustomers = async (req, res) => {
            SELECT DISTINCT
              a.id,
              a.name,
+             a.avatar_url,
              a.availability
            FROM tickets t
            JOIN users a ON a.id = t.assigned_agent_id
@@ -570,6 +591,7 @@ const getCustomers = async (req, res) => {
              'resolved_at', t.resolved_at,
              'agent_id', a.id,
              'agent_name', a.name,
+             'agent_avatar_url', a.avatar_url,
              'agent_availability', a.availability,
              'rating', r.rating,
              'review_comment', r.comment,
@@ -812,6 +834,210 @@ const getSlaBreaches = async (req, res) => {
     res.status(500).json({
       message: "Unable to fetch SLA breaches"
     });
+  }
+};
+
+const importSlaTickets = async (req, res) => {
+  const client = await pool.connect();
+
+  try {
+    const { csvText } = req.body;
+    const orgId = req.user.organization_id;
+
+    if (typeof csvText !== "string" || !csvText.trim()) {
+      return res.status(400).json({
+        message: "Please provide CSV content"
+      });
+    }
+
+    const parseCsv = (input) => {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let quoted = false;
+
+      for (let i = 0; i < input.length; i++) {
+        const char = input[i];
+
+        if (quoted) {
+          if (char === '"' && input[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else if (char === '"') {
+            quoted = false;
+          } else {
+            field += char;
+          }
+        } else if (char === '"') {
+          quoted = true;
+        } else if (char === ",") {
+          row.push(field);
+          field = "";
+        } else if (char === "\n") {
+          row.push(field.replace(/\r$/, ""));
+          if (row.some(value => value.trim() !== "")) rows.push(row);
+          row = [];
+          field = "";
+        } else {
+          field += char;
+        }
+      }
+
+      if (quoted) throw new Error("CSV contains an unclosed quoted field");
+
+      row.push(field.replace(/\r$/, ""));
+      if (row.some(value => value.trim() !== "")) rows.push(row);
+
+      return rows;
+    };
+
+    const rows = parseCsv(csvText.replace(/^\uFEFF/, ""));
+
+    if (rows.length < 2) {
+      return res.status(400).json({
+        message: "CSV must contain a header and at least one ticket row"
+      });
+    }
+
+    const headers = rows[0].map(value => value.trim().toLowerCase());
+    const requiredHeaders = [
+      "customer_email",
+      "subject",
+      "description",
+      "category",
+      "functional_area",
+      "priority"
+    ];
+
+    const missingHeaders = requiredHeaders.filter(
+      header => !headers.includes(header)
+    );
+
+    if (missingHeaders.length) {
+      return res.status(400).json({
+        message: `Missing CSV columns: ${missingHeaders.join(", ")}`
+      });
+    }
+
+    const index = Object.fromEntries(
+      requiredHeaders.map(header => [header, headers.indexOf(header)])
+    );
+
+    const allowedPriorities = ["low", "medium", "high", "critical"];
+    const errors = [];
+    let imported = 0;
+
+    await client.query("BEGIN");
+
+    for (let i = 1; i < rows.length; i++) {
+      const rowNumber = i + 1;
+      const values = row.map(value => value.trim());
+      const get = (key) => values[index[key]] || "";
+
+      const customerEmail = get("customer_email").toLowerCase();
+      const subject = get("subject");
+      const description = get("description");
+      const category = get("category");
+      const functionalArea = get("functional_area");
+      const priority = get("priority").toLowerCase();
+
+      if (!customerEmail || !subject || !description || !functionalArea) {
+        errors.push(`Row ${rowNumber}: Customer email, subject, description and functional area are required`);
+        continue;
+      }
+
+      if (subject.length > 200 || (category && category.length > 50) || functionalArea.length > 100) {
+        errors.push(`Row ${rowNumber}: Subject, category or functional area exceeds the allowed length`);
+        continue;
+      }
+
+      if (!allowedPriorities.includes(priority)) {
+        errors.push(`Row ${rowNumber}: Invalid priority "${priority}"`);
+        continue;
+      }
+
+      const customerResult = await client.query(
+        `SELECT id FROM users
+         WHERE LOWER(email) = $1
+           AND organization_id = $2
+           AND role = 'customer'`,
+        [customerEmail, orgId]
+      );
+
+      if (!customerResult.rows.length) {
+        errors.push(`Row ${rowNumber}: Customer not found in this organization (${customerEmail})`);
+        continue;
+      }
+
+      const areaResult = await client.query(
+        `SELECT id FROM functional_areas
+         WHERE LOWER(name) = LOWER($1)
+           AND organization_id = $2`,
+        [functionalArea, orgId]
+      );
+
+      if (!areaResult.rows.length) {
+        errors.push(`Row ${rowNumber}: Functional area not found (${functionalArea})`);
+        continue;
+      }
+
+      try {
+        const { responseDueAt, resolutionDueAt } =
+          await calculateSla(priority, orgId);
+
+        await client.query(
+          `INSERT INTO tickets (
+            customer_id,
+            subject,
+            description,
+            category,
+            functional_area,
+            priority,
+            response_due_at,
+            resolution_due_at,
+            organization_id
+          )
+          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+          [
+            customerResult.rows[0].id,
+            subject,
+            description,
+            category || null,
+            functionalArea,
+            priority,
+            responseDueAt,
+            resolutionDueAt,
+            orgId
+          ]
+        );
+
+        imported++;
+      } catch (error) {
+        if (error.message === "SLA policy not found for this organization") {
+          errors.push(`Row ${rowNumber}: No SLA policy configured for priority "${priority}"`);
+        } else {
+          throw error;
+        }
+      }
+    }
+
+    await client.query("COMMIT");
+
+    return res.status(200).json({
+      message: `Imported ${imported} ticket(s). ${errors.length} row(s) skipped.`,
+      imported,
+      skipped: errors.length,
+      errors
+    });
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() => {});
+    console.error("CSV ticket import error:", error);
+
+    return res.status(500).json({
+      message: "Unable to import CSV tickets"
+    });
+  } finally {
+    client.release();
   }
 };
 
@@ -1302,6 +1528,7 @@ module.exports = {
   getCustomers,
   assignTicket,
   getSlaBreaches,
+  importSlaTickets,
   getSlaPolicies,
   createSlaPolicy,
   updateSlaPolicy,

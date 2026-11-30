@@ -145,7 +145,8 @@ const getCustomerFeedback = async (req, res) => {
           r.created_at,
           t.subject AS ticket_subject,
           t.functional_area,
-          agent.name AS agent_name
+          agent.name AS agent_name,
+          agent.avatar_url AS agent_avatar_url
          FROM reviews r
          JOIN tickets t
            ON t.id = r.ticket_id
@@ -166,7 +167,8 @@ const getCustomerFeedback = async (req, res) => {
           r.comment,
           r.created_at,
           t.functional_area,
-          agent.name AS agent_name
+          agent.name AS agent_name,
+          agent.avatar_url AS agent_avatar_url
          FROM reviews r
          JOIN tickets t
            ON t.id = r.ticket_id
@@ -194,6 +196,7 @@ const getCustomerFeedback = async (req, res) => {
         `SELECT
           agent.id AS agent_id,
           agent.name AS agent_name,
+          agent.avatar_url AS agent_avatar_url,
           COUNT(r.id)::INTEGER AS review_count,
           ROUND(AVG(r.rating)::NUMERIC, 1) AS average_rating,
           COUNT(r.id) FILTER (WHERE r.rating >= 4)::INTEGER AS positive_reviews
@@ -205,7 +208,7 @@ const getCustomerFeedback = async (req, res) => {
            ON agent.id = t.assigned_agent_id
           AND agent.organization_id = t.organization_id
          WHERE r.organization_id = $1
-         GROUP BY agent.id, agent.name
+         GROUP BY agent.id, agent.name, agent.avatar_url
          ORDER BY AVG(r.rating) DESC, COUNT(r.id) DESC, agent.name`,
         [organizationId]
       ),

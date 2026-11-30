@@ -16,6 +16,7 @@ const {
   getCustomers,
   assignTicket,
   getSlaBreaches,
+  importSlaTickets,
   getSlaPolicies,
   createSlaPolicy,
   updateSlaPolicy,
@@ -89,6 +90,11 @@ router.patch(
 router.get(
   "/sla/breaches",
   getSlaBreaches
+);
+
+router.post(
+  "/sla/import",
+  importSlaTickets
 );
 
 router.get(

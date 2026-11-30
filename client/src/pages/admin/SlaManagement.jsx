@@ -82,9 +82,13 @@ const SlaManagement = () => {
   const [editingId, setEditingId] = useState(null);
   const [showPolicyDrawer, setShowPolicyDrawer] = useState(false);
 
+
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [priorityFilter, setPriorityFilter] = useState("all");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+  const [dateRange, setDateRange] = useState("all");
 
   const loadData = useCallback(async () => {
     try {
@@ -144,9 +148,21 @@ const SlaManagement = () => {
       const matchesPriority =
         priorityFilter === "all" || ticket.priority === priorityFilter;
 
-      return matchesSearch && matchesStatus && matchesPriority;
+      const createdAt = ticket.created_at ? new Date(ticket.created_at) : null;
+      const days = dateRange === "7" ? 7 : dateRange === "14" ? 14 : dateRange === "30" ? 30 : null;
+      const cutoff = days === null ? null : new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+      const matchesDate =
+        !cutoff || (createdAt && !Number.isNaN(createdAt.getTime()) && createdAt >= cutoff);
+
+      return matchesSearch && matchesStatus && matchesPriority && matchesDate;
     });
-  }, [classifiedTickets, search, statusFilter, priorityFilter]);
+  }, [classifiedTickets, search, statusFilter, priorityFilter, dateRange]);
+
+  const totalPages = Math.ceil(filteredTickets.length / pageSize);
+  const paginatedTickets = filteredTickets.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
+  );
 
   const resetForm = () => {
     setPriority("low");
@@ -231,6 +247,26 @@ const SlaManagement = () => {
     }
   };
 
+  const handleDownloadTemplate = () => {
+    const csvTemplate = [
+      "customer_email,subject,description,category,functional_area,priority",
+      "customer@example.com,Login issue,Unable to log in,Technical,Authentication,high"
+    ].join("\\n");
+
+    const blob = new Blob([csvTemplate], {
+      type: "text/csv;charset=utf-8;"
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "sla-ticket-import-template.csv";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  };
+
+
   return (
     <div className="page sla-page">
       {error && <div className="form-message error">{error}</div>}
@@ -268,16 +304,21 @@ const SlaManagement = () => {
           <button
             type="button"
             className="primary-button sla-add-policy"
-            disabled={policies.length >= PRIORITIES.length}
             onClick={() => {
               const nextPriority = PRIORITIES.find(
                 (item) => !policies.some((policy) => policy.priority === item)
               );
-              resetForm();
-              setPriority(nextPriority || "low");
+
               setError("");
               setSuccess("");
-              setShowPolicyDrawer(true);
+
+              if (nextPriority) {
+                resetForm();
+                setPriority(nextPriority);
+                setShowPolicyDrawer(true);
+              } else if (policies.length > 0) {
+                startEdit(policies[0]);
+              }
             }}
           >
             + Add policy
@@ -409,7 +450,16 @@ const SlaManagement = () => {
             <h2>Ticket SLA monitoring</h2>
             <p>Track active tickets against their response and resolution deadlines.</p>
           </div>
-          <span className="sla-ticket-count">{filteredTickets.length} tickets</span>
+          <div className="sla-monitor-actions">
+            <span className="sla-ticket-count">{filteredTickets.length} tickets</span>
+            <button
+              type="button"
+              className="secondary-button sla-download-button"
+              onClick={handleDownloadTemplate}
+            >
+              Download CSV Template
+            </button>
+          </div>
         </div>
 
         <div className="sla-filters">
@@ -418,12 +468,18 @@ const SlaManagement = () => {
             aria-label="Search tickets"
             placeholder="Search ticket, customer or agent..."
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) => {
+              setSearch(event.target.value);
+              setCurrentPage(1);
+            }}
           />
           <select
             aria-label="Filter by SLA status"
             value={statusFilter}
-            onChange={(event) => setStatusFilter(event.target.value)}
+            onChange={(event) => {
+              setStatusFilter(event.target.value);
+              setCurrentPage(1);
+            }}
           >
             <option value="all">All SLA statuses</option>
             <option value="breached">Breached</option>
@@ -431,9 +487,25 @@ const SlaManagement = () => {
             <option value="on-track">On track</option>
           </select>
           <select
+            aria-label="Filter by creation date"
+            value={dateRange}
+            onChange={(event) => {
+              setDateRange(event.target.value);
+              setCurrentPage(1);
+            }}
+          >
+            <option value="all">All time</option>
+            <option value="7">Last 7 days</option>
+            <option value="14">Last 14 days</option>
+            <option value="30">Last 30 days</option>
+          </select>
+          <select
             aria-label="Filter by priority"
             value={priorityFilter}
-            onChange={(event) => setPriorityFilter(event.target.value)}
+            onChange={(event) => {
+              setPriorityFilter(event.target.value);
+              setCurrentPage(1);
+            }}
           >
             <option value="all">All priorities</option>
             {PRIORITIES.map((item) => (
@@ -453,54 +525,94 @@ const SlaManagement = () => {
               : "No tickets match the selected filters."}
           </div>
         ) : (
-          <div className="sla-table-wrap">
-            <table className="sla-monitor-table">
-              <thead>
-                <tr>
-                  <th>Ticket</th>
-                  <th>Priority</th>
-                  <th>Assigned agent</th>
-                  <th>First response</th>
-                  <th>Resolution due</th>
-                  <th>SLA status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredTickets.map((ticket) => (
-                  <tr key={ticket.id}>
-                    <td>
-                      <strong>#{ticket.id}</strong>
-                      <span className="sla-ticket-subject">{ticket.subject}</span>
-                      <small>{ticket.customer_name || "Unknown customer"}</small>
-                    </td>
-                    <td>
-                      <span className={`sla-priority sla-priority-${ticket.priority}`}>
-                        {ticket.priority}
-                      </span>
-                    </td>
-                    <td>{ticket.agent_name || "Unassigned"}</td>
-                    <td>
-                      {ticket.first_response_at
-                        ? formatDate(ticket.first_response_at)
-                        : ticket.response_due_at
-                          ? `Due ${formatDate(ticket.response_due_at)}`
-                          : "No response target"}
-                    </td>
-                    <td>{formatDate(ticket.resolution_due_at)}</td>
-                    <td>
-                      <span className={`sla-status sla-status-${ticket.slaStatus}`}>
-                        {ticket.slaStatus === "at-risk"
-                          ? "At risk"
-                          : ticket.slaStatus === "on-track"
-                            ? "On track"
-                            : "Breached"}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <><div className="sla-table-wrap">
+                <table className="sla-monitor-table">
+                  <thead>
+                    <tr>
+                      <th>Ticket</th>
+                      <th>Priority</th>
+                      <th>Assigned agent</th>
+                      <th>First response</th>
+                      <th>Resolution due</th>
+                      <th>SLA status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {paginatedTickets.map((ticket) => (
+                      <tr key={ticket.id}>
+                        <td>
+                          <strong>#{ticket.id}</strong>
+                          <span className="sla-ticket-subject">{ticket.subject}</span>
+                          <small>{ticket.customer_name || "Unknown customer"}</small>
+                        </td>
+                        <td>
+                          <span className={`sla-priority sla-priority-${ticket.priority}`}>
+                            {ticket.priority}
+                          </span>
+                        </td>
+                        <td>{ticket.agent_name || "Unassigned"}</td>
+                        <td>
+                          {ticket.first_response_at
+                            ? formatDate(ticket.first_response_at)
+                            : ticket.response_due_at
+                              ? `Due ${formatDate(ticket.response_due_at)}`
+                              : "No response target"}
+                        </td>
+                        <td>{formatDate(ticket.resolution_due_at)}</td>
+                        <td>
+                          <span className={`sla-status sla-status-${ticket.slaStatus}`}>
+                            {ticket.slaStatus === "at-risk"
+                              ? "At risk"
+                              : ticket.slaStatus === "on-track"
+                                ? "On track"
+                                : "Breached"}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div><div className="sla-pagination">
+                  <div className="sla-pagination-size">
+                    <label htmlFor="sla-page-size">Rows per page</label>
+                    <select
+                      id="sla-page-size"
+                      value={pageSize}
+                      onChange={(event) => {
+                        setPageSize(Number(event.target.value));
+                        setCurrentPage(1);
+                      }}
+                    >
+                      <option value={5}>5</option>
+                      <option value={10}>10</option>
+                      <option value={20}>20</option>
+                      <option value={50}>50</option>
+                    </select>
+                    <span>
+                      Showing {((currentPage - 1) * pageSize) + 1}–
+                      {Math.min(currentPage * pageSize, filteredTickets.length)} of {filteredTickets.length} tickets
+                    </span>
+                  </div>
+                  <div className="sla-pagination-actions">
+                    <button
+                      type="button"
+                      className="secondary-button"
+                      onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                      disabled={currentPage === 1}
+                    >
+                      Previous
+                    </button>
+                    <span>Page {currentPage} of {Math.max(totalPages, 1)}</span>
+                    <button
+                      type="button"
+                      className="secondary-button"
+                      onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
+                      disabled={currentPage >= totalPages}
+                    >
+                      Next
+                    </button>
+                  </div>
+                </div></>
         )}
         <p className="sla-monitor-note">
           At risk means a pending SLA deadline falls within 24 hours. Response

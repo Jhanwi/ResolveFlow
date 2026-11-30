@@ -280,6 +280,7 @@ const Agents = () => {
 
   return (
     <div className="page">
+      <section className="agent-overview-bar">
       <section className="agent-page-intro">
         <div className="agent-header-actions">
           <button className="primary-button" onClick={() => {
@@ -317,6 +318,7 @@ const Agents = () => {
           <span className="agent-stat-icon">🌙</span>
           <div><span className="agent-stat-label">Offline</span><strong>{availabilityTotals.offline}</strong><small>Currently unavailable</small></div>
         </article>
+      </section>
       </section>
 
       {showAreasModal && (
@@ -687,10 +689,10 @@ const Agents = () => {
                       <th>Email</th>
                       <th>Functional Area</th>
                       <th>Availability</th>
+                      <th>Resolution Rate</th>
                       <th>Assigned</th>
                       <th>Pending</th>
                       <th>Resolved</th>
-                      <th>Resolution Rate</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -744,9 +746,6 @@ const Agents = () => {
                               </select>
                             </div>
                           </td>
-                          <td>{Number(agent.assigned_tickets || 0)}</td>
-                          <td>{Number(agent.pending_tickets || 0)}</td>
-                          <td>{Number(agent.resolved_tickets || 0)}</td>
                           <td>
                             <div className="agent-table-rate">
                               <span>{rate}%</span>
@@ -760,6 +759,9 @@ const Agents = () => {
                               </div>
                             </div>
                           </td>
+                          <td>{Number(agent.assigned_tickets || 0)}</td>
+                          <td>{Number(agent.pending_tickets || 0)}</td>
+                          <td>{Number(agent.resolved_tickets || 0)}</td>
                         </tr>
                       );
                     })}

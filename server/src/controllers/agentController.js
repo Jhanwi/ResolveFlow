@@ -56,6 +56,7 @@ const getAgentTicketDetails = async (req, res) => {
         t.*,
         customer.name AS customer_name,
         customer.email AS customer_email,
+        customer.avatar_url AS customer_avatar_url,
         agent.name AS agent_name
        FROM tickets t
        JOIN users customer
@@ -562,6 +563,7 @@ const getAgentFeedback = async (req, res) => {
         t.subject AS ticket_subject,
         customer.name AS customer_name,
         customer.email AS customer_email,
+        customer.avatar_url AS customer_avatar_url,
         agent.name AS agent_name
        FROM reviews r
        JOIN tickets t

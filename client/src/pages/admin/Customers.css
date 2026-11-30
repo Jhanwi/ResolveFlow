@@ -918,3 +918,21 @@
     display: none;
   }
 }
+
+/* Profile photos inside customer and assigned-agent avatars */
+.customer-avatar,
+.agent-avatar-small {
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.customer-avatar img,
+.agent-avatar-small img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+}

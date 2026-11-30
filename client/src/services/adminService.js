@@ -219,6 +219,16 @@ const createSlaPolicy = async (
   return response.data;
 };
 
+const importSlaTickets = async (csvText) => {
+  const response = await axios.post(
+    `${API_URL}/sla/import`,
+    { csvText },
+    { headers: getHeaders() }
+  );
+
+  return response.data;
+};
+
 const updateSlaPolicy = async (
   id,
   policyData
@@ -251,5 +261,6 @@ export {
   getSlaBreaches,
   getSlaPolicies,
   createSlaPolicy,
-  updateSlaPolicy
+  updateSlaPolicy,
+  importSlaTickets
 };

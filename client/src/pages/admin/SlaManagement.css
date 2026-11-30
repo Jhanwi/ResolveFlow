@@ -667,3 +667,149 @@
     padding: 22px 18px;
   }
 }
+
+/* Ticket SLA monitoring pagination */
+.sla-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 2px 4px;
+  color: var(--muted-color);
+  font-size: 12px;
+}
+
+.sla-pagination-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sla-pagination-actions span {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.sla-pagination-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .sla-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sla-pagination-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+}
+
+/* CSV import controls */
+.sla-monitor-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.sla-import-button {
+  white-space: nowrap;
+}
+
+.sla-import-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sla-import-hint {
+  margin: 10px 0;
+  color: var(--muted-color);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sla-import-errors {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--card-color);
+  color: var(--text-color);
+  font-size: 12px;
+}
+
+.sla-import-errors ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: var(--muted-color);
+}
+
+.sla-import-errors li + li {
+  margin-top: 5px;
+}
+
+@media (max-width: 600px) {
+  .sla-monitor-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* SLA monitoring controls */
+.sla-filters {
+  grid-template-columns: minmax(180px, 1fr) repeat(3, minmax(145px, 180px));
+}
+
+.sla-download-button {
+  white-space: nowrap;
+  min-height: 38px;
+}
+
+.sla-pagination-size {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.sla-pagination-size label {
+  color: var(--muted-color);
+  white-space: nowrap;
+}
+
+.sla-pagination-size select {
+  min-height: 34px;
+  min-width: 65px;
+  padding: 6px 9px;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  background: var(--input-color);
+  color: var(--text-color);
+  font: inherit;
+}
+
+@media (max-width: 900px) {
+  .sla-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .sla-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .sla-monitor-actions {
+    flex-wrap: wrap;
+  }
+
+  .sla-download-button {
+    white-space: normal;
+  }
+}

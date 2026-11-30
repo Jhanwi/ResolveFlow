@@ -13,6 +13,7 @@ import {
 import StatusBadge from "../../components/StatusBadge";
 import PriorityBadge from "../../components/PriorityBadge";
 import SlaTimer from "../../components/SlaTimer";
+import "./TicketDetails.css";
 
 const TicketDetails = () => {
   const { id } = useParams();
@@ -334,7 +335,7 @@ const TicketDetails = () => {
   }
 
   return (
-    <div className="page">
+    <div className="page agent-ticket-page">
       <div className="page-header">
         <div>
           <button

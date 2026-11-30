@@ -429,7 +429,14 @@ const Customers = () => {
                             </button>
 
                             <div className="customer-avatar">
-                              {getInitials(customer.name)}
+                              {customer.avatar_url ? (
+                                <img
+                                  src={`http://localhost:5000${customer.avatar_url}`}
+                                  alt={customer.name}
+                                />
+                              ) : (
+                                getInitials(customer.name)
+                              )}
                             </div>
 
                             <strong>{customer.name}</strong>
@@ -467,7 +474,14 @@ const Customers = () => {
                                   key={agent.id}
                                 >
                                   <span className="agent-avatar-small">
-                                    {getInitials(agent.name)}
+                                    {agent.avatar_url ? (
+                                      <img
+                                        src={`http://localhost:5000${agent.avatar_url}`}
+                                        alt={agent.name}
+                                      />
+                                    ) : (
+                                      getInitials(agent.name)
+                                    )}
                                   </span>
                                   <span>{agent.name}</span>
                                 </div>

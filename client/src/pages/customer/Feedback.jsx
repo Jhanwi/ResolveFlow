@@ -206,7 +206,11 @@ const Feedback = () => {
               <article className="rf-customer-review" key={review.id}>
                 <div className="rf-customer-review-top">
                   <div className="rf-customer-review-avatar">
-                    {(review.agent_name || "S").charAt(0).toUpperCase()}
+                    {review.agent_avatar_url ? (
+                      <img src={review.agent_avatar_url} alt={review.agent_name || "Support agent"} />
+                    ) : (
+                      (review.agent_name || "S").charAt(0).toUpperCase()
+                    )}
                   </div>
                   <div className="rf-customer-review-person">
                     <strong>{review.agent_name || "Support team"}</strong>

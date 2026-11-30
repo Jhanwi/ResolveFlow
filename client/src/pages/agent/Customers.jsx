@@ -337,7 +337,11 @@ const Customers = () => {
                   <div className="rf-ac-feedback-main">
                     <div className="rf-ac-feedback-customer">
                       <div className="rf-ac-avatar">
-                        {initials(item.customer_name)}
+                        {item.customer_avatar_url ? (
+                          <img src={item.customer_avatar_url} alt={item.customer_name || "Customer"} />
+                        ) : (
+                          initials(item.customer_name)
+                        )}
                       </div>
                       <div>
                         <strong>{item.customer_name || "Customer"}</strong>
