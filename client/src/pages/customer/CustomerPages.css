@@ -3214,3 +3214,174 @@
 [data-theme="dark"] .rf-customer-status-overview-track {
   background: #35474e;
 }
+
+
+/* Customer dashboard: balanced analytics and full-width request list */
+.rf-customer-dashboard-analytics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.rf-customer-dashboard-analytics .rf-customer-dashboard-side {
+  display: contents;
+}
+
+.rf-customer-dashboard-analytics .rf-customer-panel {
+  min-width: 0;
+  height: 100%;
+}
+
+.rf-customer-dashboard-tickets {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Professional, restrained welcome area */
+.rf-customer-welcome {
+  min-height: 0;
+  padding: 25px 28px;
+  border: 1px solid #e3eaed;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(24, 50, 60, .04);
+}
+
+.rf-customer-welcome-art {
+  display: none;
+}
+
+.rf-customer-welcome h1 {
+  margin: 8px 0;
+  color: #203b46;
+  font-size: 27px;
+  font-weight: 650;
+  letter-spacing: -.6px;
+}
+
+.rf-customer-welcome-content > p {
+  max-width: 620px;
+  margin-top: 7px;
+  color: #647780;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.rf-customer-dashboard-stat {
+  border-radius: 11px;
+  box-shadow: 0 2px 8px rgba(24, 50, 60, .035);
+}
+
+[data-theme="dark"] .rf-customer-welcome {
+  border-color: #31505a;
+  background: #1b3943;
+}
+
+[data-theme="dark"] .rf-customer-welcome h1 {
+  color: #e4f1f2;
+}
+
+[data-theme="dark"] .rf-customer-welcome-content > p {
+  color: #b5c9ce;
+}
+
+@media (max-width: 760px) {
+  .rf-customer-dashboard-analytics {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Customer dashboard layout refinement */
+.rf-customer-dashboard-analytics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.rf-customer-dashboard-analytics .rf-customer-dashboard-side {
+  display: contents;
+}
+
+.rf-customer-dashboard-analytics .rf-customer-panel,
+.rf-customer-dashboard-tickets {
+  min-width: 0;
+  width: 100%;
+}
+
+.rf-customer-dashboard-analytics .rf-customer-panel,
+.rf-customer-dashboard-tickets .rf-customer-panel,
+.rf-customer-dashboard-stat {
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(25, 45, 55, 0.04);
+}
+
+.rf-customer-welcome {
+  min-height: 0;
+  padding: 25px 28px;
+  border: 1px solid #e3e9ed;
+  border-radius: 12px;
+  background: #f8fafb;
+  box-shadow: none;
+}
+
+.rf-customer-welcome-art {
+  display: none;
+}
+
+.rf-customer-welcome h1 {
+  color: #203746;
+  font-size: 27px;
+  font-weight: 650;
+  letter-spacing: -0.6px;
+}
+
+.rf-customer-welcome-content > p {
+  max-width: 620px;
+  color: #667783;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.rf-customer-dashboard-stat {
+  border-radius: 11px;
+}
+
+[data-theme="dark"] .rf-customer-welcome {
+  border-color: #31505a;
+  background: #1b3943;
+}
+
+[data-theme="dark"] .rf-customer-welcome h1 {
+  color: #e4f1f2;
+}
+
+[data-theme="dark"] .rf-customer-welcome-content > p {
+  color: #b5c9ce;
+}
+
+@media (max-width: 760px) {
+  .rf-customer-dashboard-analytics {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rf-customer-welcome-subtitle {
+  margin: 7px 0 5px;
+  color: #344f5e;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+}
+
+.rf-customer-welcome-content > p {
+  margin-top: 0;
+}
+
+[data-theme="dark"] .rf-customer-welcome-subtitle {
+  color: #d1e3e7;
+}

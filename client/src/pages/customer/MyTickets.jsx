@@ -426,19 +426,6 @@ const MyTickets = ({ embedded = false, showAll = false, onViewAll, tickets: supp
             {(!embedded || showAll) && <p>Search and filter your tickets to find the request you need.</p>}
           </div>
           <div className="rf-ticket-result-actions">
-            {embedded && (
-              <button
-                type="button"
-                className="rf-tickets-create-button"
-                onClick={() => {
-                  setShowCreateForm(true);
-                  setSearchParams({ create: "1" });
-                }}
-              >
-                <Plus size={17} />
-                Create Ticket
-              </button>
-            )}
             <span className="rf-ticket-result-count">{filteredTickets.length} found</span>
             {embedded && !showAll && (
               <button type="button" className="rf-customer-dashboard-link" onClick={onViewAll}>View all</button>

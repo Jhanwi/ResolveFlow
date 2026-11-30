@@ -111,14 +111,14 @@ export default function Dashboard() {
       <section className="rf-customer-welcome">
         <div className="rf-customer-welcome-content">
           <span className="rf-customer-dashboard-kicker">
-            <Sparkles size={13} /> YOUR SUPPORT SPACE
+            <Sparkles size={13} /> CUSTOMER WORKSPACE
           </span>
 
           <h1>Welcome back, {user?.name?.split(" ")[0] || "there"}.</h1>
 
+          <h2 className="rf-customer-welcome-subtitle">Your support overview</h2>
           <p>
-            Keep track of your requests, follow progress, and get help
-            whenever you need it.
+            Track your requests, monitor progress, and manage your support activity.
           </p>
 
           <div className="rf-customer-welcome-date">
@@ -213,60 +213,7 @@ export default function Dashboard() {
         </article>
       </section>
 
-      <section className="rf-customer-status-overview">
-        {[
-          {
-            label: "Open",
-            count: tickets.filter(ticket => ticket.status?.toLowerCase() === "open").length,
-            color: "#4b91c5"
-          },
-          {
-            label: "In Progress",
-            count: tickets.filter(ticket =>
-              ["in_progress", "waiting_for_customer"].includes(ticket.status?.toLowerCase())
-            ).length,
-            color: "#d9a34d"
-          },
-          {
-            label: "Resolved",
-            count: tickets.filter(ticket =>
-              ["resolved", "closed"].includes(ticket.status?.toLowerCase())
-            ).length,
-            color: "#45a580"
-          }
-        ].map(item => (
-          <div className="rf-customer-status-overview-row" key={item.label}>
-            <div className="rf-customer-status-overview-label">
-              <span>{item.label}</span>
-              <strong>{item.count}</strong>
-            </div>
-            <div className="rf-customer-status-overview-track">
-              <span
-                style={{
-                  width: `${tickets.length ? (item.count / tickets.length) * 100 : 0}%`,
-                  background: item.color
-                }}
-              />
-            </div>
-          </div>
-        ))}
-      </section>
-
-      <section className="rf-customer-dashboard-main">
-        <MyTickets
-          embedded
-          showAll={showAllTickets}
-          onViewAll={() => {
-            setShowAllTickets(value => {
-              const next = !value;
-              setSearchParams(next ? { view: "all" } : {});
-              return next;
-            });
-          }}
-          tickets={tickets}
-          onTicketsChanged={() => loadTickets(true)}
-        />
-
+      <section className="rf-customer-dashboard-analytics">
         <aside className="rf-customer-dashboard-side">
           <div className="rf-customer-panel rf-customer-status-panel">
             <div className="rf-customer-panel-heading">
@@ -342,6 +289,22 @@ export default function Dashboard() {
         </aside>
       </section>
 
+      <section className="rf-customer-dashboard-tickets">
+        <MyTickets
+          embedded
+          showAll={showAllTickets}
+          onViewAll={() => {
+            setShowAllTickets(value => {
+              const next = !value;
+              setSearchParams(next ? { view: "all" } : {});
+              return next;
+            });
+          }}
+          tickets={tickets}
+          onTicketsChanged={() => loadTickets(true)}
+        />
+
+      </section>
 
     </div>
   );
