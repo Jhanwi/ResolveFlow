@@ -15,7 +15,8 @@ const navigation = [
   { label: "Overview", path: "/dashboard", icon: LayoutDashboard, end: true },
   { label: "Tickets", path: "/tickets", icon: Ticket, end: true },
   { label: "Feedback", path: "/feedback", icon: MessageSquare },
-  { label: "Ratings", path: "/ratings", icon: Star }
+  { label: "Ratings", path: "/ratings", icon: Star },
+  { label: "Help & Support", path: "/help-support", icon: Headset }
 ];
 
 const CustomerLayout = ({ children }) => {

@@ -14,6 +14,7 @@ import {
 import StatusBadge from "../../components/StatusBadge";
 import PriorityBadge from "../../components/PriorityBadge";
 import SlaTimer from "../../components/SlaTimer";
+import "./CustomerPages.css";
 
 const TicketDetails = () => {
   const { id } = useParams();
@@ -241,7 +242,7 @@ const TicketDetails = () => {
   }
 
   return (
-    <div className="page">
+    <div className="page rf-customer-ticket-detail">
       <div className="page-header">
         <div>
           <button

@@ -22,6 +22,7 @@ import MyTickets from "./pages/customer/MyTickets";
 import CustomerTicketDetails from "./pages/customer/TicketDetails";
 import CustomerFeedback from "./pages/customer/Feedback";
 import CustomerRatings from "./pages/customer/Ratings";
+import CustomerHelpSupport from "./pages/customer/HelpSupport";
 
 import AgentDashboard from "./pages/agent/Dashboard";
 import AssignedTickets from "./pages/agent/AssignedTickets";
@@ -183,6 +184,15 @@ const AppRoutes = () => {
           element={
             <ProtectedRoute roles={["customer"]}>
               <CustomerRatings />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/help-support"
+          element={
+            <ProtectedRoute roles={["customer"]}>
+              <CustomerHelpSupport />
             </ProtectedRoute>
           }
         />

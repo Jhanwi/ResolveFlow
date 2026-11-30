@@ -2470,3 +2470,680 @@
   }
 }
 
+
+/* Customer Help & Support */
+.rf-customer-help {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 5px 2px 30px;
+  color: var(--admin-ink);
+}
+
+.rf-customer-help-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 27px 30px;
+  border: 1px solid var(--admin-border);
+  border-radius: 16px;
+  background: linear-gradient(115deg, var(--admin-ivory), var(--admin-sage));
+}
+
+.rf-customer-help-hero h1 {
+  margin: 7px 0;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+.rf-customer-help-hero p,
+.rf-customer-help-contact-copy p,
+.rf-customer-help-section-heading p {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 13px;
+}
+
+.rf-customer-help-hero-icon,
+.rf-customer-help-contact-icon,
+.rf-customer-help-shortcut-icon,
+.rf-customer-help-faq-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--admin-green);
+  background: var(--admin-sage);
+  border-radius: 12px;
+}
+
+.rf-customer-help-hero-icon {
+  width: 62px;
+  height: 62px;
+}
+
+.rf-customer-help-contact {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 20px;
+  padding: 23px 25px;
+  border: 1px solid var(--admin-border);
+  border-radius: 15px;
+  background: var(--admin-card, #fff);
+}
+
+.rf-customer-help-contact-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.rf-customer-help-contact-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.rf-customer-help-contact-copy > span {
+  color: var(--admin-muted);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+
+.rf-customer-help-contact-copy h2 {
+  margin: 4px 0 5px;
+  font-size: 17px;
+}
+
+.rf-customer-help-contact-copy a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 9px;
+  color: var(--admin-green);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.rf-customer-help-email-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 9px;
+  color: #fff;
+  background: var(--admin-green);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rf-customer-help-email-button:hover {
+  background: var(--admin-green-light);
+}
+
+.rf-customer-help-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.rf-customer-help-shortcut {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--admin-border);
+  border-radius: 13px;
+  color: var(--admin-ink);
+  background: var(--admin-card, #fff);
+  text-decoration: none;
+  transition: border-color .18s, transform .18s;
+}
+
+.rf-customer-help-shortcut:hover {
+  border-color: var(--admin-green);
+  transform: translateY(-2px);
+}
+
+.rf-customer-help-shortcut-icon {
+  width: 42px;
+  height: 42px;
+}
+
+.rf-customer-help-shortcut > span:nth-child(2) {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rf-customer-help-shortcut strong {
+  font-size: 13px;
+}
+
+.rf-customer-help-shortcut small {
+  color: var(--admin-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.rf-customer-help-shortcut > svg {
+  flex-shrink: 0;
+  color: var(--admin-muted);
+}
+
+.rf-customer-help-faq {
+  margin-top: 22px;
+  padding: 23px 25px;
+  border: 1px solid var(--admin-border);
+  border-radius: 15px;
+  background: var(--admin-card, #fff);
+}
+
+.rf-customer-help-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.rf-customer-help-faq-icon {
+  width: 42px;
+  height: 42px;
+}
+
+.rf-customer-help-section-heading h2 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.rf-customer-help-faq-item {
+  border-top: 1px solid var(--admin-border);
+}
+
+.rf-customer-help-faq-item > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+  padding: 16px 2px;
+  border: 0;
+  color: var(--admin-ink);
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.rf-customer-help-faq-item > button svg {
+  flex-shrink: 0;
+  color: var(--admin-muted);
+  transition: transform .2s;
+}
+
+.rf-customer-help-faq-item.is-open > button svg {
+  transform: rotate(180deg);
+}
+
+.rf-customer-help-faq-item > p {
+  max-width: 850px;
+  margin: -3px 0 16px;
+  color: var(--admin-muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.rf-customer-shell.dark .rf-customer-help-hero {
+  background: linear-gradient(115deg, #1b3944, #204b55);
+}
+
+.rf-customer-shell.dark .rf-customer-help-contact,
+.rf-customer-shell.dark .rf-customer-help-shortcut,
+.rf-customer-shell.dark .rf-customer-help-faq {
+  background: #1b3039;
+}
+
+.rf-customer-shell.dark .rf-customer-help-hero-icon,
+.rf-customer-shell.dark .rf-customer-help-contact-icon,
+.rf-customer-shell.dark .rf-customer-help-shortcut-icon,
+.rf-customer-shell.dark .rf-customer-help-faq-icon {
+  color: #75c9c3;
+  background: #284b53;
+}
+
+.rf-customer-shell.dark .rf-customer-help-contact-copy a {
+  color: #75c9c3;
+}
+
+@media (max-width: 850px) {
+  .rf-customer-help-shortcuts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .rf-customer-help-hero {
+    padding: 21px 18px;
+  }
+
+  .rf-customer-help-hero h1 {
+    font-size: 23px;
+  }
+
+  .rf-customer-help-hero-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .rf-customer-help-contact {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  .rf-customer-help-contact-copy {
+    flex-basis: calc(100% - 68px);
+  }
+
+  .rf-customer-help-email-button {
+    width: 100%;
+  }
+
+  .rf-customer-help-faq {
+    padding: 18px;
+  }
+}
+
+/* Customer ticket details */
+.rf-customer-ticket-detail {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 8px 2px 32px;
+  color: var(--admin-ink);
+}
+
+.rf-customer-ticket-detail .page-header {
+  margin-bottom: 20px;
+}
+
+.rf-customer-ticket-detail .page-header h1 {
+  margin: 16px 0 5px;
+  font-size: 26px;
+  font-weight: 750;
+}
+
+.rf-customer-ticket-detail .page-header p {
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+.rf-customer-ticket-detail .secondary-button {
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  padding: 9px 13px;
+  color: var(--admin-green);
+  background: var(--admin-card, #fff);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.rf-customer-ticket-detail .ticket-header,
+.rf-customer-ticket-detail .sla-timer,
+.rf-customer-ticket-detail .conversation-card,
+.rf-customer-ticket-detail .review-card {
+  border: 1px solid var(--admin-border);
+  border-radius: 14px;
+  background: var(--admin-card, #fff);
+  color: var(--admin-ink);
+}
+
+.rf-customer-ticket-detail .ticket-header {
+  align-items: flex-start;
+  padding: 23px;
+  margin-bottom: 17px;
+}
+
+.rf-customer-ticket-detail .ticket-header h2 {
+  margin: 0 0 9px;
+  font-size: 19px;
+}
+
+.rf-customer-ticket-detail .ticket-header p {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.rf-customer-ticket-detail .ticket-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rf-customer-ticket-detail .sla-grid {
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.rf-customer-ticket-detail .sla-timer {
+  padding: 17px 19px;
+}
+
+.rf-customer-ticket-detail .sla-timer span {
+  color: var(--admin-muted);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.rf-customer-ticket-detail .sla-timer strong {
+  color: var(--admin-green);
+  font-size: 21px;
+}
+
+.rf-customer-ticket-detail .status-timeline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 22px 18px;
+  border: 1px solid var(--admin-border);
+  border-radius: 14px;
+  background: var(--admin-card, #fff);
+}
+
+.rf-customer-ticket-detail .timeline-step {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--admin-muted);
+  text-align: center;
+}
+
+.rf-customer-ticket-detail .timeline-step span {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid var(--admin-border);
+  border-radius: 50%;
+  background: var(--admin-ivory);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rf-customer-ticket-detail .timeline-step.active span {
+  border-color: var(--admin-green);
+  color: #fff;
+  background: var(--admin-green);
+}
+
+.rf-customer-ticket-detail .timeline-step p {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.rf-customer-ticket-detail .timeline-step.active p {
+  color: var(--admin-green);
+}
+
+.rf-customer-ticket-detail .conversation-card {
+  overflow: hidden;
+}
+
+.rf-customer-ticket-detail .section-header {
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.rf-customer-ticket-detail .section-header h2 {
+  margin: 0 0 5px;
+  font-size: 18px;
+}
+
+.rf-customer-ticket-detail .section-header p {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+.rf-customer-ticket-detail .messages {
+  gap: 13px;
+  padding: 22px;
+}
+
+.rf-customer-ticket-detail .message {
+  max-width: 78%;
+  padding: 14px 16px;
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+}
+
+.rf-customer-ticket-detail .customer-message {
+  border-color: #c6e6e5;
+  border-bottom-right-radius: 4px;
+  background: #eaf6f5;
+}
+
+.rf-customer-ticket-detail .agent-message {
+  border-bottom-left-radius: 4px;
+  background: var(--admin-ivory);
+}
+
+.rf-customer-ticket-detail .message-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.rf-customer-ticket-detail .message-header strong {
+  font-size: 12px;
+}
+
+.rf-customer-ticket-detail .message-header small {
+  color: var(--admin-muted);
+  font-size: 10px;
+}
+
+.rf-customer-ticket-detail .message > p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.rf-customer-ticket-detail .attachment-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--admin-green);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.rf-customer-ticket-detail .reply-form {
+  display: grid;
+  gap: 13px;
+  padding: 20px 22px;
+  border-top: 1px solid var(--admin-border);
+}
+
+.rf-customer-ticket-detail .reply-form textarea,
+.rf-customer-ticket-detail .review-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--admin-border);
+  border-radius: 9px;
+  padding: 12px 14px;
+  color: var(--admin-ink);
+  background: var(--admin-ivory);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.rf-customer-ticket-detail .attachment-input {
+  display: grid;
+  gap: 7px;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+.rf-customer-ticket-detail .attachment-input label {
+  color: var(--admin-ink);
+  font-weight: 650;
+}
+
+.rf-customer-ticket-detail .attachment-input small {
+  font-size: 11px;
+}
+
+.rf-customer-ticket-detail .primary-button {
+  justify-self: start;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 17px;
+  color: #fff;
+  background: var(--admin-green);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rf-customer-ticket-detail .primary-button:hover {
+  background: var(--admin-green-light);
+}
+
+.rf-customer-ticket-detail .primary-button:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+.rf-customer-ticket-detail .resolved-message {
+  border-top: 1px solid var(--admin-border);
+  padding: 16px 21px;
+  color: var(--admin-green);
+  background: var(--admin-ivory);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.rf-customer-ticket-detail .review-card {
+  margin-top: 20px;
+  padding: 23px;
+}
+
+.rf-customer-ticket-detail .review-card h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.rf-customer-ticket-detail .review-form {
+  display: grid;
+  gap: 14px;
+}
+
+.rf-customer-ticket-detail .review-form p,
+.rf-customer-ticket-detail .review-submitted p {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.rf-customer-ticket-detail .review-stars {
+  gap: 7px;
+}
+
+.rf-customer-ticket-detail .star-button {
+  font-size: 31px;
+}
+
+.rf-customer-ticket-detail .review-submitted {
+  display: grid;
+  gap: 12px;
+}
+
+.rf-customer-ticket-detail .review-submitted small {
+  color: var(--admin-muted);
+  font-size: 11px;
+}
+
+.rf-customer-shell.dark .rf-customer-ticket-detail .ticket-header,
+.rf-customer-shell.dark .rf-customer-ticket-detail .sla-timer,
+.rf-customer-shell.dark .rf-customer-ticket-detail .status-timeline,
+.rf-customer-shell.dark .rf-customer-ticket-detail .conversation-card,
+.rf-customer-shell.dark .rf-customer-ticket-detail .review-card {
+  background: #1b3039;
+}
+
+.rf-customer-shell.dark .rf-customer-ticket-detail .customer-message {
+  border-color: #315b60;
+  background: #24464d;
+}
+
+.rf-customer-shell.dark .rf-customer-ticket-detail .agent-message,
+.rf-customer-shell.dark .rf-customer-ticket-detail .timeline-step span,
+.rf-customer-shell.dark .rf-customer-ticket-detail .reply-form textarea,
+.rf-customer-shell.dark .rf-customer-ticket-detail .review-form textarea {
+  background: #203943;
+}
+
+.rf-customer-shell.dark .rf-customer-ticket-detail .resolved-message {
+  background: #203943;
+  color: #8ed5bf;
+}
+
+.rf-customer-shell.dark .rf-customer-ticket-detail .message-header strong,
+.rf-customer-shell.dark .rf-customer-ticket-detail .attachment-input label {
+  color: #e0edef;
+}
+
+@media (max-width: 700px) {
+  .rf-customer-ticket-detail .ticket-header {
+    flex-direction: column;
+  }
+
+  .rf-customer-ticket-detail .status-timeline {
+    gap: 5px;
+    padding: 17px 8px;
+  }
+
+  .rf-customer-ticket-detail .timeline-step p {
+    font-size: 9px;
+  }
+
+  .rf-customer-ticket-detail .message {
+    max-width: 92%;
+  }
+
+  .rf-customer-ticket-detail .messages {
+    padding: 15px;
+  }
+
+  .rf-customer-ticket-detail .reply-form {
+    padding: 16px;
+  }
+
+  .rf-customer-ticket-detail .primary-button {
+    width: 100%;
+  }
+}

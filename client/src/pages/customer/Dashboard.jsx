@@ -77,13 +77,12 @@ export default function Dashboard() {
       .slice(0, 5);
   }, [tickets]);
 
-  const statusSummary = [
-    { label: "Open", value: tickets.filter(t => t.status === "open").length },
-    { label: "In progress", value: tickets.filter(t => t.status === "in_progress").length },
-    { label: "Pending", value: tickets.filter(t => t.status === "pending").length },
-    { label: "Resolved", value: resolved.length }
-  ];
+  const prioritySummary = ["critical", "high", "medium", "low"].map(priority => ({
+    label: labelize(priority),
+    value: tickets.filter(ticket => ticket.priority?.toLowerCase() === priority).length
+  }));
 
+  const maxPriorityCount = Math.max(1, ...prioritySummary.map(item => item.value));
   const maxAreaCount = Math.max(1, ...areaSummary.map(([, count]) => count));
 
   if (loading) {
@@ -279,33 +278,22 @@ export default function Dashboard() {
           <div className="rf-customer-panel rf-customer-status-panel">
             <div className="rf-customer-panel-heading">
               <div>
-                <span className="rf-customer-dashboard-kicker">TICKET HEALTH</span>
-                <h2>Request status</h2>
-                <p>Where your requests currently stand.</p>
+                <span className="rf-customer-dashboard-kicker">REQUEST URGENCY</span>
+                <h2>Priority breakdown</h2>
+                <p>See how your submitted requests are prioritized.</p>
               </div>
             </div>
 
-            <div className="rf-customer-resolution">
-              <div
-                className="rf-customer-resolution-ring"
-                style={{ "--resolution": `${resolutionRate}%` }}
-              >
-                <div>
-                  <strong>{resolutionRate}%</strong>
-                  <small>Resolved</small>
-                </div>
-              </div>
-              <div className="rf-customer-resolution-caption">
-                <strong>{resolved.length} of {tickets.length}</strong>
-                <span>requests completed</span>
-              </div>
-            </div>
-
-            <div className="rf-customer-status-list">
-              {statusSummary.map(item => (
-                <div className="rf-customer-status-row" key={item.label}>
-                  <span><CircleDot size={13} /> {item.label}</span>
-                  <strong>{item.value}</strong>
+            <div className="rf-customer-area-list">
+              {prioritySummary.map(item => (
+                <div className="rf-customer-area-row" key={item.label}>
+                  <div>
+                    <span>{item.label}</span>
+                    <strong>{item.value}</strong>
+                  </div>
+                  <div className="rf-customer-area-track">
+                    <span style={{ width: `${(item.value / maxPriorityCount) * 100}%` }} />
+                  </div>
                 </div>
               ))}
             </div>
@@ -343,23 +331,7 @@ export default function Dashboard() {
         </aside>
       </section>
 
-      <section className="rf-customer-dashboard-bottom">
-        <div>
-          <span className="rf-customer-bottom-icon"><Clock3 size={18} /></span>
-          <div>
-            <strong>{waiting.length} request{waiting.length !== 1 ? "s" : ""} awaiting progress</strong>
-            <p>Check your ticket details for the latest updates from the support team.</p>
-          </div>
-        </div>
-        <Link to="/tickets">
-          Track my requests <ArrowUpRight size={15} />
-        </Link>
-      </section>
 
-      <footer className="rf-customer-dashboard-footer">
-        <span><CheckCircle2 size={14} /> Your personal support overview</span>
-        <span>{tickets.length} total requests · {active.length} active</span>
-      </footer>
     </div>
   );
 }
