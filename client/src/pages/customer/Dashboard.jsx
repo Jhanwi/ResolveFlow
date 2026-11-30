@@ -29,6 +29,7 @@ export default function Dashboard() {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
   const [showAllTickets, setShowAllTickets] = useState(searchParams.get("view") === "all");
+  const [createDrawerOpen, setCreateDrawerOpen] = useState(searchParams.get("create") === "1");
 
   const loadTickets = async (refresh = false) => {
     try {
@@ -131,9 +132,13 @@ export default function Dashboard() {
             })}
           </div>
 
-          <Link to="/tickets/create" className="rf-customer-create-button">
+          <button
+            type="button"
+            className="rf-customer-create-button"
+            onClick={() => setCreateDrawerOpen(true)}
+          >
             <Plus size={17} /> Create a ticket
-          </Link>
+          </button>
         </div>
 
         <div className="rf-customer-welcome-art" aria-hidden="true">
@@ -292,6 +297,8 @@ export default function Dashboard() {
       <section className="rf-customer-dashboard-tickets">
         <MyTickets
           embedded
+          createFormOpen={createDrawerOpen}
+          onCloseCreateForm={() => setCreateDrawerOpen(false)}
           showAll={showAllTickets}
           onViewAll={() => {
             setShowAllTickets(value => {

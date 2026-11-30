@@ -26,7 +26,7 @@ const formatDate = (value) => {
   });
 };
 
-const MyTickets = ({ embedded = false, showAll = false, onViewAll, tickets: suppliedTickets = [], onTicketsChanged }) => {
+const MyTickets = ({ embedded = false, showAll = false, onViewAll, tickets: suppliedTickets = [], onTicketsChanged, createFormOpen = false, onCloseCreateForm }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
@@ -43,9 +43,13 @@ const MyTickets = ({ embedded = false, showAll = false, onViewAll, tickets: supp
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(PAGE_SIZE);
 
-  const [showCreateForm, setShowCreateForm] = useState(
+  const [localShowCreateForm, setLocalShowCreateForm] = useState(
     searchParams.get("create") === "1"
   );
+  const showCreateForm = embedded ? createFormOpen : localShowCreateForm;
+  const setShowCreateForm = embedded
+    ? (open) => { if (!open) onCloseCreateForm?.(); }
+    : setLocalShowCreateForm;
 
   const [subject, setSubject] = useState("");
   const [description, setDescription] = useState("");
@@ -191,8 +195,18 @@ const MyTickets = ({ embedded = false, showAll = false, onViewAll, tickets: supp
       }
 
       const data = await createTicket(formData);
-      if (embedded && onTicketsChanged) await onTicketsChanged();
-      navigate(`/tickets/${data.ticket.id}`);
+      if (embedded) {
+        if (onTicketsChanged) await onTicketsChanged();
+        onCloseCreateForm?.();
+        setSubject("");
+        setDescription("");
+        setCategory("");
+        setFunctionalArea("");
+        setPriority("medium");
+        setAttachment(null);
+      } else {
+        navigate(`/tickets/${data.ticket.id}`);
+      }
     } catch (err) {
       setFormError(
         err.response?.data?.message || "Unable to create ticket. Please try again."
@@ -233,7 +247,7 @@ const MyTickets = ({ embedded = false, showAll = false, onViewAll, tickets: supp
   const closeCreateForm = () => {
     setShowCreateForm(false);
     setFormError("");
-    setSearchParams({});
+    if (!embedded) setSearchParams({});
   };
 
   const clearFilters = () => {
@@ -295,7 +309,17 @@ const MyTickets = ({ embedded = false, showAll = false, onViewAll, tickets: supp
       </div>}
 
       {showCreateForm && (
-        <section className="rf-customer-panel rf-ticket-create-panel">
+        <div
+          className={embedded ? "rf-ticket-drawer-backdrop" : undefined}
+          onClick={embedded ? closeCreateForm : undefined}
+        >
+        <section
+          className={embedded ? "rf-ticket-drawer" : "rf-customer-panel rf-ticket-create-panel"}
+          onClick={embedded ? (event) => event.stopPropagation() : undefined}
+          role={embedded ? "dialog" : undefined}
+          aria-modal={embedded ? "true" : undefined}
+          aria-label={embedded ? "Create a support ticket" : undefined}
+        >
           <div className="rf-ticket-form-heading">
             <div>
               <span className="rf-customer-eyebrow">NEW SUPPORT REQUEST</span>
@@ -417,6 +441,7 @@ const MyTickets = ({ embedded = false, showAll = false, onViewAll, tickets: supp
             </div>
           </form>
         </section>
+        </div>
       )}
 
       <section className="rf-customer-panel rf-ticket-list-panel">
