@@ -11,6 +11,7 @@ import { useAuth } from "../context/AuthContext";
 import {
   getProfile,
   updateProfile,
+  uploadAvatar,
   changePassword
 } from "../services/profileService";
 import "./Profile.css";
@@ -91,6 +92,8 @@ const Profile = () => {
   const [editMessage, setEditMessage] = useState("");
   const [editError, setEditError] = useState("");
   const [form, setForm] = useState({ name: "", email: "" });
+  const [photoUploading, setPhotoUploading] = useState(false);
+  const [photoError, setPhotoError] = useState("");
 
   const [passwordForm, setPasswordForm] = useState({
     currentPassword: "",
@@ -193,6 +196,40 @@ const Profile = () => {
   const handleLogout = () => {
     logout();
     navigate("/login");
+  };
+
+  const handleAvatarUpload = async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (!["image/png", "image/jpeg"].includes(file.type)) {
+      setPhotoError("Choose a PNG or JPG image.");
+      event.target.value = "";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setPhotoError("Photo must be smaller than 5 MB.");
+      event.target.value = "";
+      return;
+    }
+
+    setPhotoUploading(true);
+    setPhotoError("");
+
+    try {
+      const result = await uploadAvatar(file);
+      updateUser(result.user);
+      setData((previous) => ({
+        ...previous,
+        profile: { ...previous.profile, ...result.user }
+      }));
+    } catch (err) {
+      setPhotoError(getError(err));
+    } finally {
+      setPhotoUploading(false);
+      event.target.value = "";
+    }
   };
 
   const handleEditSubmit = async (event) => {
@@ -298,9 +335,25 @@ const Profile = () => {
 
       <section className="rf-profile-identity">
         <div className="rf-profile-avatar">
-          <UserRound size={31} />
+          {profile.avatar_url || user?.avatar_url ? (
+            <img
+              src={`http://localhost:5000${profile.avatar_url || user.avatar_url}`}
+              alt="Profile"
+            />
+          ) : (
+            <UserRound size={31} />
+          )}
           <span className="rf-profile-avatar-status" />
         </div>
+        <label className="rf-profile-photo-upload">
+          {photoUploading ? "Uploading..." : "Change photo"}
+          <input
+            type="file"
+            accept="image/png,image/jpeg"
+            onChange={handleAvatarUpload}
+            disabled={photoUploading}
+          />
+        </label>
         <div className="rf-profile-identity-info">
           <h2>{profile.name || user?.name || "User"}</h2>
           <p><Mail size={14} /> {profile.email || user?.email}</p>
@@ -331,6 +384,7 @@ const Profile = () => {
         </button>
       </section>
 
+      {photoError && <p className="rf-profile-form-error">{photoError}</p>}
       {editMessage && <p className="rf-profile-success">{editMessage}</p>}
 
       {editing && (

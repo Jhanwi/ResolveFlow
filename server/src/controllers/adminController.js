@@ -82,20 +82,30 @@ const getDashboard = async (req, res) => {
         `SELECT
           u.id,
           u.name,
+          u.avatar_url,
           COUNT(t.id)::INTEGER AS assigned_tickets,
           COUNT(t.id) FILTER (
             WHERE t.status IN ('resolved', 'closed')
           )::INTEGER AS resolved_tickets,
           COUNT(t.id) FILTER (
             WHERE t.status NOT IN ('resolved', 'closed')
-          )::INTEGER AS pending_tickets
+          )::INTEGER AS pending_tickets,
+          CASE
+            WHEN COUNT(t.id) = 0 THEN 0
+            ELSE ROUND(
+              COUNT(t.id) FILTER (
+                WHERE t.status IN ('resolved', 'closed')
+              ) * 100.0 / COUNT(t.id),
+              1
+            )
+          END AS resolution_rate
          FROM users u
          LEFT JOIN tickets t
            ON t.assigned_agent_id = u.id
           AND t.organization_id = u.organization_id
          WHERE u.role = 'agent'
          AND u.organization_id = $1
-         GROUP BY u.id, u.name
+         GROUP BY u.id, u.name, u.avatar_url
          ORDER BY resolved_tickets DESC, assigned_tickets DESC
          LIMIT 5`,
         [orgId]
@@ -394,6 +404,7 @@ const getAgents = async (req, res) => {
         u.id,
         u.name,
         u.email,
+        u.avatar_url,
         u.availability,
         u.functional_area,
         COUNT(t.id)::INTEGER AS assigned_tickets,
@@ -417,7 +428,7 @@ const getAgents = async (req, res) => {
         AND t.organization_id = u.organization_id
        WHERE u.role = 'agent'
          AND u.organization_id = $1
-       GROUP BY u.id, u.name, u.email, u.availability, u.functional_area
+       GROUP BY u.id, u.name, u.email, u.avatar_url, u.availability, u.functional_area
        ORDER BY u.name ASC`,
       [req.user.organization_id]
     );

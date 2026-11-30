@@ -80,6 +80,7 @@ const SlaManagement = () => {
   const [responseMinutes, setResponseMinutes] = useState("");
   const [resolutionMinutes, setResolutionMinutes] = useState("");
   const [editingId, setEditingId] = useState(null);
+  const [showPolicyDrawer, setShowPolicyDrawer] = useState(false);
 
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -176,6 +177,7 @@ const SlaManagement = () => {
     setEditingId(policy.id);
     setSuccess("");
     setError("");
+    setShowPolicyDrawer(true);
   };
 
   const handleSubmit = async (event) => {
@@ -217,6 +219,7 @@ const SlaManagement = () => {
       }
 
       resetForm();
+      setShowPolicyDrawer(false);
       await loadData();
     } catch (err) {
       console.error(err);
@@ -230,21 +233,6 @@ const SlaManagement = () => {
 
   return (
     <div className="page sla-page">
-      <div className="page-header sla-page-header">
-        <div>
-          <h1>SLA Management</h1>
-          <p>Configure service targets and monitor ticket compliance.</p>
-        </div>
-        <button
-          type="button"
-          className="secondary-button sla-refresh"
-          onClick={loadData}
-          disabled={loading}
-        >
-          ↻ {loading ? "Refreshing..." : "Refresh"}
-        </button>
-      </div>
-
       {error && <div className="form-message error">{error}</div>}
       {success && <div className="sla-success">{success}</div>}
 
@@ -275,70 +263,26 @@ const SlaManagement = () => {
         <div className="sla-section-heading">
           <div>
             <h2>SLA policy configuration</h2>
-            <p>Set response and resolution targets for each ticket priority.</p>
+            <p>Manage response and resolution targets across ticket priorities.</p>
           </div>
+          <button
+            type="button"
+            className="primary-button sla-add-policy"
+            disabled={policies.length >= PRIORITIES.length}
+            onClick={() => {
+              const nextPriority = PRIORITIES.find(
+                (item) => !policies.some((policy) => policy.priority === item)
+              );
+              resetForm();
+              setPriority(nextPriority || "low");
+              setError("");
+              setSuccess("");
+              setShowPolicyDrawer(true);
+            }}
+          >
+            + Add policy
+          </button>
         </div>
-
-        <form className="sla-policy-form" onSubmit={handleSubmit}>
-          <div className="sla-form-field">
-            <label htmlFor="sla-priority">Priority</label>
-            <select
-              id="sla-priority"
-              value={priority}
-              onChange={(event) => handlePriorityChange(event.target.value)}
-            >
-              {PRIORITIES.map((item) => (
-                <option value={item} key={item}>
-                  {item.charAt(0).toUpperCase() + item.slice(1)}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="sla-form-field">
-            <label htmlFor="sla-response">Response target (minutes)</label>
-            <input
-              id="sla-response"
-              type="number"
-              min="1"
-              step="1"
-              value={responseMinutes}
-              onChange={(event) => setResponseMinutes(event.target.value)}
-              placeholder="e.g. 60"
-              required
-            />
-          </div>
-
-          <div className="sla-form-field">
-            <label htmlFor="sla-resolution">Resolution target (minutes)</label>
-            <input
-              id="sla-resolution"
-              type="number"
-              min="1"
-              step="1"
-              value={resolutionMinutes}
-              onChange={(event) => setResolutionMinutes(event.target.value)}
-              placeholder="e.g. 480"
-              required
-            />
-          </div>
-
-          <div className="sla-form-actions">
-            <button type="submit" className="primary-button" disabled={saving}>
-              {saving ? "Saving..." : editingId ? "Update policy" : "Add policy"}
-            </button>
-            {editingId && (
-              <button
-                type="button"
-                className="secondary-button"
-                onClick={resetForm}
-                disabled={saving}
-              >
-                Cancel
-              </button>
-            )}
-          </div>
-        </form>
 
         <div className="sla-policy-list">
           <div className="sla-table-heading">
@@ -396,6 +340,68 @@ const SlaManagement = () => {
           )}
         </div>
       </section>
+
+      {showPolicyDrawer && (
+        <div
+          className="sla-drawer-overlay"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget && !saving) {
+              setShowPolicyDrawer(false);
+              resetForm();
+            }
+          }}
+        >
+          <aside className="sla-policy-drawer" role="dialog" aria-modal="true" aria-labelledby="sla-drawer-title">
+            <div className="sla-drawer-header">
+              <div>
+                <h2 id="sla-drawer-title">{editingId ? "Edit SLA policy" : "Add SLA policy"}</h2>
+                <p>Define response and resolution targets for this priority.</p>
+              </div>
+              <button
+                type="button"
+                className="sla-drawer-close"
+                onClick={() => {
+                  setShowPolicyDrawer(false);
+                  resetForm();
+                }}
+                disabled={saving}
+                aria-label="Close policy form"
+              >
+                ×
+              </button>
+            </div>
+            {error && <div className="form-message error" role="alert">{error}</div>}
+            <form className="sla-policy-form" onSubmit={handleSubmit}>
+              <div className="sla-form-field">
+                <label htmlFor="sla-priority">Priority</label>
+                <select id="sla-priority" value={priority} onChange={(event) => handlePriorityChange(event.target.value)}>
+                  {PRIORITIES.map((item) => (
+                    <option value={item} key={item} disabled={!editingId && policies.some((policy) => policy.priority === item)}>
+                      {item.charAt(0).toUpperCase() + item.slice(1)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="sla-form-field">
+                <label htmlFor="sla-response">Response target (minutes)</label>
+                <input id="sla-response" type="number" min="1" step="1" value={responseMinutes} onChange={(event) => setResponseMinutes(event.target.value)} placeholder="e.g. 60" required />
+              </div>
+              <div className="sla-form-field">
+                <label htmlFor="sla-resolution">Resolution target (minutes)</label>
+                <input id="sla-resolution" type="number" min="1" step="1" value={resolutionMinutes} onChange={(event) => setResolutionMinutes(event.target.value)} placeholder="e.g. 480" required />
+              </div>
+              <div className="sla-form-actions">
+                <button type="submit" className="primary-button" disabled={saving}>
+                  {saving ? "Saving..." : editingId ? "Update policy" : "Add policy"}
+                </button>
+                <button type="button" className="secondary-button" onClick={() => { setShowPolicyDrawer(false); resetForm(); }} disabled={saving}>
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </aside>
+        </div>
+      )}
 
       <section className="sla-section">
         <div className="sla-section-heading sla-monitor-heading">

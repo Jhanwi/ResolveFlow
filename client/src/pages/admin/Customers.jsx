@@ -9,8 +9,7 @@ import {
   ChevronDown,
   ChevronRight,
   ChevronLeft,
-  Clock,
-  RefreshCw
+  Clock
 } from "lucide-react";
 
 import { getCustomers } from "../../services/adminService";
@@ -260,24 +259,6 @@ const Customers = () => {
 
   return (
     <div className="page customers-page">
-      <div className="customers-heading">
-        <div>
-          <h1>Customers</h1>
-          <p>
-            View customer accounts, ticket activity and satisfaction details.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          className="customers-refresh-button"
-          onClick={loadCustomers}
-          disabled={loading}
-        >
-          <RefreshCw size={16} />
-          Refresh
-        </button>
-      </div>
 
       {error && (
         <div className="form-message error">

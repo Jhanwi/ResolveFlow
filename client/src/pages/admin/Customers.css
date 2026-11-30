@@ -754,3 +754,167 @@
     justify-content: space-between;
   }
 }
+
+/* Customers workspace refinements */
+.customers-export-button {
+  min-height: 44px;
+  border-color: var(--border-color, #d9dff0);
+}
+
+.customers-table tbody tr {
+  transition: background 0.18s ease;
+}
+
+.customer-main-row {
+  cursor: default;
+}
+
+.customer-expand-button,
+.customer-details-button,
+.customers-toolbar select,
+.customers-pagination button,
+.customers-export-button {
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.customer-expanded-row > td {
+  border-bottom: 1px solid #e0e5ef;
+}
+
+.customer-history-scroll {
+  border: 1px solid #edf0f5;
+  border-radius: 8px;
+}
+
+[data-theme="dark"] .customers-page {
+  color: #e5ebe6;
+}
+
+[data-theme="dark"] .customer-stat-card strong,
+[data-theme="dark"] .customer-name-cell strong,
+[data-theme="dark"] .customer-rating-panel > strong,
+[data-theme="dark"] .customer-ticket-summary > div strong,
+[data-theme="dark"] .customers-pagination-info strong {
+  color: #edf2ed;
+}
+
+[data-theme="dark"] .customer-stat-card span,
+[data-theme="dark"] .customers-pagination-info,
+[data-theme="dark"] .customers-pagination-buttons > span {
+  color: #b2c0b6;
+}
+
+[data-theme="dark"] .stat-blue,
+[data-theme="dark"] .stat-green,
+[data-theme="dark"] .stat-purple,
+[data-theme="dark"] .stat-orange {
+  background: #293a32;
+  border-color: #43564a;
+}
+
+[data-theme="dark"] .stat-blue .customer-stat-icon,
+[data-theme="dark"] .stat-green .customer-stat-icon,
+[data-theme="dark"] .stat-purple .customer-stat-icon,
+[data-theme="dark"] .stat-orange .customer-stat-icon {
+  background: #354a3e;
+}
+
+[data-theme="dark"] .customers-search,
+[data-theme="dark"] .customers-toolbar > select,
+[data-theme="dark"] .customers-pagination-info select,
+[data-theme="dark"] .customers-table-wrap,
+[data-theme="dark"] .customer-ticket-summary,
+[data-theme="dark"] .customer-ticket-history,
+[data-theme="dark"] .customer-rating-panel,
+[data-theme="dark"] .customers-loading,
+[data-theme="dark"] .customers-empty {
+  background: #26352e;
+  border-color: #435148;
+  color: #e5ebe6;
+}
+
+[data-theme="dark"] .customers-search input,
+[data-theme="dark"] .customers-toolbar > select,
+[data-theme="dark"] .customers-pagination-info select {
+  color: #e5ebe6;
+  background-color: #26352e;
+}
+
+[data-theme="dark"] .customers-table thead,
+[data-theme="dark"] .customer-history-scroll th {
+  background: #304137;
+}
+
+[data-theme="dark"] .customers-table th,
+[data-theme="dark"] .customer-expanded-content h4 {
+  color: #dce6de;
+  border-color: #435148;
+}
+
+[data-theme="dark"] .customers-table td,
+[data-theme="dark"] .customer-history-scroll td {
+  color: #d1ddd4;
+  border-color: #394a40;
+}
+
+[data-theme="dark"] .customer-main-row,
+[data-theme="dark"] .customers-main-row {
+  background: #26352e;
+}
+
+[data-theme="dark"] .customer-main-row:hover {
+  background: #304137;
+}
+
+[data-theme="dark"] .customer-email,
+[data-theme="dark"] .customer-muted,
+[data-theme="dark"] .customer-agent-list > small,
+[data-theme="dark"] .customer-rating > small,
+[data-theme="dark"] .customer-pagination-info {
+  color: #aab9af !important;
+}
+
+[data-theme="dark"] .customer-expanded-row > td {
+  background: #202e27;
+  border-color: #435148;
+}
+
+[data-theme="dark"] .customer-history-scroll {
+  border-color: #435148;
+}
+
+[data-theme="dark"] .customer-ticket-summary > div:not(.summary-total) {
+  color: #b5c2b8;
+  border-color: #394a40;
+}
+
+[data-theme="dark"] .customer-details-button,
+[data-theme="dark"] .customers-export-button,
+[data-theme="dark"] .customers-pagination-buttons button {
+  background: #304137;
+  border-color: #52675a;
+  color: #c5d2c8;
+}
+
+[data-theme="dark"] .customer-details-button:hover,
+[data-theme="dark"] .customers-export-button:hover,
+[data-theme="dark"] .customers-pagination-buttons button:hover:not(:disabled) {
+  background: #3a4c40;
+  border-color: #718b78;
+}
+
+[data-theme="dark"] .customers-pagination-buttons button:disabled {
+  background: #29362f;
+  color: #77877b;
+  border-color: #3d4c42;
+}
+
+[data-theme="dark"] .customers-empty h3 {
+  color: #e1e9e2;
+}
+
+@media (max-width: 600px) {
+  .customers-heading {
+    display: none;
+  }
+}

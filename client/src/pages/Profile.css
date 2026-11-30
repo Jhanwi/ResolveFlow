@@ -957,3 +957,51 @@
     padding: 9px 12px;
   }
 }
+
+.rf-profile-avatar {
+  overflow: hidden;
+}
+
+.rf-profile-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.rf-profile-photo-upload {
+  flex: 0 0 auto;
+  align-self: center;
+  padding: 8px 11px;
+  border: 1px solid var(--border-color, #dce4df);
+  border-radius: 8px;
+  color: var(--text-color, #354f42);
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.rf-profile-photo-upload:hover {
+  background: var(--hover-color, #edf3ee);
+}
+
+.rf-profile-photo-upload input {
+  display: none;
+}
+
+.rf-profile-form-error {
+  margin: 8px 0;
+  color: #d34b4b;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .rf-profile-identity {
+    flex-wrap: wrap;
+  }
+
+  .rf-profile-photo-upload {
+    margin-left: 73px;
+  }
+}

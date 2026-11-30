@@ -78,18 +78,13 @@ const AdminLayout = ({ children }) => {
           ))}
         </nav>
 
-        {!collapsed && (
-          <div className="rf-admin-sidebar-help">
-            <div className="rf-admin-help-icon"><Headset size={19} /></div>
-            <strong>Need a hand?</strong>
-            <p>Keep your support team moving smoothly.</p>
-            <span>Support workspace</span>
-          </div>
-        )}
-
         <div className="rf-admin-profile">
           <div className="rf-admin-avatar">
-            {(user?.name || "A").charAt(0).toUpperCase()}
+            {user?.avatar_url ? (
+              <img src={`http://localhost:5000${user.avatar_url}`} alt="Profile" />
+            ) : (
+              (user?.name || "A").charAt(0).toUpperCase()
+            )}
           </div>
           {!collapsed && (
             <div className="rf-admin-profile-info">
@@ -128,7 +123,13 @@ const AdminLayout = ({ children }) => {
               onClick={() => navigate("/profile")}
               title="My Profile"
             >
-              <span className="rf-admin-avatar small">{(user?.name || "A").charAt(0).toUpperCase()}</span>
+              <span className="rf-admin-avatar small">
+                {user?.avatar_url ? (
+                  <img src={`http://localhost:5000${user.avatar_url}`} alt="Profile" />
+                ) : (
+                  (user?.name || "A").charAt(0).toUpperCase()
+                )}
+              </span>
               <span>{user?.name || "Admin"}</span>
             </button>
           </div>

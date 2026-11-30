@@ -982,3 +982,89 @@
   }
 }
 
+
+/* Right-side drawers for agent management */
+.area-modal-overlay {
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 0;
+  background: rgba(12, 22, 19, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.agent-side-drawer {
+  width: min(520px, 100%);
+  max-width: 520px;
+  height: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 28px;
+  border: 0;
+  border-left: 1px solid var(--border-color, #e5e9e6);
+  border-radius: 0;
+  background: var(--card-color, #fff);
+  box-shadow: -14px 0 42px rgba(0, 0, 0, 0.16);
+  animation: agent-drawer-enter 0.22s ease-out;
+}
+
+.agent-create-form.agent-side-drawer {
+  display: block;
+  margin: 0;
+}
+
+.agent-create-overlay {
+  z-index: 1001;
+}
+
+.agent-side-drawer .agent-form-grid {
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.agent-side-drawer .area-modal-header {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-color, #e5e9e6);
+}
+
+.agent-side-drawer .area-create-form {
+  margin-top: 22px;
+}
+
+.agent-side-drawer .area-list-item {
+  background: var(--bg-color, transparent);
+}
+
+@keyframes agent-drawer-enter {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@media (max-width: 600px) {
+  .agent-side-drawer {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .area-list-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .area-item-actions {
+    width: 100%;
+  }
+}
+
+.agent-avatar {
+  overflow: hidden;
+}
+
+.agent-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}

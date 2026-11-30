@@ -7,7 +7,7 @@ const getProfile = async (req, res) => {
 
     const profileResult = await pool.query(
       `SELECT
-         u.id, u.name, u.email, u.role, u.organization_id,
+         u.id, u.name, u.email, u.role, u.organization_id, u.avatar_url,
          u.created_at, o.name AS organization,
          o.slug AS organization_slug
        FROM users u
@@ -337,7 +337,7 @@ const updateProfile = async (req, res) => {
       `UPDATE users
        SET name = $1, email = $2
        WHERE id = $3 AND organization_id = $4
-       RETURNING id, name, email, role, organization_id, created_at`,
+       RETURNING id, name, email, role, organization_id, avatar_url, created_at`,
       [name, email, req.user.id, req.user.organization_id]
     );
 
@@ -349,6 +349,32 @@ const updateProfile = async (req, res) => {
   } catch (error) {
     console.error("Update profile error:", error);
     res.status(500).json({ message: "Unable to update profile" });
+  }
+};
+
+
+const uploadAvatar = async (req, res) => {
+  try {
+    if (!req.file || !["image/png", "image/jpeg"].includes(req.file.mimetype)) {
+      return res.status(400).json({ message: "Please upload a PNG or JPG image." });
+    }
+
+    const avatarUrl = `/uploads/${req.file.filename}`;
+    const result = await pool.query(
+      `UPDATE users SET avatar_url = $1
+       WHERE id = $2 AND organization_id = $3
+       RETURNING id, name, email, role, organization_id, avatar_url`,
+      [avatarUrl, req.user.id, req.user.organization_id]
+    );
+
+    if (!result.rows.length) {
+      return res.status(404).json({ message: "Profile not found" });
+    }
+
+    res.json({ message: "Profile photo updated successfully", user: result.rows[0] });
+  } catch (error) {
+    console.error("Upload avatar error:", error);
+    res.status(500).json({ message: "Unable to upload profile photo" });
   }
 };
 
@@ -393,4 +419,4 @@ const changePassword = async (req, res) => {
   }
 };
 
-module.exports = { getProfile, updateProfile, changePassword };
+module.exports = { getProfile, updateProfile, uploadAvatar, changePassword };

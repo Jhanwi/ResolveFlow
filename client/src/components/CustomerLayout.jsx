@@ -82,7 +82,11 @@ const CustomerLayout = ({ children }) => {
 
         <div className="rf-admin-profile">
           <div className="rf-admin-avatar">
-            {(user?.name || "C").charAt(0).toUpperCase()}
+            {user?.avatar_url ? (
+              <img src={`http://localhost:5000${user.avatar_url}`} alt="Profile" />
+            ) : (
+              (user?.name || "C").charAt(0).toUpperCase()
+            )}
           </div>
           {!collapsed && (
             <div className="rf-admin-profile-info">
@@ -124,7 +128,11 @@ const CustomerLayout = ({ children }) => {
               title="My Profile"
             >
               <span className="rf-admin-avatar small">
-                {(user?.name || "C").charAt(0).toUpperCase()}
+                {user?.avatar_url ? (
+                  <img src={`http://localhost:5000${user.avatar_url}`} alt="Profile" />
+                ) : (
+                  (user?.name || "C").charAt(0).toUpperCase()
+                )}
               </span>
               <span>{user?.name || "Customer"}</span>
               <UserRound size={15} />

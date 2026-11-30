@@ -267,11 +267,16 @@ const Dashboard = () => {
                     {index + 1}
                   </span>
                   <span className="rf-solver-avatar">
-                    {(solver.name || "A").charAt(0).toUpperCase()}
+                    {solver.avatar_url ? (
+                      <img src={`http://localhost:5000${solver.avatar_url}`} alt={solver.name} />
+                    ) : (
+                      (solver.name || "A").charAt(0).toUpperCase()
+                    )}
                   </span>
                   <div className="rf-solver-info">
                     <strong>{solver.name}</strong>
                     <small>{index === 0 ? "Top performer" : "Support agent"}</small>
+                    <small>{Number(solver.resolution_rate || 0).toFixed(1)}% resolution rate</small>
                   </div>
                   <strong className="rf-solver-count">
                     {solver.resolved_tickets}

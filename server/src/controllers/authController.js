@@ -237,6 +237,7 @@ const login = async (req, res) => {
          u.password_hash,
          u.role,
          u.organization_id,
+         u.avatar_url,
          o.name AS organization,
          o.slug AS organization_slug
        FROM users u
@@ -302,6 +303,7 @@ const getMe = async (req, res) => {
          u.role,
          u.organization_id,
          u.created_at,
+         u.avatar_url,
          o.name AS organization,
          o.slug AS organization_slug
        FROM users u

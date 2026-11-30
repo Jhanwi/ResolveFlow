@@ -23,6 +23,17 @@ const updateProfile = async (data) => {
   return response.data;
 };
 
+const uploadAvatar = async (file) => {
+  const formData = new FormData();
+  formData.append("avatar", file);
+
+  const response = await axios.post(`${API_URL}/avatar`, formData, {
+    headers: getHeaders()
+  });
+
+  return response.data;
+};
+
 const changePassword = async (data) => {
   const response = await axios.patch(`${API_URL}/password`, data, {
     headers: getHeaders()
@@ -31,4 +42,4 @@ const changePassword = async (data) => {
   return response.data;
 };
 
-export { getProfile, updateProfile, changePassword };
+export { getProfile, updateProfile, uploadAvatar, changePassword };

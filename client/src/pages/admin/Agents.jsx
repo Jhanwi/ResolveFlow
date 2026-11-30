@@ -1,19 +1,17 @@
 import {
   ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
   Tooltip,
   Legend,
   BarChart,
   Bar,
   XAxis,
   YAxis,
-  CartesianGrid
+  CartesianGrid,
+  Brush
 } from "recharts";
 import "./Agents.css";
 import { useEffect, useState } from "react";
-import { RefreshCw, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import {
   getAgents,
   createAgent,
@@ -23,8 +21,6 @@ import {
   updateFunctionalArea,
   deleteFunctionalArea
 } from "../../services/adminService";
-
-const AVAILABILITY_COLORS = ["#299764", "#e4a13b", "#89938e"];
 
 const Agents = () => {
   const [agents, setAgents] = useState([]);
@@ -268,12 +264,6 @@ const Agents = () => {
     { available: 0, busy: 0, offline: 0 }
   );
 
-  const availabilityChartData = [
-    { name: "Available", value: availabilityTotals.available },
-    { name: "Busy", value: availabilityTotals.busy },
-    { name: "Offline", value: availabilityTotals.offline }
-  ];
-
   const workloadChartData = [...agents]
     .sort(
       (a, b) =>
@@ -288,29 +278,9 @@ const Agents = () => {
       Resolved: Number(agent.resolved_tickets || 0)
     }));
 
-  const functionalAreaChartData = functionalAreas.map((area) => ({
-    name: area.name,
-    agents: agents.filter(
-      (agent) => agent.functional_area === area.name
-    ).length
-  }));
-
   return (
     <div className="page">
       <section className="agent-page-intro">
-        <div className="agent-welcome-card">
-          <div className="agent-welcome-copy">
-            <span className="agent-eyebrow">TEAM WORKSPACE</span>
-            <p>Keep your support team in sync. Track availability, balance workloads and help every ticket find the right person.</p>
-          </div>
-          <div className="agent-welcome-art" aria-hidden="true">
-            <span className="agent-art-sparkle">✦</span>
-            <span className="agent-art-headset">🎧</span>
-            <span className="agent-art-chat">💬</span>
-            <span className="agent-art-heart">💚</span>
-          </div>
-        </div>
-
         <div className="agent-header-actions">
           <button className="primary-button" onClick={() => {
             setShowCreateForm((current) => !current);
@@ -326,9 +296,6 @@ const Agents = () => {
             loadFunctionalAreas();
           }}>
             Manage Functional Areas
-          </button>
-          <button className="secondary-button" onClick={loadAgents} disabled={loading}>
-            <RefreshCw size={16} /> Refresh
           </button>
         </div>
       </section>
@@ -353,9 +320,11 @@ const Agents = () => {
       </section>
 
       {showAreasModal && (
-        <div className="area-modal-overlay">
-          <div
-            className="area-modal"
+        <div className="area-modal-overlay" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setShowAreasModal(false);
+        }}>
+          <aside
+            className="area-modal agent-side-drawer"
             role="dialog"
             aria-modal="true"
             aria-labelledby="area-modal-title"
@@ -472,7 +441,7 @@ const Agents = () => {
                 <p className="area-empty">No functional areas available.</p>
               )}
             </div>
-          </div>
+          </aside>
         </div>
       )}
 
@@ -481,8 +450,19 @@ const Agents = () => {
       )}
 
       {showCreateForm && (
-        <form className="agent-create-form" onSubmit={handleCreateAgent}>
-          <h2>Create Support Agent</h2>
+        <div className="area-modal-overlay agent-create-overlay" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setShowCreateForm(false);
+        }}>
+          <form className="agent-create-form agent-side-drawer" onSubmit={handleCreateAgent}>
+            <div className="area-modal-header">
+              <div>
+                <h2>Create Support Agent</h2>
+                <p>Add a team member to your support workspace.</p>
+              </div>
+              <button type="button" className="secondary-button" onClick={() => setShowCreateForm(false)}>
+                Close
+              </button>
+            </div>
 
           {createError && (
             <div className="form-message error">{createError}</div>
@@ -559,7 +539,8 @@ const Agents = () => {
           >
             {creatingAgent ? "Creating..." : "Create Agent"}
           </button>
-        </form>
+          </form>
+        </div>
       )}
 
       {error && <div className="form-message error">{error}</div>}
@@ -573,41 +554,6 @@ const Agents = () => {
         <>
           <section className="agent-analytics-section">
             <div className="agent-analytics-grid">
-              <div className="agent-chart-card">
-                <div className="agent-chart-heading">
-                  <h3>Availability</h3>
-                  <p>Current agent status distribution</p>
-                </div>
-
-                {agents.length ? (
-                  <ResponsiveContainer width="100%" height={260}>
-                    <PieChart>
-                      <Pie
-                        data={availabilityChartData}
-                        dataKey="value"
-                        nameKey="name"
-                        cx="50%"
-                        cy="46%"
-                        innerRadius={58}
-                        outerRadius={88}
-                        paddingAngle={3}
-                      >
-                        {availabilityChartData.map((entry, index) => (
-                          <Cell
-                            key={entry.name}
-                            fill={AVAILABILITY_COLORS[index]}
-                          />
-                        ))}
-                      </Pie>
-                      <Tooltip />
-                      <Legend verticalAlign="bottom" />
-                    </PieChart>
-                  </ResponsiveContainer>
-                ) : (
-                  <div className="agent-chart-empty">No agent data yet</div>
-                )}
-              </div>
-
               <div className="agent-chart-card agent-workload-chart">
                 <div className="agent-chart-heading">
                   <h3>Ticket Workload</h3>
@@ -623,8 +569,22 @@ const Agents = () => {
                       <CartesianGrid strokeDasharray="3 3" vertical={false} />
                       <XAxis dataKey="name" tick={{ fontSize: 11 }} />
                       <YAxis allowDecimals={false} />
-                      <Tooltip />
-                      <Legend />
+                      <Tooltip
+                        cursor={{ fill: "rgba(100, 116, 139, 0.10)" }}
+                        contentStyle={{
+                          background: "var(--card-color, #ffffff)",
+                          border: "1px solid var(--border-color, #e5e9e6)",
+                          borderRadius: "10px",
+                          color: "var(--text-color, #263b35)"
+                        }}
+                        formatter={(value, name) => [value, name]}
+                        labelStyle={{ fontWeight: 700, marginBottom: 5 }}
+                      />
+                      <Legend
+                        verticalAlign="top"
+                        align="right"
+                        wrapperStyle={{ paddingBottom: 14, fontSize: 12 }}
+                      />
                       <Bar
                         dataKey="Assigned"
                         fill="#547cba"
@@ -639,7 +599,18 @@ const Agents = () => {
                         dataKey="Resolved"
                         fill="#299764"
                         radius={[4, 4, 0, 0]}
+                        activeBar={{ stroke: "#176b48", strokeWidth: 2 }}
                       />
+                      {workloadChartData.length > 5 && (
+                        <Brush
+                          dataKey="name"
+                          height={22}
+                          travellerWidth={10}
+                          startIndex={0}
+                          endIndex={Math.min(4, workloadChartData.length - 1)}
+                          stroke="#547cba"
+                        />
+                      )}
                     </BarChart>
                   </ResponsiveContainer>
                 ) : (
@@ -732,7 +703,14 @@ const Agents = () => {
                           <td className="agent-table-name">
                             <div className="agent-identity">
                               <span className="agent-avatar" aria-hidden="true">
-                                {agent.name?.trim()?.charAt(0)?.toUpperCase() || "A"}
+                                {agent.avatar_url ? (
+                                  <img
+                                    src={`http://localhost:5000${agent.avatar_url}`}
+                                    alt=""
+                                  />
+                                ) : (
+                                  agent.name?.trim()?.charAt(0)?.toUpperCase() || "A"
+                                )}
                               </span>
                               <span>{agent.name}</span>
                             </div>
