@@ -1,10 +1,10 @@
 # 🎫 ResolveFlow
 
-### Smart Support Ticket & SLA Management Platform
+### SLA Tracking Platform
 
 A full-stack platform connecting customers, support agents, and administrators through ticket management, SLA tracking, communication, and analytics.
 
-\<p align="center">   \<a href="[https://resolve-flow.vercel.app/](https://resolve-flow.vercel.app/)">\<strong>🚀 Explore Live Application\</strong>\</a> \</p>
+<p align="center">   \<a href="[https://resolve-flow.vercel.app/](https://resolve-flow.vercel.app/)">\<strong>🚀 Explore Live Application\</strong>\</a> \</p>
 
 ## 🎬 See ResolveFlow in Action
 
