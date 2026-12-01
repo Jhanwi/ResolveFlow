@@ -6,9 +6,9 @@
 
 <p>
   
-  - 🌐 [Live Demo](https://resolve-flow.vercel.app/) &nbsp;  &nbsp;
+🌐 [Live Demo](https://resolve-flow.vercel.app/) &nbsp;  &nbsp;
 </p>
----
+
 
 ## 🎬 Project Demo
 
