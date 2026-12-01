@@ -4,7 +4,7 @@
 
 A full-stack platform connecting customers, support agents, and administrators through ticket management, SLA tracking, communication, and analytics.
 
-<p align="center"> <a href="[https://resolve-flow.vercel.app/](https://resolve-flow.vercel.app/)"><strong>🚀 Explore Live Application </strong> </a> </p>
+<a href="[https://resolve-flow.vercel.app/](https://resolve-flow.vercel.app/)">🚀 Live Application</a> 
 
 ---
 
@@ -25,7 +25,7 @@ A full-stack platform connecting customers, support agents, and administrators t
 | Receive notifications | Escalate tickets        | Monitor SLA    |
 | Submit reviews        | Update priorities       | View analytics |
 
-<details> \<summary>\<strong>⏱️ Ticket Workflow & SLA Management\</strong>\</summary>
+<details><summary><strong>⏱️ Ticket Workflow & SLA Management</strong></summary>
 
 ```text
 Create Ticket
@@ -45,7 +45,7 @@ Priority-based SLA tracking helps teams monitor deadlines and identify delayed t
 
 </details>
 
-<details> \<summary>\<strong>📊 Analytics & Reporting\</strong>\</summary>
+<details><summary><strong>📊 Analytics & Reporting</strong></summary>
 
 Powered by Python and Pandas:
 
@@ -107,7 +107,7 @@ Python / Pandas Analytics
 | Metric                       |     Result |
 | :--------------------------- | ---------: |
 | REST API endpoints           |     **35** |
-| Ticket retrieval improvement |  **37.2%** |
+| Ticket retrieval improvement |  **31.2%** |
 | Median API response          | **205 ms** |
 | Requests tested              |  **1,000** |
 | Concurrent connections       |     **50** |
