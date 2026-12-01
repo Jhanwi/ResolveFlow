@@ -5,10 +5,10 @@
 > A full-stack platform connecting customers, support agents, and administrators through ticket management, SLA tracking, communication, and analytics.
 
 <p>
-  
 🌐 [Live Demo](https://resolve-flow.vercel.app/) &nbsp;  &nbsp;
 </p>
 
+---
 
 ## 🎬 Project Demo
 
