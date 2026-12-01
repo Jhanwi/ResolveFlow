@@ -2,10 +2,12 @@
 
 ### SLA Tracking Engine
 
-A full-stack platform connecting customers, support agents, and administrators through ticket management, SLA tracking, communication, and analytics.
+> A full-stack platform connecting customers, support agents, and administrators through ticket management, SLA tracking, communication, and analytics.
 
-<a href="[https://resolve-flow.vercel.app/](https://resolve-flow.vercel.app/)">🚀 Live Application</a> 
-
+<p>
+  
+  - 🌐 [Live Demo](https://resolve-flow.vercel.app/) &nbsp;  &nbsp;
+</p>
 ---
 
 ## 🎬 Project Demo
